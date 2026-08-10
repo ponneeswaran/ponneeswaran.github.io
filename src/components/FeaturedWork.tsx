@@ -1,47 +1,35 @@
-const PROJECTS = [
+const INTERESTS = [
   {
-    title: "Coin Catalog App",
-    description:
-      "Placeholder project \u2014 a numismatic collection tracker with search and valuation.",
+    title: "Numismatics Collection",
+    description: "A curated collection of coins, notes, and metadata from around the world.",
   },
   {
-    title: "Gaming Highlights Channel",
-    description:
-      "Placeholder project \u2014 edited highlight reels from streamed gameplay sessions.",
-  },
-  {
-    title: "Weekly Vlog Series",
-    description:
-      "Placeholder project \u2014 a recurring video series documenting projects and travel.",
-  },
-  {
-    title: "This Portfolio Website",
-    description:
-      "Placeholder project \u2014 a Next.js + Tailwind site showcasing all of the above.",
+    title: "Blog",
+    description: "Personal writing on collecting, history, and the stories behind each interest.",
   },
 ];
 
 export default function FeaturedWork() {
   return (
-    <section id="projects" className="border-b border-border">
+    <section id="interests" className="border-b border-border">
       <div className="mx-auto max-w-6xl px-6 py-20">
         <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-semibold text-accent">&#10022; Featured Work</span>
+            <span className="text-sm font-semibold text-accent">&#10022; Featured Interests</span>
             <h2 className="max-w-lg text-3xl font-bold tracking-tight sm:text-4xl">
-              Showcasing My Work for Your Inspiration
+              Showcasing My Interests for Your Inspiration
             </h2>
           </div>
           <a
             href="#contact"
             className="w-fit rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
           >
-            Explore all Projects &rarr;
+            Explore all Interests &rarr;
           </a>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          {PROJECTS.map((project) => (
+          {INTERESTS.map((project) => (
             <div
               key={project.title}
               className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6"
