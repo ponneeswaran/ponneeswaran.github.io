@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script run outside the Next.js app */
 /**
  * Regenerates public/resume.pdf from the structured data below.
  * Run with: node scripts/generate-resume.js

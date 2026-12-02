@@ -1,22 +1,5 @@
 const TAGS = ["#CODER", "#GAMER", "#VLOGGER", "#NUMISMATIST"];
 
-const RATINGS = [
-  {
-    quote:
-      "Placeholder testimonial \u2014 replace with a real quote from someone you've worked with.",
-    author: "Jane Doe, Placeholder Studio",
-  },
-  {
-    quote:
-      "Placeholder testimonial \u2014 swap this out for genuine feedback later.",
-    author: "John Smith, Placeholder Co.",
-  },
-  {
-    quote: "Placeholder testimonial \u2014 edit me in Hero.tsx.",
-    author: "Alex Roe, Placeholder Inc.",
-  },
-];
-
 export default function Hero() {
   return (
     <section id="home" className="border-b border-border">
@@ -47,16 +30,6 @@ export default function Hero() {
               gameplay, and collecting coins from around the world.
             </p>
           </div>
-        </div>
-
-        <div className="grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
-          {RATINGS.map((rating) => (
-            <div key={rating.author} className="flex flex-col gap-2 text-sm">
-              <span className="text-accent">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <p className="text-muted">&ldquo;{rating.quote}&rdquo;</p>
-              <span className="text-xs text-zinc-500">{rating.author}</span>
-            </div>
-          ))}
         </div>
       </div>
     </section>

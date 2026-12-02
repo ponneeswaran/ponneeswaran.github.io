@@ -3,9 +3,6 @@ import Link from "next/link";
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#interests", label: "Interests" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -15,7 +12,7 @@ export default function Header() {
         <Link href="#home" className="text-lg font-semibold tracking-tight">
           Ponneeswaran<span className="text-accent">.</span>
         </Link>
-        <nav className="hidden gap-8 text-sm font-medium sm:flex">
+        <nav className="flex gap-6 text-sm font-medium sm:gap-8">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}

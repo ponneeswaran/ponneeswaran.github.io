@@ -1,9 +1,6 @@
 const FOOTER_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#interests", label: "Interests" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export default function Footer() {
