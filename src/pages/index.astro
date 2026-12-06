@@ -1,13 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import { Image } from 'astro:assets';
 import { coinData, featured, face } from '../lib/coins';
+import { sketches } from '../data/sketches';
 
 const { stats, coins } = coinData;
 const coinStat = stats.pieces > 0
   ? { value: stats.pieces.toLocaleString('en-IN'), label: `coins · ${stats.countries} countries` }
   : { value: '760+', label: 'coins' };
 const picks = featured(coins, 4);
+const sketchPicks = ['portrait-in-pencil', 'then-and-now', 'full-moon']
+  .map((slug) => sketches.find((s) => s.slug === slug))
+  .filter((s) => s !== undefined);
 ---
 <Base>
   <section class="hero grid-12">
@@ -52,7 +57,12 @@ const picks = featured(coins, 4);
     </Card>
 
     <Card class="md:span-4" href="/sketches/" eyebrow="Art" icon="pencil" title="Pencil sketches" cta="See the gallery">
-      A gallery of my drawings.
+      Pencil, ink and charcoal from my sketchbooks.
+      {sketchPicks.length > 0 && (
+        <span class="sketch-strip">
+          {sketchPicks.map((s) => <Image src={s.image} alt="" width={240} format="webp" quality={72} loading="lazy" />)}
+        </span>
+      )}
     </Card>
 
     <Card class="md:span-4" href="/blog/" eyebrow="Writing" icon="pen" title="Blog" cta="Read">
@@ -69,5 +79,7 @@ const picks = featured(coins, 4);
   .hero { padding-block: var(--space-7) var(--space-6); }
   @media (min-width: 48rem) { .hero { padding-block: var(--space-9) var(--space-7); } }
   .coin-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-top: var(--space-3); }
+  .sketch-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-3); }
+  .sketch-strip img { aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; padding: 3px; background: #fbfaf6; border: 2px solid #1b1714; }
   .coin-strip img { aspect-ratio: 1; width: 100%; object-fit: contain; }
 </style>
