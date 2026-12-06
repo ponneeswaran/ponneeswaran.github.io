@@ -1,49 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
 ---
 <Base>
-  <section>
-    <h1>Hi, I'm Ponneeswaran.</h1>
-    <p class="lede">
-      Software architect by day. Coin collector, game streamer and pencil sketcher the rest of the time.
-      This is where all of it lives.
-    </p>
+  <section class="hero grid-12">
+    <div class="md:span-8 stack">
+      <p class="eyebrow">Coins · Streams · Sketches · Writing</p>
+      <h1>Hi, I'm Ponneeswaran.</h1>
+      <p class="lede">
+        Software architect by day. Coin collector, game streamer and pencil sketcher the rest of the time.
+        This is where all of it lives.
+      </p>
+    </div>
   </section>
 
-  <div class="grid">
-    <a class="card wide" href="/streams/">
-      <span class="eyebrow">Live / Latest</span>
-      <h2>Streams and videos</h2>
-      <p>When I'm live on Twitch it'll show up right here. Otherwise, my latest YouTube videos.</p>
-      <span class="more">Watch →</span>
-    </a>
+  <section class="hub grid-12" aria-label="Sections">
+    <Card
+      class="md:span-8"
+      variant="feature"
+      href="/streams/"
+      eyebrow="Live and latest"
+      icon="play"
+      title="Streams and videos"
+      cta="Watch"
+    >
+      When I'm live on Twitch it shows up here first. Otherwise, catch my latest YouTube videos.
+    </Card>
 
-    <a class="card" href="/coins/">
-      <span class="eyebrow">Numismatics</span>
-      <h2>Coin collection</h2>
-      <p>760+ coins from countries around the world, catalogued on Numista.</p>
-      <span class="more">Browse the collection →</span>
-    </a>
+    <Card
+      class="md:span-4"
+      href="/coins/"
+      eyebrow="Numismatics"
+      icon="coin"
+      stat={{ value: '760+', label: 'coins' }}
+      title="Coin collection"
+      cta="Browse"
+    >
+      From countries around the world, catalogued on Numista.
+    </Card>
 
-    <a class="card" href="/sketches/">
-      <span class="eyebrow">Art</span>
-      <h2>Pencil sketches</h2>
-      <p>A gallery of my drawings.</p>
-      <span class="more">See the gallery →</span>
-    </a>
+    <Card class="md:span-4" href="/sketches/" eyebrow="Art" icon="pencil" title="Pencil sketches" cta="See the gallery">
+      A gallery of my drawings.
+    </Card>
 
-    <a class="card" href="/blog/">
-      <span class="eyebrow">Writing</span>
-      <h2>Blog</h2>
-      <p>Travel notes and whatever else is on my mind.</p>
-      <span class="more">Read →</span>
-    </a>
+    <Card class="md:span-4" href="/blog/" eyebrow="Writing" icon="pen" title="Blog" cta="Read">
+      Travel notes and whatever else is on my mind.
+    </Card>
 
-    <a class="card" href="/about/">
-      <span class="eyebrow">Me</span>
-      <h2>About</h2>
-      <p>Work, education and the things I build.</p>
-      <span class="more">More about me →</span>
-    </a>
-  </div>
+    <Card class="md:span-4" href="/about/" eyebrow="Me" icon="user" title="About" cta="More about me">
+      Work, education and the things I build.
+    </Card>
+  </section>
 </Base>
+
+<style>
+  .hero { padding-block: var(--space-7) var(--space-6); }
+  @media (min-width: 48rem) { .hero { padding-block: var(--space-9) var(--space-7); } }
+</style>

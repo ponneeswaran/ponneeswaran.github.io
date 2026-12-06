@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EmptyState from '../../components/EmptyState.astro';
 ---
 <Base title="Blog">
-  <header class="page-head">
-    <h1>Blog</h1>
-    <p class="lede">Travel notes and other writing.</p>
-  </header>
-  <div class="placeholder">The first posts are on their way.</div>
+  <PageHeader eyebrow="Writing" title="Blog" lede="Travel notes and other writing." />
+  <EmptyState title="The first posts are on their way">Check back soon.</EmptyState>
 </Base>

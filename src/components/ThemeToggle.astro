@@ -1,0 +1,44 @@
+---
+// Light/dark switch. Starts from the device setting; a tap saves the choice on this device.
+import Icon from './Icon.astro';
+---
+<button class="theme-toggle" type="button" aria-label="Switch theme" data-theme-toggle>
+  <span class="icon-light"><Icon name="moon" /></span>
+  <span class="icon-dark"><Icon name="sun" /></span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.dataset.theme ?? (media.matches ? 'dark' : 'light');
+  const label = (btn: Element) =>
+    btn.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    label(btn);
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+      label(btn);
+    });
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid; place-items: center;
+    width: var(--tap); height: var(--tap); padding: 0;
+    border: 1px solid var(--border); border-radius: var(--radius-full);
+    background: transparent; color: var(--text); cursor: pointer;
+    transition: background var(--duration) var(--ease);
+  }
+  .theme-toggle:hover { background: var(--surface); }
+  .icon-dark { display: none; }
+  :global(:root[data-theme="dark"]) .icon-light { display: none; }
+  :global(:root[data-theme="dark"]) .icon-dark { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .icon-light { display: none; }
+    :global(:root:not([data-theme="light"])) .icon-dark { display: block; }
+  }
+</style>
