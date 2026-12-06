@@ -55,10 +55,10 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
   svg { display: block; width: 100%; height: auto; }
   path, circle { stroke: var(--surface); stroke-width: 0.5; transition: fill var(--duration) var(--ease); }
   .l0 { fill: var(--surface-sunken); }
-  .l1 { fill: color-mix(in srgb, var(--accent) 25%, var(--surface-sunken)); }
-  .l2 { fill: color-mix(in srgb, var(--accent) 50%, var(--surface-sunken)); }
-  .l3 { fill: color-mix(in srgb, var(--accent) 75%, var(--surface-sunken)); }
-  .l4 { fill: var(--accent); }
+  .l1 { fill: color-mix(in srgb, var(--map) 25%, var(--surface-sunken)); }
+  .l2 { fill: color-mix(in srgb, var(--map) 50%, var(--surface-sunken)); }
+  .l3 { fill: color-mix(in srgb, var(--map) 75%, var(--surface-sunken)); }
+  .l4 { fill: var(--map); }
   [data-region] { cursor: pointer; }
   [data-region]:hover, [data-region]:focus-visible { stroke: var(--text); stroke-width: 1; outline: none; }
   .active { stroke: var(--text); stroke-width: 1.5; }
@@ -67,8 +67,8 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
   .legend { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .legend span { display: inline-flex; align-items: center; gap: var(--space-1); }
   .legend i { width: 0.75rem; height: 0.75rem; border-radius: 2px; display: inline-block; }
-  .legend i.l1 { background: color-mix(in srgb, var(--accent) 25%, var(--surface-sunken)); }
-  .legend i.l2 { background: color-mix(in srgb, var(--accent) 50%, var(--surface-sunken)); }
-  .legend i.l3 { background: color-mix(in srgb, var(--accent) 75%, var(--surface-sunken)); }
-  .legend i.l4 { background: var(--accent); }
+  .legend i.l1 { background: color-mix(in srgb, var(--map) 25%, var(--surface-sunken)); }
+  .legend i.l2 { background: color-mix(in srgb, var(--map) 50%, var(--surface-sunken)); }
+  .legend i.l3 { background: color-mix(in srgb, var(--map) 75%, var(--surface-sunken)); }
+  .legend i.l4 { background: var(--map); }
 </style>
