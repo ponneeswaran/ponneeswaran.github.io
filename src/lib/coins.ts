@@ -18,6 +18,8 @@ export interface Coin {
   composition?: string;
   obverse?: string;
   reverse?: string;
+  /** Numista die axis: "coin" turns top-to-bottom, "medal" side-to-side. */
+  orientation?: string;
   url?: string;
 }
 
@@ -51,6 +53,11 @@ export function collections(coins: Coin[]) {
   const counts = new Map<string, number>();
   for (const c of coins) if (c.collection) counts.set(c.collection, (counts.get(c.collection) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+/** Which way the coin turns over: coin alignment flips top-to-bottom (X axis), everything else side-to-side. */
+export function flipAxis(c: Coin): 'x' | 'y' {
+  return c.orientation === 'coin' ? 'x' : 'y';
 }
 
 /** The side to show first: the reverse, where the design usually is. */

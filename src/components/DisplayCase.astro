@@ -5,7 +5,8 @@
 // Coins are ordered and grouped by face value (each currency kept apart).
 // With `filters`, adds search plus country and collection dropdowns (and honours
 // ?country=, ?collection= and ?region= in the URL).
-import { gradeLabels, details, face, countries, collections, byFaceValue, groupOrigin, type Coin } from '../lib/coins';
+import { gradeLabels, details, face, flipAxis, countries, collections, byFaceValue, groupOrigin, type Coin } from '../lib/coins';
+import CoinFlip from './CoinFlip.astro';
 
 interface Props {
   coins: Coin[];
@@ -71,10 +72,11 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
               data-weight={d.weight ? `${d.weight} g` : ''}
               data-obverse={d.obverseLarge ?? ''}
               data-reverse={d.reverseLarge ?? ''}
+              data-axis={flipAxis(c)}
               data-url={c.url ?? ''}
             >
               <span class="mount">
-                {face(c) ? <img src={face(c)} alt="" loading="lazy" decoding="async" /> : <span class="blank">No photo</span>}
+                {face(c) ? <CoinFlip coin={c} /> : <span class="blank">No photo</span>}
               </span>
               <span class="plaque">
                 <strong>{c.title}</strong>
@@ -99,7 +101,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       <span class="face front"><img data-front alt="Reverse" /></span>
       <span class="face back"><img data-back alt="Obverse" /></span>
     </button>
-    <p class="flip-hint">Tap the coin to flip it</p>
+    <p class="flip-hint">It turns on its own, or tap to flip it</p>
     <h2 data-v-title></h2>
     <dl class="facts" data-facts></dl>
     <a data-v-url target="_blank" rel="noopener">View on Numista →</a>
@@ -189,6 +191,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       front.src = d.reverse || d.obverse || '';
       back.src = d.obverse || '';
       flip.classList.remove('flipped');
+      flip.classList.toggle('axis-x', d.axis === 'x');
       flip.disabled = !(d.reverse && d.obverse);
       hint.hidden = flip.disabled;
       title.textContent = d.title || '';
@@ -206,8 +209,19 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       link.href = d.url || '#';
       link.hidden = !d.url;
       viewer.showModal();
+      schedule();
     });
-    flip.addEventListener('click', () => flip.classList.toggle('flipped'));
+    // The large coin also turns on its own: reverse 5s, obverse 3s. A tap turns it now.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let turn: number | undefined;
+    const schedule = () => {
+      window.clearTimeout(turn);
+      if (flip.disabled || still.matches || !viewer.open) return;
+      turn = window.setTimeout(() => { flip.classList.toggle('flipped'); schedule(); },
+        flip.classList.contains('flipped') ? 3000 : 5000);
+    };
+    flip.addEventListener('click', () => { flip.classList.toggle('flipped'); schedule(); });
+    viewer.addEventListener('close', () => window.clearTimeout(turn));
     viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
   }
 </script>
@@ -256,7 +270,9 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
     transition: transform var(--duration) var(--ease);
   }
   .coin:hover .mount { transform: translateY(-3px) scale(1.03); }
-  .mount img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+  .mount :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+  .mount :global(.coin-flip) { transform: scale(1.06); }
+  .mount :global(.coin-flip img) { transform: none; }
   .blank { color: rgba(255,255,255,0.5); font-size: var(--text-xs); }
   .plaque {
     display: flex; flex-direction: column; gap: 1px; max-width: 100%;
@@ -289,6 +305,10 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
   .back { transform: rotateY(180deg); }
   .flipped .front { transform: rotateY(-180deg); }
   .flipped .back { transform: rotateY(0deg); }
+  /* Coin alignment (↑↓): turns top-to-bottom like the real coin */
+  .axis-x .back { transform: rotateX(180deg); }
+  .axis-x.flipped .front { transform: rotateX(-180deg); }
+  .axis-x.flipped .back { transform: rotateX(0deg); }
   .flip-hint { text-align: center; color: var(--text-muted); font-size: var(--text-xs); margin: 0 0 var(--space-4); }
   .flip-hint[hidden] { display: none; }
   .viewer h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
