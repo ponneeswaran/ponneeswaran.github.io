@@ -102,7 +102,9 @@ const rings = Array.from({ length: 13 });
     width: W, height: H, size: 'stretch',
     minWidth: MIN_W, maxWidth: 560, minHeight: 340, maxHeight: 740,
     showCover: true, usePortrait: true, mobileScrollSupport: true,
-    flippingTime: reduced ? 1 : 900, maxShadowOpacity: 0.45, startPage, swipeDistance: 24,
+    flippingTime: reduced ? 1 : 900, maxShadowOpacity: 0.45, startPage,
+    // We handle touch and mouse ourselves (below), so the swipe direction decides the turn.
+    useMouseEvents: false,
   } as any);
   book.loadFromHTML(root.querySelectorAll<HTMLElement>('.page'));
 
@@ -128,6 +130,68 @@ const rings = Array.from({ length: 13 });
   book.on('changeOrientation', () => location.reload());
   window.addEventListener('resize', placeSpiral);
   update(startPage);
+
+  // Gestures. The library guesses direction from where a drag starts, which
+  // made right-to-left swipes turn back. Here the swipe direction decides:
+  // right-to-left turns forward, left-to-right turns back. The page follows
+  // the finger; a quick flick or a drag past a third of the page finishes it.
+  const api = book as any;
+  const block = () => root.querySelector<HTMLElement>('.stf__block')!.getBoundingClientRect();
+  let g: { x: number; y: number; t: number; id: number; dir: 0 | 1 | -1; ox: number; oy: number; lower: boolean } | null = null;
+
+  bookEl.addEventListener('pointerdown', (e) => {
+    if ((e.target as Element).closest('a')) return;
+    g = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, dir: 0, ox: 0, oy: 0, lower: true };
+  });
+  bookEl.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (g.dir === 0) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) { g = null; return; } // a scroll
+      const i = book.getCurrentPageIndex();
+      g.dir = dx < 0 ? 1 : -1;
+      if ((g.dir === 1 && i >= last) || (g.dir === -1 && i === 0)) { g = null; return; }
+      bookEl.setPointerCapture(e.pointerId);
+      // Grab the page by its outer corner (forward) or spine-side corner of the
+      // left page (back), on the same half as the finger.
+      const r = book.getBoundsRect(), b = block();
+      const fy = e.clientY - b.top;
+      const lower = fy > r.top + r.height / 2;
+      g.lower = lower;
+      g.oy = lower ? r.top + r.height - 2 : r.top + 2;
+      g.ox = g.dir === 1 ? r.left + r.width - 2 : (spread ? r.left + 2 : r.left + r.pageWidth + 2);
+      api.startUserTouch({ x: g.ox, y: g.oy });
+    }
+    // Lift the grabbed corner a little as it travels, so the fold runs on a diagonal.
+    const lift = Math.min(Math.abs(dx) * 0.18, 80) * (g.lower ? -1 : 1);
+    api.userMove({ x: g.ox + dx, y: g.oy + dy * 0.3 + lift }, true);
+  });
+  const finish = (e: PointerEvent) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dt = performance.now() - g.t;
+    if (g.dir === 0) {
+      // A tap: the outer two thirds turn forward, the spine side turns back.
+      const r = book.getBoundsRect(), b = block();
+      const x = e.clientX - b.left;
+      const pageLeft = spread ? r.left : r.left + r.pageWidth;
+      const goBack = spread ? x < r.left + r.pageWidth : x < pageLeft + r.pageWidth / 3;
+      if (goBack) book.flipPrev('bottom'); else book.flipNext('bottom');
+    } else {
+      const r = book.getBoundsRect();
+      const fast = Math.abs(dx) / Math.max(dt, 1) > 0.45 && Math.abs(dx) > 30;
+      const far = Math.abs(dx) > r.pageWidth / 4;
+      if (fast || far) {
+        // Push the corner past the spine so the turn completes.
+        const end = g.dir === 1 ? g.ox - 2 * r.pageWidth : g.ox + 2 * r.pageWidth;
+        api.userMove({ x: end, y: g.oy }, true);
+      }
+      api.userStop({ x: 0, y: 0 });
+    }
+    g = null;
+  };
+  bookEl.addEventListener('pointerup', finish);
+  bookEl.addEventListener('pointercancel', (e) => { if (g && g.dir !== 0) api.userStop({ x: 0, y: 0 }); g = null; });
 
   fwd.addEventListener('click', () => book.flipNext('bottom'));
   back.addEventListener('click', () => book.flipPrev('bottom'));
