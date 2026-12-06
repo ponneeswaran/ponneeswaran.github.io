@@ -26,13 +26,13 @@ export interface Sketch {
 }
 
 export const sketches: Sketch[] = [
-  { slug: 'portrait-in-pencil', title: 'Portrait in pencil', medium: 'Graphite and charcoal', image: portrait, featured: true,
+  { slug: 'portrait-in-pencil', title: '“When the opponent expands, I contract… I do not hit. It hits all by itself.” – Bruce Lee, Enter the Dragon', medium: 'Graphite and charcoal', image: portrait, featured: true,
     alt: 'Pencil portrait of a bare-chested martial artist in a fighting stance, shaded in graphite with charcoal shadows.' },
-  { slug: 'then-and-now', title: 'Then and now', medium: 'Ink on paper', image: thenAndNow,
+  { slug: 'then-and-now', title: '“Westward Journey of the Monkey King”: Son Goku', medium: 'Ink on paper', image: thenAndNow,
     alt: 'Inked negative-space silhouette: a spiky-haired hero, and inside his outline his younger self holding a staff.' },
-  { slug: 'behind-the-glass', title: 'Behind the glass', medium: 'Charcoal and ink', image: behindTheGlass,
+  { slug: 'behind-the-glass', title: 'Walking Dead', medium: 'Charcoal and ink', image: behindTheGlass,
     alt: 'A blurred charcoal figure behind frosted glass, two dark handprints pressed against it with ink running down.' },
-  { slug: 'full-moon', title: 'Full moon watch', medium: 'Ink and coloured pencil', image: fullMoon,
+  { slug: 'full-moon', title: '“Self-sacrifice… A nameless shinobi who protects peace within its shadow. That is a true shinobi.” – Uchiha Itachi', medium: 'Ink and coloured pencil', image: fullMoon,
     alt: 'A cloaked figure sitting on top of a chimney in front of a huge full moon, with clouds and power lines below.' },
   { slug: 'clash', title: 'Clash', medium: 'Ink on paper', image: clash,
     alt: 'Bold black ink of a fighter with a clenched fist, with dramatic speed lines bursting outward.' },
