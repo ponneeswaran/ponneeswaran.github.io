@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import EmptyState from '../components/EmptyState.astro';
+import WorldMap from '../components/WorldMap.astro';
 import { coinData, countries, gradeLabels } from '../lib/coins';
+import { buildMap, displayName } from '../lib/worldmap';
 
 const { stats, coins, updated } = coinData;
 const countryList = countries(coins);
@@ -10,6 +12,7 @@ const sorted = [...coins].sort(
   (a, b) => a.issuer.localeCompare(b.issuer) || String(a.year ?? '').localeCompare(String(b.year ?? '')),
 );
 const fmt = (n: number) => n.toLocaleString('en-IN');
+const map = buildMap(coins);
 const updatedText = updated
   ? new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   : null;
@@ -29,6 +32,11 @@ const updatedText = updated
         <div><dt>countries</dt><dd>{fmt(stats.countries)}</dd></div>
       </dl>
 
+      <WorldMap map={map} />
+      {map.unmapped.length > 0 && (
+        <p class="unmapped">Not on the map: {map.unmapped.map(([name, n]) => `${name} (${n})`).join(', ')}.</p>
+      )}
+
       <div class="controls">
         <input id="q" type="search" placeholder="Search coins" aria-label="Search coins" autocomplete="off" />
         <select id="country" aria-label="Country">
@@ -36,11 +44,14 @@ const updatedText = updated
           {countryList.map(([name, n]) => <option value={name}>{name} ({n})</option>)}
         </select>
       </div>
-      <p class="count" id="count" aria-live="polite">{fmt(coins.length)} coins</p>
+      <div class="status">
+        <p class="count" id="count" aria-live="polite">{fmt(coins.length)} coins</p>
+        <button type="button" id="region-chip" class="chip" hidden><span id="region-name"></span> <span aria-hidden="true">✕</span><span class="sr-only">Clear country</span></button>
+      </div>
 
       <ul class="coins" id="coins">
         {sorted.map((c) => (
-          <li data-country={c.issuer} data-text={`${c.title ?? ''} ${c.issuer} ${c.year ?? ''} ${c.value ?? ''}`.toLowerCase()}>
+          <li data-country={c.issuer} data-region={map.regionOf.get(c.issuer) ?? ''} data-text={`${c.title ?? ''} ${c.issuer} ${c.year ?? ''} ${c.value ?? ''}`.toLowerCase()}>
             <a href={c.url} target="_blank" rel="noopener">
               <div class="thumb">
                 {c.obverse ? <img src={c.obverse} alt="" loading="lazy" decoding="async" /> : <span>No photo</span>}
@@ -54,6 +65,7 @@ const updatedText = updated
           </li>
         ))}
       </ul>
+      <script type="application/json" id="region-labels" set:html={JSON.stringify(Object.fromEntries(map.countries.filter((c) => c.count).map((c) => [c.name, displayName(c.name)])))} />
       <p class="note">
         Coin photos and details from <a href="https://en.numista.com/">Numista</a>.
         {updatedText && <> Updated {updatedText}.</>}
@@ -67,21 +79,42 @@ const updatedText = updated
   const country = document.getElementById('country') as HTMLSelectElement | null;
   const list = document.getElementById('coins');
   const count = document.getElementById('count');
-  if (q && country && list && count) {
+  const chip = document.getElementById('region-chip');
+  const chipName = document.getElementById('region-name');
+  const labels: Record<string, string> = JSON.parse(document.getElementById('region-labels')?.textContent || '{}');
+  let region = '';
+  if (q && country && list && count && chip && chipName) {
     const items = [...list.children] as HTMLElement[];
     const apply = () => {
       const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const c = country.value;
       let shown = 0;
       for (const li of items) {
-        const ok = (!c || li.dataset.country === c) && terms.every((t) => li.dataset.text!.includes(t));
+        const ok = (!c || li.dataset.country === c) && (!region || li.dataset.region === region) && terms.every((t) => li.dataset.text!.includes(t));
         li.hidden = !ok;
         if (ok) shown++;
       }
       count.textContent = `${shown.toLocaleString('en-IN')} coin${shown === 1 ? '' : 's'}`;
+      chip.hidden = !region;
+      chipName.textContent = labels[region] ?? region;
     };
     q.addEventListener('input', apply);
-    country.addEventListener('change', apply);
+    country.addEventListener('change', () => {
+      region = '';
+      document.dispatchEvent(new Event('region-clear'));
+      apply();
+    });
+    document.addEventListener('region-select', (e) => {
+      region = (e as CustomEvent<string>).detail;
+      country.value = '';
+      apply();
+      count.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    chip.addEventListener('click', () => {
+      region = '';
+      document.dispatchEvent(new Event('region-clear'));
+      apply();
+    });
     const fromUrl = new URLSearchParams(location.search).get('country');
     if (fromUrl) {
       country.value = fromUrl;
@@ -102,7 +135,12 @@ const updatedText = updated
     padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
   }
-  .count { color: var(--text-muted); font-size: var(--text-sm); margin: var(--space-3) 0; }
+  .unmapped { color: var(--text-muted); font-size: var(--text-xs); margin: calc(-1 * var(--space-4)) 0 var(--space-6); }
+  .status { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; scroll-margin-top: 5rem; }
+  .count { color: var(--text-muted); font-size: var(--text-sm); margin: 0; scroll-margin-top: 5rem; }
+  .chip { font: inherit; font-size: var(--text-sm); min-height: 2rem; padding: 0 var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--accent); background: transparent; color: var(--text); cursor: pointer; }
+  .chip[hidden] { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .coins { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
   .coins li[hidden] { display: none; }
   .coins a {

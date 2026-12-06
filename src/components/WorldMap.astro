@@ -1,0 +1,74 @@
+---
+// Choropleth of the collection. Tapping a country tells the page to filter by it
+// (a "region-select" event on the svg); the page owns the filtering.
+import type { buildMap } from '../lib/worldmap';
+type MapData = ReturnType<typeof buildMap>;
+interface Props { map: MapData }
+const { map } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+---
+<figure class="worldmap">
+  <svg id="worldmap" viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label={`World map of the collection: coins from ${map.countriesWithCoins} present-day countries`}>
+    <g class="land">
+      {map.countries.map((c) => (
+        c.count > 0 ? (
+          <path d={c.d} class={`l${c.level}`} data-region={c.name} tabindex="0" role="button" aria-label={`${c.label}: ${fmt(c.count)} coins`}><title>{c.label}: {fmt(c.count)}</title></path>
+        ) : (
+          <path d={c.d} class="l0" />
+        )
+      ))}
+    </g>
+    <g class="dots">
+      {map.dots.map((d) => (
+        <circle cx={d.x} cy={d.y} r="5" class={`l${d.level}`} data-region={d.name} tabindex="0" role="button" aria-label={`${d.label}: ${fmt(d.count)} coins`}><title>{d.label}: {fmt(d.count)}</title></circle>
+      ))}
+    </g>
+  </svg>
+  <figcaption>
+    <span class="legend" aria-hidden="true">
+      <span><i class="l1"></i>1–2</span><span><i class="l2"></i>3–9</span><span><i class="l3"></i>10–49</span><span><i class="l4"></i>50+</span>
+    </span>
+    <span class="hint">Tap a country to see its coins.</span>
+  </figcaption>
+</figure>
+
+<script>
+  const svg = document.getElementById('worldmap');
+  if (svg) {
+    const pick = (el: Element | null) => {
+      const r = el?.closest('[data-region]') as HTMLElement | null;
+      if (!r) return;
+      svg.querySelectorAll('.active').forEach((n) => n.classList.remove('active'));
+      svg.querySelectorAll(`[data-region="${CSS.escape(r.dataset.region!)}"]`).forEach((n) => n.classList.add('active'));
+      svg.dispatchEvent(new CustomEvent('region-select', { bubbles: true, detail: r.dataset.region }));
+    };
+    svg.addEventListener('click', (e) => pick(e.target as Element));
+    svg.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target as Element); }
+    });
+    document.addEventListener('region-clear', () => svg.querySelectorAll('.active').forEach((n) => n.classList.remove('active')));
+  }
+</script>
+
+<style>
+  .worldmap { margin: 0 0 var(--space-6); padding: var(--space-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  svg { display: block; width: 100%; height: auto; }
+  path, circle { stroke: var(--surface); stroke-width: 0.5; transition: fill var(--duration) var(--ease); }
+  .l0 { fill: var(--surface-sunken); }
+  .l1 { fill: color-mix(in srgb, var(--accent) 25%, var(--surface-sunken)); }
+  .l2 { fill: color-mix(in srgb, var(--accent) 50%, var(--surface-sunken)); }
+  .l3 { fill: color-mix(in srgb, var(--accent) 75%, var(--surface-sunken)); }
+  .l4 { fill: var(--accent); }
+  [data-region] { cursor: pointer; }
+  [data-region]:hover, [data-region]:focus-visible { stroke: var(--text); stroke-width: 1; outline: none; }
+  .active { stroke: var(--text); stroke-width: 1.5; }
+  circle { stroke-width: 1; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-1) 0; font-size: var(--text-xs); color: var(--text-muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .legend span { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .legend i { width: 0.75rem; height: 0.75rem; border-radius: 2px; display: inline-block; }
+  .legend i.l1 { background: color-mix(in srgb, var(--accent) 25%, var(--surface-sunken)); }
+  .legend i.l2 { background: color-mix(in srgb, var(--accent) 50%, var(--surface-sunken)); }
+  .legend i.l3 { background: color-mix(in srgb, var(--accent) 75%, var(--surface-sunken)); }
+  .legend i.l4 { background: var(--accent); }
+</style>
