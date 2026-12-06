@@ -4,9 +4,8 @@
 // zooms in on the sketchbook in the middle, and waits for a tap. Tapping
 // the book fades straight into the real sketchbook below.
 //
-// Plays every time you arrive here by a link (home tile, header, etc.).
-// Not on reload or back/forward, not when coming back from the gallery
-// wall, never with reduced motion or a ?p= deep link. ?intro forces it.
+// Plays every time the page opens, except with reduced motion or a ?p=
+// deep link to a page of the book. ?intro forces it.
 // Self-contained: delete this file and its one line in pages/sketches/index.astro
 // to drop it.
 import { getImage } from 'astro:assets';
@@ -233,10 +232,7 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
       var q = new URLSearchParams(location.search);
       var force = q.has('intro');
       var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      var byLink = !nav || nav.type === 'navigate';
-      var fromGallery = /\/sketches\/gallery\/?$/.test(document.referrer.split(/[?#]/)[0]);
-      if (force || (byLink && !fromGallery && !reduced && !q.has('p'))) {
+      if (force || (!reduced && !q.has('p'))) {
         document.documentElement.dataset.deskPlay = 'play';
       }
     } catch (e) {}
