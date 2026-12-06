@@ -1,39 +1,30 @@
 ---
-// A spiral-bound sketchbook you flip through. Each sketch is a leaf hinged on
-// the spiral; turning it swings it over to the left, showing the back of the
-// paper (with the drawing faintly showing through). On wide screens you see
-// both sides of the spread; on phones, one page with the spiral on its left.
-// Turn with a swipe or drag (the page follows your finger), a tap or click on
-// a page, the arrow buttons, or the arrow keys. ?p=N opens at sketch N.
+// A spiral-bound sketchbook you flip through, with real page curl: pages bend
+// from the corner you grab, with moving shadows (StPageFlip). On wide screens
+// it opens into a spread, where the left page is the back of the last sheet
+// (the drawing faintly shows through); on phones it's one page at a time.
+// Turn by dragging a corner, swiping, tapping a page, the buttons or the
+// arrow keys. ?p=N opens at sketch N.
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Leaf { image: ImageMetadata; alt: string; title: string; caption?: string }
 interface Props { leaves: Leaf[]; owner: string; backHref: string; cover?: { image: ImageMetadata; alt: string } }
 const { leaves, owner, backHref, cover } = Astro.props;
-const coverPic = cover ? await getImage({ src: cover.image, width: 900, format: 'webp', quality: 80 }) : null;
 
 const pics = await Promise.all(
   leaves.map((l) => getImage({ src: l.image, width: Math.min(1000, l.image.width), format: 'webp', quality: 78 })),
 );
+const coverPic = cover ? await getImage({ src: cover.image, width: 900, format: 'webp', quality: 80 }) : null;
 const rings = Array.from({ length: 13 });
 ---
-<div class="desk" data-book>
-  <div class="book" style={`--n: ${leaves.length + 1}`}>
-    <!-- Inside of the back cover: what you see after the last page -->
-    <div class="base">
-      <div class="face paper end">
-        <p class="hand">That's the whole book, for now.</p>
-        <a class="end-link" href={backHref}>See them all on the gallery wall</a>
-      </div>
-    </div>
-
-    <!-- Leaf 0 is the front cover -->
-    <div class="leaf" data-leaf>
-      <div class="face front cover">
+<div class="desk" data-book data-count={leaves.length}>
+  <div class="book-fit">
+    <div class="book" data-flip>
+      <div class="page cover" data-density="hard"><div class="inner">
         {coverPic && cover ? (
           <span class="cover-label cover-label--art">
-            <img src={coverPic.src} alt={cover.alt} loading="eager" decoding="async" />
+            <img src={coverPic.src} alt={cover.alt} decoding="async" />
             <span class="cover-hint">Sketchbook · swipe or tap to open</span>
           </span>
         ) : (
@@ -43,29 +34,31 @@ const rings = Array.from({ length: 13 });
             <span class="cover-hint">Swipe or tap to open</span>
           </span>
         )}
-      </div>
-      <div class="face back paper inside-cover">
+      </div></div>
+      <div class="page paper left" data-spread-only><div class="inner note">
         <p class="hand">Pencil, ink and charcoal.<br />{leaves.length} pieces.</p>
-      </div>
-    </div>
+      </div></div>
 
-    {leaves.map((l, i) => (
-      <div class="leaf" data-leaf>
-        <div class="face front paper">
+      {leaves.map((l, i) => [
+        <div class="page paper right">
           <figure class="sheet">
             <img src={pics[i].src} alt={l.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
             <figcaption class="hand">{l.title}{l.caption && <small> · {l.caption}</small>}</figcaption>
           </figure>
-          <span class="shade"></span>
-        </div>
-        <div class="face back paper">
+        </div>,
+        <div class="page paper left" data-spread-only>
           <img class="ghost" src={pics[i].src} alt="" loading="lazy" decoding="async" />
-          <span class="shade"></span>
-        </div>
-      </div>
-    ))}
+        </div>,
+      ])}
 
-    <div class="spiral" aria-hidden="true">
+      <div class="page paper right"><div class="inner note">
+        <p class="hand">That's the whole book, for now.</p>
+        <a class="end-link" href={backHref}>See them all on the gallery wall</a>
+      </div></div>
+      <div class="page cover back-cover" data-density="hard"></div>
+    </div>
+
+    <div class="spiral" data-spiral aria-hidden="true" hidden>
       {rings.map(() => <span class="ring"></span>)}
     </div>
   </div>
@@ -73,228 +66,149 @@ const rings = Array.from({ length: 13 });
 
 <div class="book-controls">
   <button type="button" class="turn" data-back aria-label="Previous page">‹</button>
-  <span class="where" data-where aria-live="polite"></span>
+  <span class="where" data-where aria-live="polite">Cover</span>
   <button type="button" class="turn" data-fwd aria-label="Next page">›</button>
 </div>
 
 <script>
+  import { PageFlip } from 'page-flip';
+
   const root = document.querySelector<HTMLElement>('[data-book]')!;
-  const book = root.querySelector<HTMLElement>('.book')!;
-  const leaves = [...root.querySelectorAll<HTMLElement>('[data-leaf]')];
+  const fit = root.querySelector<HTMLElement>('.book-fit')!;
+  const bookEl = root.querySelector<HTMLElement>('[data-flip]')!;
+  const spiral = root.querySelector<HTMLElement>('[data-spiral]')!;
   const where = document.querySelector('[data-where]')!;
   const back = document.querySelector<HTMLButtonElement>('[data-back]')!;
   const fwd = document.querySelector<HTMLButtonElement>('[data-fwd]')!;
-  const n = leaves.length;        // cover + sketches
-  const sketches = n - 1;
-  let current = 0;                // leaves before this one are turned
+  const count = Number(root.dataset.count);
 
-  const label = () => {
-    if (current === 0) return 'Cover';
-    if (current > sketches) return 'The end';
-    return `${current} of ${sketches}`;
-  };
+  // Page size ratio and limits. Below two minimum pages wide, it's one page at a time.
+  const W = 480, H = 632, MIN_W = 260;
+  const spread = root.offsetWidth >= MIN_W * 2 + 40 && innerHeight > 520;
+  root.classList.toggle('is-spread', spread);
+  // On phones a sheet's back isn't shown, so those pages are dropped.
+  if (!spread) root.querySelectorAll('[data-spread-only]').forEach((el) => el.remove());
 
-  // Stack order: turned leaves pile up on the left (latest on top),
-  // unturned leaves on the right (next one on top).
-  const restZ = (i: number) => (i < current ? i + 1 : n * 2 - i);
-
-  const render = (moving?: number) => {
-    leaves.forEach((leaf, i) => {
-      leaf.style.setProperty('--a', i < current ? '-180deg' : '0deg');
-      leaf.style.zIndex = String(i === moving ? n * 3 : restZ(i));
-      leaf.setAttribute('aria-hidden', String(i !== current && i !== current - 1));
-    });
-    book.classList.toggle('is-open', current > 0);
-    book.classList.toggle('is-closed-back', current > sketches);
-    where.textContent = label();
-    back.disabled = current === 0;
-    fwd.disabled = current >= n;
-    history.replaceState(null, '', current >= 1 && current <= sketches ? `?p=${current}` : location.pathname);
-  };
-
-  const turnTo = (target: number) => {
-    target = Math.max(0, Math.min(n, target));
-    if (target === current) return;
-    const moving = target > current ? current : target;
-    current = target;
-    leaves[moving].classList.remove('dragging');
-    render(moving);
-    // Keep the moving leaf on top until it lands.
-    leaves[moving].addEventListener('transitionend', () => {
-      leaves[moving].style.zIndex = String(restZ(moving));
-    }, { once: true });
-  };
-
-  fwd.addEventListener('click', () => turnTo(current + 1));
-  back.addEventListener('click', () => turnTo(current - 1));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turnTo(current + 1); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turnTo(current - 1); }
-  });
-
-  // Drag or swipe: the page follows the pointer, then finishes the turn.
-  let start: { x: number; y: number; t: number } | null = null;
-  let dragLeaf = -1, dir = 0, decided = false, lastA = 0;
-  const width = () => book.getBoundingClientRect().width;
-
-  book.addEventListener('pointerdown', (e) => {
-    if ((e.target as Element).closest('a')) return;
-    start = { x: e.clientX, y: e.clientY, t: performance.now() };
-    decided = false; dragLeaf = -1; dir = 0;
-  });
-  book.addEventListener('pointermove', (e) => {
-    if (!start) return;
-    const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    if (!decided) {
-      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      decided = true;
-      if (Math.abs(dy) > Math.abs(dx)) { start = null; return; } // a scroll, not a turn
-      dir = dx < 0 ? 1 : -1;
-      dragLeaf = dir === 1 ? current : current - 1;
-      if (dragLeaf < 0 || dragLeaf >= n) { start = null; return; }
-      book.setPointerCapture(e.pointerId);
-      leaves[dragLeaf].classList.add('dragging');
-      leaves[dragLeaf].style.zIndex = String(n * 3);
-    }
-    const p = Math.max(0, Math.min(1, (dir === 1 ? -dx : dx) / width()));
-    lastA = dir === 1 ? -180 * p : -180 * (1 - p);
-    leaves[dragLeaf].style.setProperty('--a', `${lastA}deg`);
-  });
-  const end = (e: PointerEvent) => {
-    if (!start) return;
-    const dx = e.clientX - start.x, dt = performance.now() - start.t;
-    if (!decided) {
-      // A tap: right side turns forward, left side turns back.
-      const r = book.getBoundingClientRect();
-      const onLeft = e.clientX < r.left + r.width * 0.3 || (current > 0 && e.clientX < r.left);
-      turnTo(current + (onLeft && current > 0 ? -1 : 1));
-    } else if (dragLeaf >= 0) {
-      const fast = Math.abs(dx) / Math.max(dt, 1) > 0.5;
-      const progress = dir === 1 ? -lastA / 180 : 1 + lastA / 180;
-      const leaf = leaves[dragLeaf];
-      leaf.classList.remove('dragging');
-      if (progress > 0.35 || fast) turnTo(dir === 1 ? current + 1 : current - 1);
-      else render(dragLeaf);
-      leaf.addEventListener('transitionend', () => { leaf.style.zIndex = String(restZ(dragLeaf)); }, { once: true });
-    }
-    start = null;
-  };
-  book.addEventListener('pointerup', end);
-  book.addEventListener('pointercancel', () => { if (dragLeaf >= 0) { leaves[dragLeaf].classList.remove('dragging'); render(); } start = null; });
+  // Sketch number <-> page index.
+  const pageOf = (n: number) => (spread ? 2 * n : n);
+  const sketchOf = (i: number) => (spread ? (i % 2 === 1 ? (i + 1) / 2 : i / 2) : i);
+  const last = spread ? 2 * count + 3 : count + 2;
 
   const p = Number(new URLSearchParams(location.search).get('p'));
-  if (p >= 1 && p <= sketches) {
-    current = p;
-    book.classList.add('no-anim');
-    render();
-    requestAnimationFrame(() => requestAnimationFrame(() => book.classList.remove('no-anim')));
-  } else render();
+  const startPage = p >= 1 && p <= count ? pageOf(p) : 0;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const book = new PageFlip(bookEl, {
+    width: W, height: H, size: 'stretch',
+    minWidth: MIN_W, maxWidth: 560, minHeight: 340, maxHeight: 740,
+    showCover: true, usePortrait: true, mobileScrollSupport: true,
+    flippingTime: reduced ? 1 : 900, maxShadowOpacity: 0.45, startPage, swipeDistance: 24,
+  } as any);
+  book.loadFromHTML(root.querySelectorAll<HTMLElement>('.page'));
+
+  const placeSpiral = () => {
+    const r = book.getBoundsRect();
+    spiral.hidden = false;
+    spiral.style.left = `${r.left + r.pageWidth}px`;
+    spiral.style.top = `${r.top}px`;
+    spiral.style.height = `${r.height}px`;
+  };
+
+  const update = (i: number) => {
+    const n = sketchOf(i);
+    where.textContent = i === 0 ? 'Cover' : n >= 1 && n <= count ? `${n} of ${count}` : 'The end';
+    back.disabled = i === 0;
+    fwd.disabled = i >= last;
+    history.replaceState(null, '', n >= 1 && n <= count && i !== 0 ? `?p=${n}` : location.pathname);
+    placeSpiral();
+  };
+
+  book.on('flip', (e) => update(Number(e.data)));
+  book.on('update', placeSpiral);
+  book.on('changeOrientation', () => location.reload());
+  window.addEventListener('resize', placeSpiral);
+  update(startPage);
+
+  fwd.addEventListener('click', () => book.flipNext('bottom'));
+  back.addEventListener('click', () => book.flipPrev('bottom'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); book.flipNext('bottom'); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); book.flipPrev('bottom'); }
+  });
 </script>
 
 <style>
-  @property --a { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+  /* StPageFlip's own layout rules (it ships them as a separate stylesheet). */
+  .book-fit :global(.stf__parent) { position: relative; display: block; box-sizing: border-box; transform: translateZ(0); touch-action: pan-y; }
+  .book-fit :global(.stf__wrapper) { position: relative; width: 100%; box-sizing: border-box; }
+  .book-fit :global(.stf__block) { position: absolute; width: 100%; height: 100%; box-sizing: border-box; perspective: 2000px; }
+  .book-fit :global(.stf__item) { display: none; position: absolute; transform-style: preserve-3d; }
+  .book-fit :global(.stf__outerShadow), .book-fit :global(.stf__innerShadow),
+  .book-fit :global(.stf__hardShadow), .book-fit :global(.stf__hardInnerShadow) { position: absolute; left: 0; top: 0; }
 
   .desk {
-    /* One page. A spread is two of these side by side on wide screens. */
-    --pw: min(86vw, 30rem, calc((100dvh - 13rem) * 0.76));
-    --ph: calc(var(--pw) / 0.76);
     --paper: #f6f0e4;
     --paper-back: #f1eadc;
     --board: #2c2a28;
-    position: relative;
-    display: flex; justify-content: center;
+    --holes: calc(100% / 13);
     padding: var(--space-4) 0 var(--space-3);
-    overflow: hidden;
-    touch-action: pan-y;
     user-select: none; -webkit-user-select: none;
   }
-  .book {
-    position: relative; width: var(--pw); height: var(--ph);
-    margin-left: 18px; /* room for the spiral on phones */
-    perspective: 2200px;
-    transition: transform 600ms var(--ease);
+  .book-fit {
+    position: relative; margin-inline: auto;
+    /* Keep the whole book (and the buttons) on screen. */
+    max-width: min(100%, calc((100dvh - 13rem) * 0.76));
+    padding-left: 14px; /* room for the spiral on phones */
   }
-  @media (min-width: 56rem) {
-    /* Closed: the book sits centred. Open: it slides right so the spread is centred. */
-    .book { margin-left: 0; transform: translateX(0); }
-    .book.is-open { transform: translateX(calc(var(--pw) / 2)); }
-    .book.is-closed-back { transform: translateX(var(--pw)); }
-  }
+  .is-spread .book-fit { max-width: min(100%, calc((100dvh - 16rem) * 0.76 * 2)); padding-left: 0; }
 
-  .base, .leaf { position: absolute; inset: 0; }
-  .base .face { box-shadow: 0 1px 0 #d8cfbd, 0 2px 0 #e9e1d1, 0 3px 0 #d8cfbd, 0 18px 40px rgb(0 0 0 / 0.28); }
-
-  .leaf {
-    transform-origin: left center;
-    transform-style: preserve-3d;
-    transform: rotateY(var(--a));
-    transition: --a 900ms cubic-bezier(0.45, 0.05, 0.25, 1);
-    cursor: pointer;
-  }
-  .leaf.dragging, .no-anim .leaf { transition: none; }
-  @media (prefers-reduced-motion: reduce) { .leaf { transition-duration: 1ms; } }
-
-  .face {
-    position: absolute; inset: 0; overflow: hidden;
-    backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 2px 6px 6px 2px;
-  }
-  .face.back { transform: rotateY(180deg); border-radius: 6px 2px 2px 6px; }
+  .page { overflow: hidden; }
+  .page :global(*) { pointer-events: none; }
+  .page .end-link { pointer-events: auto; }
 
   /* Paper, with punched holes along the spiral edge and a little curve shading. */
   .paper {
     background:
-      radial-gradient(circle, rgb(40 36 32 / 0.65) 0 3.5px, transparent 4px) 9px 0 / 8px calc(var(--ph) / 13) repeat-y,
+      radial-gradient(circle, rgb(40 36 32 / 0.65) 0 3.5px, transparent 4px) 9px 0 / 8px var(--holes) repeat-y,
       linear-gradient(to right, rgb(0 0 0 / 0.10), transparent 7%),
       var(--paper);
   }
-  .face.back.paper {
+  .is-spread .paper.left {
     background:
-      radial-gradient(circle, rgb(40 36 32 / 0.65) 0 3.5px, transparent 4px) calc(100% - 9px) 0 / 8px calc(var(--ph) / 13) repeat-y,
+      radial-gradient(circle, rgb(40 36 32 / 0.65) 0 3.5px, transparent 4px) calc(100% - 9px) 0 / 8px var(--holes) repeat-y,
       linear-gradient(to left, rgb(0 0 0 / 0.12), transparent 9%),
       var(--paper-back);
   }
-  .front.paper { box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.06); }
 
   .sheet {
     margin: 0; position: absolute; inset: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
     padding: 6% 6% 4% calc(6% + 14px);
   }
-  .sheet img {
-    flex: 1; min-height: 0; width: 100%; object-fit: contain;
-    mix-blend-mode: multiply; /* lets the photo's paper melt into the page */
-    pointer-events: none;
-  }
+  .sheet img { flex: 1; min-height: 0; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
   .ghost {
     position: absolute; inset: 6% calc(6% + 14px) 12% 6%; width: auto; height: auto; max-width: none;
-    object-fit: contain; transform: scaleX(-1); opacity: 0.06; filter: grayscale(1) contrast(1.6) blur(0.6px);
+    object-fit: contain; transform: scaleX(-1); opacity: 0.04; filter: grayscale(1) contrast(1.6) blur(0.6px);
     -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent);
-    mix-blend-mode: multiply; pointer-events: none;
+    mix-blend-mode: multiply;
   }
   .hand {
     font-family: "Bradley Hand", "Segoe Print", "Comic Neue", "Chalkboard SE", cursive;
     color: #3d3a36; font-size: clamp(0.9rem, 0.75rem + 0.6vw, 1.15rem); text-align: center; line-height: 1.3;
   }
   .hand small { font-size: 0.8em; color: #6d675f; }
-
-  /* Shading follows the turn angle: darker as the page tips toward you. */
-  .shade {
-    position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to right, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.05) 60%, rgb(255 255 255 / 0.15));
-    opacity: calc(sin(var(--a)) * -0.9);
-  }
-  .back .shade { background: linear-gradient(to left, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.05) 60%, rgb(255 255 255 / 0.15)); }
+  .inner { position: absolute; inset: 0; display: grid; place-items: center; }
+  .note { display: grid; place-items: center; align-content: center; gap: var(--space-3); padding: 12%; }
+  .end-link { color: #9a4f12; font-weight: var(--weight-medium); font-size: var(--text-sm); }
 
   /* Covers */
   .cover {
     background:
-      radial-gradient(circle, rgb(0 0 0 / 0.75) 0 3.5px, transparent 4px) 9px 0 / 8px calc(var(--ph) / 13) repeat-y,
+      radial-gradient(circle, rgb(0 0 0 / 0.75) 0 3.5px, transparent 4px) 9px 0 / 8px var(--holes) repeat-y,
       repeating-linear-gradient(45deg, rgb(255 255 255 / 0.015) 0 2px, transparent 2px 5px),
       linear-gradient(160deg, #3a3734, var(--board));
-    box-shadow: 0 18px 40px rgb(0 0 0 / 0.3);
-    display: grid; place-items: center;
   }
+  .back-cover { background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.015) 0 2px, transparent 2px 5px), linear-gradient(200deg, #3a3734, var(--board)); }
   .cover-label {
     display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
     padding: var(--space-4) var(--space-5); background: #efe6d2; color: #2b2723; border-radius: 3px;
@@ -302,25 +216,24 @@ const rings = Array.from({ length: 13 });
     transform: rotate(-1.5deg);
   }
   .cover-label--art { width: 82%; padding: var(--space-2) var(--space-2) var(--space-3); gap: var(--space-2); transform: rotate(-2deg); }
-  .cover-label--art img { width: 100%; height: auto; mix-blend-mode: multiply; pointer-events: none; }
+  .cover-label--art img { width: 100%; height: auto; mix-blend-mode: multiply; }
   .cover-kicker { font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: #6d675f; }
   .cover-label strong { font-family: "Bradley Hand", "Segoe Print", cursive; font-size: var(--text-lg); font-weight: 700; }
   .cover-hint { font-size: var(--text-xs); color: #6d675f; }
-  .inside-cover, .end { display: grid; place-items: center; align-content: center; gap: var(--space-3); padding: 12%; }
-  .end-link { color: var(--accent); font-weight: var(--weight-medium); font-size: var(--text-sm); }
 
-  /* The spiral sits on the hinge, above every page. */
+  /* The spiral sits on the hinge, above the pages. */
   .spiral {
-    position: absolute; top: 0; bottom: 0; left: -12px; width: 26px; z-index: 999;
+    position: absolute; width: 26px; margin-left: -13px; z-index: 50;
     display: flex; flex-direction: column; justify-content: space-around; pointer-events: none;
   }
+  .spiral[hidden] { display: none; }
   .ring {
     display: block; height: 7px; border-radius: 6px;
     background: linear-gradient(to bottom, #6a6762, #1e1d1b 55%, #3b3936);
     box-shadow: 0 2px 2px rgb(0 0 0 / 0.35);
   }
 
-  .book-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
+  .book-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-3); }
   .turn {
     all: unset; width: var(--tap); height: var(--tap); display: grid; place-items: center; cursor: pointer;
     border-radius: var(--radius-full); border: 1px solid var(--border); background: var(--surface);
