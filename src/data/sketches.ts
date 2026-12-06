@@ -52,7 +52,7 @@ export const sketches: Sketch[] = [
     alt: 'The name "Sree" in gothic ink calligraphy, written as an ambigram that reads the same upside down.' },
   { slug: 'saiyan-prince', title: '“Unleash your hidden potential” Son Gohan', medium: 'Ink on paper', image: saiyanPrince,
     alt: 'Black ink close-up of a scowling warrior with tall, swept-back spiky hair.' },
-  { slug: 'music', title: 'Music: A language without words', medium: 'Charcoal and ink', image: music,
+  { slug: 'music', title: 'Music: A language without words', medium: 'Charcoal', image: music,
     alt: 'Charcoal drawing of a girl seen from behind, with a bass clef for an ear and a line of sheet music flowing out across a dark, smoky background.' },
   { slug: 'fairy', title: '“My little fairy”', medium: 'Ink line art', image: fairy,
     alt: 'Flowing ink line art of a winged fairy with long swirling hair, her body drawn in ornamental tribal-style curves.' },
