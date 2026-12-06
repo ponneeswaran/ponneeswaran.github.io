@@ -51,7 +51,7 @@ export const sketches: Sketch[] = [
     alt: 'The name "Sree" in gothic ink calligraphy, written as an ambigram that reads the same upside down.' },
   { slug: 'saiyan-prince', title: '“Unleash your hidden potential” Son Gohan', medium: 'Ink on paper', image: saiyanPrince,
     alt: 'Black ink close-up of a scowling warrior with tall, swept-back spiky hair.' },
-  { slug: 'fairy', title: 'Fairy', medium: 'Ink line art', image: fairy,
+  { slug: 'fairy', title: '“My little fairy”', medium: 'Ink line art', image: fairy,
     alt: 'Flowing ink line art of a winged fairy with long swirling hair, her body drawn in ornamental tribal-style curves.' },
   { slug: 'name-graffiti', title: 'My name, in graffiti', medium: 'Ink and pencil', image: nameGraffiti,
     alt: 'The name Ponneeswaran in graffiti lettering, with a small cartoon character peeking up from the corner saying "Bello!".' },
