@@ -17,7 +17,7 @@ const updatedText = updated
   : null;
 ---
 <Base title="Coin collection" description="Ponneeswaran's coin collection: cabinets of coins from countries around the world, catalogued on Numista.">
-  <PageHeader eyebrow="Numismatics" title="The coin hall" lede="My collection, arranged in cabinets by theme. Step up to one to open its case." />
+  <PageHeader eyebrow="Numismatics" title="The coin hall" lede="My collection from around the world, arranged in cabinets by theme. Tap a country, or step up to a cabinet to open its case." />
 
   {coins.length === 0 ? (
     <EmptyState title="The collection is loading from Numista">It updates once a day. Check back soon.</EmptyState>
@@ -29,17 +29,19 @@ const updatedText = updated
         <div><dt>countries</dt><dd>{fmt(stats.countries)}</dd></div>
       </dl>
 
+      <section class="world">
+        <h2 class="section-title">Around the world</h2>
+        <WorldMap map={map} />
+        {map.unmapped.length > 0 && (
+          <p class="unmapped">Not on the map: {map.unmapped.map(([name, n]) => `${name} (${n})`).join(', ')}.</p>
+        )}
+      </section>
+
       <h2 class="section-title">Cabinets</h2>
       <div class="hall grid-12">
         {halls.map((c) => <Cabinet class="md:span-6" cabinet={c} href={`/coins/${c.slug}/`} />)}
         <Cabinet class="md:span-6" cabinet={everything} href="/coins/all/" label="The whole collection" />
       </div>
-
-      <h2 class="section-title">Around the world</h2>
-      <WorldMap map={map} />
-      {map.unmapped.length > 0 && (
-        <p class="unmapped">Not on the map: {map.unmapped.map(([name, n]) => `${name} (${n})`).join(', ')}.</p>
-      )}
 
       <p class="note">
         Coin photos and details from <a href="https://en.numista.com/">Numista</a>.
@@ -64,7 +66,8 @@ const updatedText = updated
   .stats dt { color: var(--text-muted); font-size: var(--text-sm); }
   .section-title { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
   .hall { margin-bottom: var(--space-8); }
-  .unmapped { color: var(--text-muted); font-size: var(--text-xs); margin: calc(-1 * var(--space-4)) 0 var(--space-6); }
+  .unmapped { color: var(--text-muted); font-size: var(--text-xs); margin: calc(-1 * var(--space-4)) 0 0; }
+  .world { margin-bottom: var(--space-8); }
   .note { color: var(--text-muted); font-size: var(--text-sm); margin-top: var(--space-6); }
   .note a { color: var(--accent); }
 </style>
