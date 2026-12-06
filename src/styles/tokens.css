@@ -61,6 +61,7 @@
   --text-muted: #6b6762;
   --border: #e6e2dc;
   --accent: #9a4f12;
+  --map: #1f6fb2; /* world map shading: blue in light mode */
   --feature-bg: #1a1918;
   --feature-text: #faf9f7;
   --feature-muted: #b9b4ad;
@@ -81,6 +82,7 @@
   --text-muted: #a19c95;
   --border: #2e2c29;
   --accent: #e8a368;
+  --map: var(--accent);
   --feature-bg: #2a2724;
   --feature-text: #f2efea;
   --feature-muted: #b9b4ad;
@@ -103,6 +105,7 @@
     --text-muted: #a19c95;
     --border: #2e2c29;
     --accent: #e8a368;
+    --map: var(--accent);
     --feature-bg: #2a2724;
   --feature-text: #f2efea;
   --feature-muted: #b9b4ad;

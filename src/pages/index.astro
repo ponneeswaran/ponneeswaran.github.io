@@ -1,6 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import { coinData, featured, face } from '../lib/coins';
+
+const { stats, coins } = coinData;
+const coinStat = stats.pieces > 0
+  ? { value: stats.pieces.toLocaleString('en-IN'), label: `coins · ${stats.countries} countries` }
+  : { value: '760+', label: 'coins' };
+const picks = featured(coins, 4);
 ---
 <Base>
   <section class="hero grid-12">
@@ -32,11 +39,16 @@ import Card from '../components/Card.astro';
       href="/coins/"
       eyebrow="Numismatics"
       icon="coin"
-      stat={{ value: '760+', label: 'coins' }}
+      stat={coinStat}
       title="Coin collection"
       cta="Browse"
     >
       From countries around the world, catalogued on Numista.
+      {picks.length > 0 && (
+        <span class="coin-strip">
+          {picks.map((c) => <img src={face(c)} alt="" loading="lazy" decoding="async" />)}
+        </span>
+      )}
     </Card>
 
     <Card class="md:span-4" href="/sketches/" eyebrow="Art" icon="pencil" title="Pencil sketches" cta="See the gallery">
@@ -56,4 +68,6 @@ import Card from '../components/Card.astro';
 <style>
   .hero { padding-block: var(--space-7) var(--space-6); }
   @media (min-width: 48rem) { .hero { padding-block: var(--space-9) var(--space-7); } }
+  .coin-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-top: var(--space-3); }
+  .coin-strip img { aspect-ratio: 1; width: 100%; object-fit: contain; }
 </style>
