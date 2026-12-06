@@ -1,0 +1,61 @@
+---
+// The one card used across the site. The whole card is the link, so the tap target is large.
+// variant "feature" inverts colours to make it the page's focal point; use it once per page.
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  eyebrow?: string;
+  icon?: 'coin' | 'play' | 'pencil' | 'pen' | 'user';
+  cta?: string;
+  stat?: { value: string; label: string };
+  variant?: 'default' | 'feature';
+  class?: string;
+}
+const { href, title, eyebrow, icon, cta, stat, variant = 'default', class: cls } = Astro.props;
+---
+<a class:list={['card', `card--${variant}`, cls]} href={href}>
+  <div class="top">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    {icon && <span class="icon"><Icon name={icon} size={22} /></span>}
+  </div>
+  {stat && (
+    <p class="stat"><span class="stat-value">{stat.value}</span> <span class="stat-label">{stat.label}</span></p>
+  )}
+  <h2 class="title">{title}</h2>
+  <div class="body"><slot /></div>
+  {cta && <span class="cta">{cta} <Icon name="arrow" size={18} /></span>}
+</a>
+
+<style>
+  .card {
+    display: flex; flex-direction: column; gap: var(--space-3);
+    height: 100%; min-height: 12rem; padding: var(--space-5);
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  }
+  .card:hover { border-color: var(--text-muted); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .card:active { transform: translateY(0); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .icon { color: var(--text-muted); margin-left: auto; }
+  .title { font-size: var(--text-md); }
+  .body { color: var(--text-muted); max-width: var(--measure); }
+  .stat { display: flex; align-items: baseline; gap: var(--space-2); margin-block: var(--space-2) 0; }
+  .stat-value { font-size: var(--text-xl); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat-label { color: var(--text-muted); font-size: var(--text-sm); }
+  .cta { display: inline-flex; align-items: center; gap: var(--space-1); margin-top: auto; padding-top: var(--space-2); font-weight: var(--weight-medium); font-size: var(--text-sm); }
+  .cta :global(svg) { transition: transform var(--duration) var(--ease); }
+  .card:hover .cta :global(svg) { transform: translateX(3px); }
+
+  /* Feature: inverted, larger type, the focal point */
+  .card--feature { background: var(--feature-bg); color: var(--feature-text); border-color: var(--feature-bg); min-height: 16rem; }
+  .card--feature:hover { border-color: var(--feature-bg); }
+  .card--feature .eyebrow, .card--feature .icon, .card--feature .body { color: var(--feature-muted); }
+  .card--feature .title { font-size: var(--text-xl); }
+  .card--feature .cta { color: var(--feature-accent); font-size: var(--text-base); }
+
+  @media (min-width: 48rem) { .card { padding: var(--space-6); } }
+</style>

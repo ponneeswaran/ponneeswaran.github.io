@@ -1,0 +1,17 @@
+{
+  "name": "ponneeswaran-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "postinstall": "node scripts/cf-build.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

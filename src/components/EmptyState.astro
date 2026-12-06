@@ -1,0 +1,20 @@
+---
+// Shown where content is still on its way. Says what will appear and where to go meanwhile.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<div class="empty">
+  <p class="title">{title}</p>
+  <div class="body"><slot /></div>
+</div>
+
+<style>
+  .empty {
+    display: grid; gap: var(--space-2); justify-items: start;
+    padding: var(--space-6) var(--space-5);
+    background: var(--surface-sunken); border: 1px dashed var(--border); border-radius: var(--radius);
+  }
+  .title { font-weight: var(--weight-medium); }
+  .body { color: var(--text-muted); max-width: var(--measure); }
+  .body :global(a) { color: var(--accent); text-underline-offset: 0.2em; }
+</style>

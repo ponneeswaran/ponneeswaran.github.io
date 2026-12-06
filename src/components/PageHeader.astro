@@ -1,0 +1,13 @@
+---
+interface Props { title: string; eyebrow?: string; lede?: string }
+const { title, eyebrow, lede } = Astro.props;
+---
+<header class="page-header">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+</header>
+
+<style>
+  .page-header { display: grid; gap: var(--space-3); padding-block: var(--space-7) var(--space-6); }
+</style>

@@ -1,10 +1,13 @@
 // Cloudflare Workers config, used only for branch/PR preview links.
 // The live site is still deployed from master by GitHub Pages (.github/workflows/deploy.yml).
+// The Worker's build settings in the Cloudflare dashboard must run `npm run build` first,
+// because Workers Builds ignores a `build` section here. That produces ./dist.
 {
   "name": "ponneeswaran-github-io",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./site"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   },
   "preview_urls": true,
   // Required by `wrangler preview`, which builds the branch previews. Can stay empty.

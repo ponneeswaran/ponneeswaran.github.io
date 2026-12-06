@@ -1,0 +1,79 @@
+---
+// Living style guide: tokens and components in one place. Not linked from the nav.
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Card from '../components/Card.astro';
+import EmptyState from '../components/EmptyState.astro';
+
+const colors = [
+  ['--bg', 'Background · 60%'],
+  ['--surface', 'Surface · 30%'],
+  ['--ink', 'Ink · 30%'],
+  ['--text-muted', 'Muted text'],
+  ['--border', 'Border'],
+  ['--accent', 'Accent · 10%'],
+];
+const type = [
+  ['--text-2xl', 'Page title'],
+  ['--text-xl', 'Feature title'],
+  ['--text-lg', 'Section'],
+  ['--text-md', 'Card title, lede'],
+  ['--text-base', 'Body'],
+  ['--text-sm', 'Meta, nav'],
+  ['--text-xs', 'Eyebrow'],
+];
+const spaces = ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5', '--space-6', '--space-7', '--space-8'];
+---
+<Base title="Design system" noindex>
+  <PageHeader eyebrow="Internal" title="Design system" lede="The tokens and components every page is built from. Toggle the theme to check both." />
+
+  <section class="section stack">
+    <h2>Colour (60-30-10)</h2>
+    <div class="swatches">
+      {colors.map(([v, label]) => (
+        <div class="swatch"><span class="chip" style={`background: var(${v})`} /><span>{label}</span><code>{v}</code></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section stack">
+    <h2>Type scale (×1.25)</h2>
+    {type.map(([v, label]) => (
+      <p class="type-row" style={`font-size: var(${v})`}>{label} <code>{v}</code></p>
+    ))}
+  </section>
+
+  <section class="section stack">
+    <h2>Spacing</h2>
+    {spaces.map((v) => (
+      <div class="space-row"><span class="bar" style={`width: var(${v})`} /><code>{v}</code></div>
+    ))}
+  </section>
+
+  <section class="section stack">
+    <h2>Cards on the 12-column grid</h2>
+    <div class="grid-12">
+      <Card class="md:span-8" variant="feature" href="#" eyebrow="Feature" icon="play" title="Feature card" cta="Action">Once per page: the focal point.</Card>
+      <Card class="md:span-4" href="#" eyebrow="Stat" icon="coin" stat={{ value: '760+', label: 'items' }} title="Card with stat" cta="Action">Numbers in accent.</Card>
+      <Card class="md:span-6" href="#" eyebrow="Default" icon="pen" title="Default card" cta="Action">Half width.</Card>
+      <Card class="md:span-6" href="#" eyebrow="Default" icon="user" title="Default card" cta="Action">Half width.</Card>
+    </div>
+  </section>
+
+  <section class="section stack">
+    <h2>Empty state</h2>
+    <EmptyState title="Something is coming soon">Say what will appear and <a href="#">where to go meanwhile</a>.</EmptyState>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: var(--space-6); border-top: 1px solid var(--border); }
+  code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+  .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+  .swatch { display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+  .chip { height: 4rem; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+  .type-row { line-height: var(--leading-tight); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); }
+  .type-row code { font-weight: var(--weight-regular); letter-spacing: 0; }
+  .space-row { display: flex; align-items: center; gap: var(--space-3); }
+  .bar { height: var(--space-4); background: var(--accent); border-radius: 2px; }
+</style>
