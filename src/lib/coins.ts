@@ -1,4 +1,5 @@
 import data from '../../data/coins.json';
+import types from '../../data/numista-types.json';
 
 export interface Coin {
   id: number;
@@ -57,4 +58,65 @@ export function featured(coins: Coin[], n = 4) {
   const day = Math.floor(Date.now() / 86_400_000);
   const step = Math.max(1, Math.floor(withPhotos.length / n));
   return Array.from({ length: n }, (_, i) => withPhotos[(day * 7 + i * step) % withPhotos.length]);
+}
+
+
+const typeCache = types as Record<string, { obverseLarge?: string; reverseLarge?: string; weight?: number; size?: number }>;
+
+/** Large photos and physical details come from the cached catalogue, so no extra API calls. */
+export function details(c: Coin) {
+  const t = (c.typeId && typeCache[String(c.typeId)]) || {};
+  return {
+    obverseLarge: t.obverseLarge ?? c.obverse,
+    reverseLarge: t.reverseLarge ?? c.reverse,
+    weight: t.weight,
+    size: t.size,
+  };
+}
+
+export const slugify = (s: string) =>
+  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'collection';
+
+export interface Cabinet {
+  name: string;
+  slug: string;
+  coins: Coin[];
+  pieces: number;
+  countries: number;
+}
+
+/** One cabinet per Numista collection, biggest first, with coins ordered by country then year. */
+export function cabinets(coins: Coin[]): Cabinet[] {
+  const groups = new Map<string, Coin[]>();
+  for (const c of coins) {
+    const name = c.collection || 'Uncategorised';
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name)!.push(c);
+  }
+  const used = new Set<string>();
+  return [...groups]
+    .map(([name, list]) => {
+      let slug = slugify(name);
+      while (used.has(slug)) slug += '-2';
+      used.add(slug);
+      const sorted = [...list].sort(
+        (a, b) => a.issuer.localeCompare(b.issuer) || String(a.year ?? '').localeCompare(String(b.year ?? '')),
+      );
+      return {
+        name,
+        slug,
+        coins: sorted,
+        pieces: list.reduce((n, c) => n + (c.quantity || 1), 0),
+        countries: new Set(list.map((c) => c.issuer)).size,
+      };
+    })
+    .sort((a, b) => b.coins.length - a.coins.length || a.name.localeCompare(b.name));
+}
+
+/** A few coins with photos to show through a cabinet's glass, spread across the cabinet. */
+export function preview(list: Coin[], n = 5) {
+  const withPhotos = list.filter((c) => c.obverse);
+  if (withPhotos.length <= n) return withPhotos;
+  const step = withPhotos.length / n;
+  return Array.from({ length: n }, (_, i) => withPhotos[Math.floor(i * step)]);
 }

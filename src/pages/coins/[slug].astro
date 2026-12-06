@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import DisplayCase from '../../components/DisplayCase.astro';
+import { coinData, cabinets, type Cabinet } from '../../lib/coins';
+
+export function getStaticPaths() {
+  return cabinets(coinData.coins)
+    .filter((c) => c.slug !== 'all')
+    .map((cabinet) => ({ params: { slug: cabinet.slug }, props: { cabinet } }));
+}
+
+const { cabinet } = Astro.props as { cabinet: Cabinet };
+const lede = `${cabinet.coins.length.toLocaleString('en-IN')} coins from ${cabinet.countries} ${cabinet.countries === 1 ? 'country' : 'countries'}. Tap a coin to see it up close.`;
+---
+<Base title={`${cabinet.name} · Coin collection`} description={`${cabinet.name}: ${lede}`}>
+  <p class="crumb"><a href="/coins/">← The coin hall</a></p>
+  <PageHeader eyebrow="Cabinet" title={cabinet.name} lede={lede} />
+  <DisplayCase coins={cabinet.coins} />
+</Base>
+
+<style>
+  .crumb { margin: var(--space-5) 0 calc(-1 * var(--space-5)); font-size: var(--text-sm); }
+  .crumb a { color: var(--text-muted); text-decoration: none; }
+  .crumb a:hover { color: var(--text); }
+</style>

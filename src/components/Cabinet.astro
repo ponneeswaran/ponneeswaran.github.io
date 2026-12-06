@@ -1,0 +1,51 @@
+---
+// A cabinet in the coin hall: a wooden frame with a few coins visible through
+// the glass and a brass plaque. The whole cabinet links to its display case.
+import { preview, type Cabinet } from '../lib/coins';
+interface Props { cabinet: Cabinet; href: string; label?: string; class?: string }
+const { cabinet, href, label, class: cls } = Astro.props;
+const shown = preview(cabinet.coins, 5);
+const fmt = (n: number) => n.toLocaleString('en-IN');
+---
+<a class:list={['cabinet', cls]} href={href}>
+  <span class="glass">
+    <span class="shelf">
+      {shown.map((c) => <img src={c.obverse} alt="" loading="lazy" decoding="async" />)}
+    </span>
+  </span>
+  <span class="plaque">
+    <strong>{label ?? cabinet.name}</strong>
+    <span>{fmt(cabinet.coins.length)} coins · {cabinet.countries} {cabinet.countries === 1 ? 'country' : 'countries'}</span>
+  </span>
+</a>
+
+<style>
+  .cabinet {
+    display: flex; flex-direction: column; gap: var(--space-3); height: 100%;
+    padding: 12px 12px var(--space-4);
+    background: linear-gradient(160deg, #6b4428, #3a2312 55%, #5a3820);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.15);
+    text-decoration: none;
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  }
+  .cabinet:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+  .glass {
+    position: relative; display: block; border-radius: 6px; padding: var(--space-4) var(--space-3);
+    background:
+      linear-gradient(115deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 35%),
+      radial-gradient(ellipse at 50% 120%, rgba(0,0,0,0.5), transparent 60%),
+      #3b1426;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.6);
+  }
+  .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); align-items: center; }
+  .shelf img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; transform: scale(1); box-shadow: 0 4px 8px rgba(0,0,0,0.55); background: #2a0d1a; }
+  .plaque {
+    align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+    padding: 6px 14px; border-radius: 4px;
+    background: linear-gradient(180deg, #e9d29a, #c9a55a 60%, #b08d45);
+    color: #2b1d08; box-shadow: 0 1px 3px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+  .plaque strong { font-size: var(--text-sm); }
+  .plaque span { font-size: var(--text-xs); opacity: 0.8; }
+</style>

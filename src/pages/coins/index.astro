@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import Cabinet from '../../components/Cabinet.astro';
+import WorldMap from '../../components/WorldMap.astro';
+import { coinData, cabinets } from '../../lib/coins';
+import { buildMap } from '../../lib/worldmap';
+
+const { stats, coins, updated } = coinData;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+const map = buildMap(coins);
+const halls = cabinets(coins);
+const everything = { name: 'All coins', slug: 'all', coins, pieces: stats.pieces, countries: stats.countries };
+const updatedText = updated
+  ? new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  : null;
+---
+<Base title="Coin collection" description="Ponneeswaran's coin collection: cabinets of coins from countries around the world, catalogued on Numista.">
+  <PageHeader eyebrow="Numismatics" title="The coin hall" lede="My collection, arranged in cabinets by theme. Step up to one to open its case." />
+
+  {coins.length === 0 ? (
+    <EmptyState title="The collection is loading from Numista">It updates once a day. Check back soon.</EmptyState>
+  ) : (
+    <>
+      <dl class="stats">
+        <div><dt>coins</dt><dd>{fmt(stats.pieces)}</dd></div>
+        <div><dt>different types</dt><dd>{fmt(stats.types)}</dd></div>
+        <div><dt>countries</dt><dd>{fmt(stats.countries)}</dd></div>
+      </dl>
+
+      <h2 class="section-title">Cabinets</h2>
+      <div class="hall grid-12">
+        {halls.map((c) => <Cabinet class="md:span-6" cabinet={c} href={`/coins/${c.slug}/`} />)}
+        <Cabinet class="md:span-6" cabinet={everything} href="/coins/all/" label="The whole collection" />
+      </div>
+
+      <h2 class="section-title">Around the world</h2>
+      <WorldMap map={map} />
+      {map.unmapped.length > 0 && (
+        <p class="unmapped">Not on the map: {map.unmapped.map(([name, n]) => `${name} (${n})`).join(', ')}.</p>
+      )}
+
+      <p class="note">
+        Coin photos and details from <a href="https://en.numista.com/">Numista</a>.
+        {updatedText && <> Updated {updatedText}.</>}
+      </p>
+    </>
+  )}
+</Base>
+
+<script>
+  // On the hall, tapping a country opens the whole collection filtered to it.
+  document.addEventListener('region-select', (e) => {
+    const region = (e as CustomEvent<string>).detail;
+    location.href = `/coins/all/?region=${encodeURIComponent(region)}`;
+  });
+</script>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin: 0 0 var(--space-7); }
+  .stats div { display: flex; flex-direction: column-reverse; padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .stats dd { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stats dt { color: var(--text-muted); font-size: var(--text-sm); }
+  .section-title { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+  .hall { margin-bottom: var(--space-8); }
+  .unmapped { color: var(--text-muted); font-size: var(--text-xs); margin: calc(-1 * var(--space-4)) 0 var(--space-6); }
+  .note { color: var(--text-muted); font-size: var(--text-sm); margin-top: var(--space-6); }
+  .note a { color: var(--accent); }
+</style>

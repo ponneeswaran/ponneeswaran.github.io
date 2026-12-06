@@ -1,0 +1,277 @@
+---
+// A museum display case: coins on velvet with brass label plaques, 24 per page.
+// Tapping a coin opens it large; tapping the large coin flips it to the reverse.
+// With `filters`, adds search plus country and collection dropdowns (and honours
+// ?country=, ?collection= and ?region= in the URL).
+import { gradeLabels, details, countries, collections, type Coin } from '../lib/coins';
+
+interface Props {
+  coins: Coin[];
+  filters?: boolean;
+  regionOf?: Map<string, string>;
+  regionLabels?: Record<string, string>;
+}
+const { coins, filters = false, regionOf, regionLabels = {} } = Astro.props;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+const countryList = filters ? countries(coins) : [];
+const collectionList = filters ? collections(coins) : [];
+---
+<div class="case-wrap" data-case>
+  <div class="controls" class:list={[{ 'has-filters': filters }]}>
+    <input type="search" data-q placeholder="Search this case" aria-label="Search coins" autocomplete="off" />
+    {filters && (
+      <select data-country aria-label="Country">
+        <option value="">All countries</option>
+        {countryList.map(([name, n]) => <option value={name}>{name} ({n})</option>)}
+      </select>
+    )}
+    {filters && collectionList.length > 1 && (
+      <select data-collection aria-label="Collection">
+        <option value="">All collections</option>
+        {collectionList.map(([name, n]) => <option value={name}>{name} ({n})</option>)}
+      </select>
+    )}
+  </div>
+  <div class="status">
+    <p class="count" data-count aria-live="polite">{fmt(coins.length)} coins</p>
+    <button type="button" class="chip" data-chip hidden><span data-chip-name></span> <span aria-hidden="true">✕</span><span class="sr-only">Clear country</span></button>
+  </div>
+
+  <div class="velvet">
+    <ul class="coins" data-list>
+      {coins.map((c) => {
+        const d = details(c);
+        return (
+          <li
+            data-country={c.issuer}
+            data-collection={c.collection ?? ''}
+            data-region={regionOf?.get(c.issuer) ?? ''}
+            data-text={`${c.title ?? ''} ${c.issuer} ${c.year ?? ''} ${c.value ?? ''}`.toLowerCase()}
+          >
+            <button
+              type="button"
+              class="coin"
+              data-title={c.title}
+              data-issuer={c.issuer}
+              data-year={c.year ?? ''}
+              data-grade={c.grade ? `${c.grade.toUpperCase()} · ${gradeLabels[c.grade] ?? ''}` : ''}
+              data-value={c.value ?? ''}
+              data-composition={c.composition ?? ''}
+              data-size={d.size ? `${d.size} mm` : ''}
+              data-weight={d.weight ? `${d.weight} g` : ''}
+              data-obverse={d.obverseLarge ?? ''}
+              data-reverse={d.reverseLarge ?? ''}
+              data-url={c.url ?? ''}
+            >
+              <span class="mount">
+                {c.obverse ? <img src={c.obverse} alt="" loading="lazy" decoding="async" /> : <span class="blank">No photo</span>}
+              </span>
+              <span class="plaque">
+                <strong>{c.title}</strong>
+                <span>{c.issuer}{c.year ? ` · ${c.year}` : ''}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+  <nav class="pager" data-pager aria-label="Pages" hidden>
+    <button type="button" data-prev>← Previous</button>
+    <span data-page-info aria-live="polite"></span>
+    <button type="button" data-next>Next →</button>
+  </nav>
+
+  <dialog class="viewer" data-viewer aria-label="Coin details">
+    <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+    <button type="button" class="flip" data-flip aria-label="Flip coin">
+      <span class="face front"><img data-front alt="Obverse" /></span>
+      <span class="face back"><img data-back alt="Reverse" /></span>
+    </button>
+    <p class="flip-hint">Tap the coin to flip it</p>
+    <h2 data-v-title></h2>
+    <dl class="facts" data-facts></dl>
+    <a data-v-url target="_blank" rel="noopener">View on Numista →</a>
+  </dialog>
+  <script type="application/json" data-region-labels set:html={JSON.stringify(regionLabels)} />
+</div>
+
+<script>
+  const PER_PAGE = 24;
+  for (const root of document.querySelectorAll<HTMLElement>('[data-case]')) {
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel);
+    const q = $<HTMLInputElement>('[data-q]')!;
+    const country = $<HTMLSelectElement>('[data-country]');
+    const collection = $<HTMLSelectElement>('[data-collection]');
+    const list = $<HTMLElement>('[data-list]')!;
+    const count = $<HTMLElement>('[data-count]')!;
+    const chip = $<HTMLElement>('[data-chip]')!;
+    const chipName = $<HTMLElement>('[data-chip-name]')!;
+    const pager = $<HTMLElement>('[data-pager]')!;
+    const prev = $<HTMLButtonElement>('[data-prev]')!;
+    const next = $<HTMLButtonElement>('[data-next]')!;
+    const pageInfo = $<HTMLElement>('[data-page-info]')!;
+    const labels: Record<string, string> = JSON.parse($('[data-region-labels]')?.textContent || '{}');
+    const items = [...list.children] as HTMLElement[];
+    let region = '';
+    let page = 0;
+
+    const apply = (keepPage = false) => {
+      if (!keepPage) page = 0;
+      const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const c = country?.value ?? '';
+      const col = collection?.value ?? '';
+      const matched = items.filter((li) =>
+        (!c || li.dataset.country === c) &&
+        (!col || li.dataset.collection === col) &&
+        (!region || li.dataset.region === region) &&
+        terms.every((t) => li.dataset.text!.includes(t)));
+      const pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+      page = Math.min(page, pages - 1);
+      const visible = new Set(matched.slice(page * PER_PAGE, (page + 1) * PER_PAGE));
+      for (const li of items) li.hidden = !visible.has(li);
+      count.textContent = `${matched.length.toLocaleString('en-IN')} coin${matched.length === 1 ? '' : 's'}`;
+      pager.hidden = pages <= 1;
+      prev.disabled = page === 0;
+      next.disabled = page >= pages - 1;
+      pageInfo.textContent = `Page ${page + 1} of ${pages}`;
+      chip.hidden = !region;
+      chipName.textContent = labels[region] ?? region;
+    };
+    const go = (delta: number) => {
+      page += delta;
+      apply(true);
+      count.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    q.addEventListener('input', () => apply());
+    country?.addEventListener('change', () => { region = ''; apply(); });
+    collection?.addEventListener('change', () => apply());
+    chip.addEventListener('click', () => { region = ''; apply(); });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+
+    const params = new URLSearchParams(location.search);
+    if (country && params.get('country')) country.value = params.get('country')!;
+    if (collection && params.get('collection')) collection.value = params.get('collection')!;
+    if (params.get('region')) region = params.get('region')!;
+    apply();
+
+    // Viewer
+    const viewer = $<HTMLDialogElement>('[data-viewer]')!;
+    const flip = $<HTMLButtonElement>('[data-flip]')!;
+    const front = $<HTMLImageElement>('[data-front]')!;
+    const back = $<HTMLImageElement>('[data-back]')!;
+    const title = $<HTMLElement>('[data-v-title]')!;
+    const facts = $<HTMLElement>('[data-facts]')!;
+    const link = $<HTMLAnchorElement>('[data-v-url]')!;
+    const hint = $<HTMLElement>('.flip-hint')!;
+    list.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('.coin');
+      if (!b) return;
+      const d = b.dataset;
+      front.src = d.obverse || '';
+      back.src = d.reverse || d.obverse || '';
+      flip.classList.remove('flipped');
+      flip.disabled = !d.reverse;
+      hint.hidden = !d.reverse;
+      title.textContent = d.title || '';
+      facts.replaceChildren();
+      const rows: [string, string | undefined][] = [
+        ['Country', d.issuer], ['Year', d.year], ['Grade', d.grade], ['Value', d.value],
+        ['Composition', d.composition], ['Diameter', d.size], ['Weight', d.weight],
+      ];
+      for (const [k, v] of rows) {
+        if (!v) continue;
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        facts.append(dt, dd);
+      }
+      link.href = d.url || '#';
+      link.hidden = !d.url;
+      viewer.showModal();
+    });
+    flip.addEventListener('click', () => flip.classList.toggle('flipped'));
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+  }
+</script>
+
+<style>
+  .controls { display: grid; gap: var(--space-2); }
+  @media (min-width: 40rem) { .controls.has-filters { grid-template-columns: 2fr 1fr 1fr; } }
+  .controls input, .controls select {
+    font: inherit; font-size: max(16px, var(--text-base)); min-height: var(--tap); min-width: 0;
+    padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  }
+  .status { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-3) 0; }
+  .count { color: var(--text-muted); font-size: var(--text-sm); margin: 0; scroll-margin-top: 6rem; }
+  .chip { font: inherit; font-size: var(--text-sm); min-height: 2rem; padding: 0 var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--accent); background: transparent; color: var(--text); cursor: pointer; }
+  .chip[hidden] { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* The case: a wooden frame around deep velvet */
+  .velvet {
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius);
+    border: 10px solid #4a2e1a;
+    border-image: linear-gradient(160deg, #6b4428, #3a2312 55%, #5a3820) 1;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.10), transparent 60%),
+      radial-gradient(ellipse at 50% 120%, rgba(0,0,0,0.45), transparent 60%),
+      #3b1426;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .coins { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5) var(--space-3); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+  .coins li[hidden] { display: none; }
+  .coin { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; text-align: center; }
+  .coin:focus-visible .mount { outline: 2px solid #e8c77a; outline-offset: 4px; }
+  .mount {
+    width: min(100%, 7.5rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+    background: #2a0d1a;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.5), 0 0 0 3px rgba(0,0,0,0.25), inset 0 2px 6px rgba(0,0,0,0.6);
+    transition: transform var(--duration) var(--ease);
+  }
+  .coin:hover .mount { transform: translateY(-3px) scale(1.03); }
+  .mount img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+  .blank { color: rgba(255,255,255,0.5); font-size: var(--text-xs); }
+  .plaque {
+    display: flex; flex-direction: column; gap: 1px; max-width: 100%;
+    padding: 4px 8px; border-radius: 3px;
+    background: linear-gradient(180deg, #e9d29a, #c9a55a 60%, #b08d45);
+    color: #2b1d08; font-size: var(--text-xs); line-height: 1.25;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+  .plaque strong { font-weight: var(--weight-bold); }
+  .plaque span { opacity: 0.8; }
+
+  .pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-5); }
+  .pager[hidden] { display: none; }
+  .pager button { font: inherit; font-size: var(--text-sm); min-height: var(--tap); padding: 0 var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  .pager button:disabled { opacity: 0.4; cursor: default; }
+  [data-page-info] { color: var(--text-muted); font-size: var(--text-sm); }
+
+  /* Viewer */
+  .viewer {
+    width: min(26rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto;
+    padding: var(--space-5); border: 0; border-radius: var(--radius);
+    background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .viewer::backdrop { background: rgba(10, 4, 8, 0.7); backdrop-filter: blur(3px); }
+  .close { all: unset; position: absolute; top: var(--space-3); right: var(--space-3); width: var(--tap); height: var(--tap); display: grid; place-items: center; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; }
+  .flip { all: unset; display: block; width: min(16rem, 70vw); aspect-ratio: 1; margin: var(--space-4) auto var(--space-2); perspective: 900px; cursor: pointer; position: relative; }
+  .flip:disabled { cursor: default; }
+  .face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; backface-visibility: hidden; transition: transform 0.6s var(--ease); box-shadow: 0 10px 24px rgba(0,0,0,0.35); background: #fff; }
+  .face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+  .back { transform: rotateY(180deg); }
+  .flipped .front { transform: rotateY(-180deg); }
+  .flipped .back { transform: rotateY(0deg); }
+  .flip-hint { text-align: center; color: var(--text-muted); font-size: var(--text-xs); margin: 0 0 var(--space-4); }
+  .flip-hint[hidden] { display: none; }
+  .viewer h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-4); font-size: var(--text-sm); }
+  .facts dt { color: var(--text-muted); }
+  .facts dd { margin: 0; }
+  .viewer a { color: var(--accent); font-weight: var(--weight-medium); font-size: var(--text-sm); }
+  .viewer a[hidden] { display: none; }
+</style>
