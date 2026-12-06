@@ -1,0 +1,119 @@
+/*
+  Design tokens. Every colour, size and space in the site comes from here.
+
+  Colour follows 60-30-10:
+    60%  --bg            the page itself (lots of negative space)
+    30%  --surface/--ink cards, text, the one inverted feature card
+    10%  --accent        copper, used only for links, the live dot, focus and key numbers
+  Light and dark themes swap values, never names.
+*/
+:root {
+  /* Spacing: 4px base, mostly 8px steps */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Type: major-third scale (x1.25), fluid at the top end */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+  --text-2xl: clamp(2.25rem, 1.4rem + 4vw, 3.75rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.025em;
+  --tracking-wide: 0.08em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Layout */
+  --max-width: 72rem;
+  --measure: 38rem;        /* comfortable line length for reading */
+  --gutter: var(--space-5);
+  --page-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --tap: 2.75rem;          /* 44px minimum touch target */
+
+  /* Shape and motion */
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-full: 999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 160ms;
+
+  /* Light theme (default) */
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-sunken: #f2f0ec;
+  --ink: #1a1918;
+  --ink-inverse: #faf9f7;
+  --text: #1a1918;
+  --text-muted: #6b6762;
+  --border: #e6e2dc;
+  --accent: #9a4f12;
+  --feature-bg: #1a1918;
+  --feature-text: #faf9f7;
+  --feature-muted: #b9b4ad;
+  --feature-accent: #e8a368;
+  --live: #d4351c;
+  --focus: #9a4f12;
+  --shadow: 0 1px 2px rgb(26 25 24 / 0.04), 0 8px 24px rgb(26 25 24 / 0.06);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1c1b1a;
+  --surface-sunken: #171615;
+  --ink: #f2efea;
+  --ink-inverse: #121212;
+  --text: #ece9e4;
+  --text-muted: #a19c95;
+  --border: #2e2c29;
+  --accent: #e8a368;
+  --feature-bg: #2a2724;
+  --feature-text: #f2efea;
+  --feature-muted: #b9b4ad;
+  --feature-accent: #e8a368;
+  --live: #ff6b57;
+  --focus: #e8a368;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+/* No saved choice: follow the device setting */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --surface: #1c1b1a;
+    --surface-sunken: #171615;
+    --ink: #f2efea;
+    --ink-inverse: #121212;
+    --text: #ece9e4;
+    --text-muted: #a19c95;
+    --border: #2e2c29;
+    --accent: #e8a368;
+    --feature-bg: #2a2724;
+  --feature-text: #f2efea;
+  --feature-muted: #b9b4ad;
+  --feature-accent: #e8a368;
+    --live: #ff6b57;
+    --focus: #e8a368;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}

@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
-<Base title="Page not found">
-  <header class="page-head">
-    <h1>Page not found</h1>
-    <p class="lede">That page doesn't exist, or it moved.</p>
-  </header>
-  <div class="placeholder"><a href="/">Go back home</a></div>
+<Base title="Page not found" noindex>
+  <PageHeader eyebrow="404" title="Page not found" lede="That page doesn't exist, or it moved." />
+  <p><a class="text-link" href="/">Go back home</a></p>
 </Base>
