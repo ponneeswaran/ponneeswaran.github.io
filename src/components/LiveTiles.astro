@@ -1,0 +1,109 @@
+---
+// A wall of square tiles that flip over one at a time to show a new picture,
+// in the spirit of Windows Phone live tiles. Used as a card background.
+// One tile is a 2x2 "wide" tile. Images are only decorative (alt="").
+interface Props {
+  images: string[];
+  /** Number of tiles on the wall; extra rows are clipped by the card. */
+  count?: number;
+  /** "contain" for coins (white photo backgrounds), "cover" for sketches. */
+  fit?: 'cover' | 'contain';
+  /** Tiles per row. Fewer, larger tiles suit a small pool of pictures. */
+  columns?: number;
+}
+const { images, count = 21, fit = 'cover', columns = 4 } = Astro.props;
+// Seed every tile with a different picture; the rest wait in the pool.
+// The big 2x2 tile sits in the third row, below the text, where it shows best.
+const wide = columns * 2 + 1;
+const seed = Array.from({ length: count }, (_, i) => images[i % images.length]);
+---
+<div class:list={['live-tiles', `fit-${fit}`]} style={`--cols: ${columns}`} aria-hidden="true" data-pool={JSON.stringify(images)}>
+  {seed.map((src, i) => (
+    <span class:list={['tile', i === wide && 'tile--wide']}>
+      <span class="flip">
+        <span class="face front"><img src={src} alt="" loading="lazy" decoding="async" /></span>
+        <span class="face back"><img alt="" decoding="async" /></span>
+      </span>
+    </span>
+  ))}
+</div>
+
+<style>
+  .live-tiles {
+    position: absolute; inset: 0; z-index: 0;
+    display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); grid-auto-rows: auto; grid-auto-flow: dense;
+    gap: 4px; padding: 4px; align-content: start;
+    pointer-events: none;
+  }
+  .tile { aspect-ratio: 1; perspective: 600px; }
+  .tile--wide { grid-column: span 2; grid-row: span 2; }
+  .flip {
+    position: relative; display: block; width: 100%; height: 100%;
+    transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tile.is-flipped .flip { transform: rotateX(180deg); }
+  .face {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 4px;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--surface-sunken);
+  }
+  .back { transform: rotateX(180deg); }
+  .face img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  /* Coin photos sit on white: fill the tile with white so they read as tiles, not holes */
+  .fit-contain .face { background: #fff; }
+  .fit-contain .face img { object-fit: contain; padding: 6%; }
+  @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
+</style>
+
+<script>
+  // Flip one random tile every ~1.4s per wall, only while the wall is on screen
+  // and the tab is visible. Reduced motion: the wall stays still.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const wall of document.querySelectorAll<HTMLElement>('.live-tiles')) {
+    const pool: string[] = JSON.parse(wall.dataset.pool || '[]');
+    const tiles = [...wall.querySelectorAll<HTMLElement>('.tile')];
+    if (pool.length <= tiles.length && pool.length < 2) continue;
+    let next = tiles.length % pool.length;
+    let last = -1;
+    let timer: number | undefined;
+    let onScreen = false;
+
+    const shown = () => new Set(tiles.map((t) => (t.classList.contains('is-flipped')
+      ? t.querySelector<HTMLImageElement>('.back img')
+      : t.querySelector<HTMLImageElement>('.front img'))?.getAttribute('src')));
+
+    const flip = () => {
+      // Only flip tiles that are actually visible inside the card
+      const box = wall.getBoundingClientRect();
+      const visible = tiles.map((t, i) => [t, i] as const)
+        .filter(([t]) => t.getBoundingClientRect().bottom <= box.bottom + 1);
+      if (visible.length === 0) return;
+      let pick = visible[Math.floor(Math.random() * visible.length)];
+      if (pick[1] === last && visible.length > 1) pick = visible[(visible.indexOf(pick) + 1) % visible.length];
+      last = pick[1];
+      const tile = pick[0];
+      // Prefer a picture that is not already on the wall
+      const onWall = shown();
+      let src = pool[next % pool.length];
+      for (let tries = 0; tries < pool.length && onWall.has(src); tries++) src = pool[++next % pool.length];
+      next++;
+      const hidden = tile.querySelector<HTMLImageElement>(tile.classList.contains('is-flipped') ? '.front img' : '.back img');
+      if (!hidden) return;
+      const go = () => tile.classList.toggle('is-flipped');
+      if (hidden.getAttribute('src') === src && hidden.complete) { go(); return; }
+      hidden.onload = go; hidden.onerror = null;
+      hidden.src = src;
+    };
+
+    const start = () => {
+      if (timer || reduce.matches || !onScreen || document.hidden) return;
+      timer = window.setInterval(flip, 1400);
+      window.setTimeout(flip, 400);
+    };
+    const stop = () => { window.clearInterval(timer); timer = undefined; };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? start() : stop(); }).observe(wall);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
+  }
+</script>

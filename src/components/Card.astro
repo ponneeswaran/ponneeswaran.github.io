@@ -14,8 +14,11 @@ interface Props {
   class?: string;
 }
 const { href, title, eyebrow, icon, cta, stat, variant = 'default', class: cls } = Astro.props;
+// Optional "bg" slot: a picture background (e.g. LiveTiles) behind a scrim that keeps the text readable.
+const hasBg = Astro.slots.has('bg');
 ---
-<a class:list={['card', `card--${variant}`, cls]} href={href}>
+<a class:list={['card', `card--${variant}`, hasBg && 'card--bg', cls]} href={href}>
+  {hasBg && <><slot name="bg" /><span class="scrim" aria-hidden="true"></span></>}
   <div class="top">
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
     {icon && <span class="icon"><Icon name={icon} size={22} /></span>}
@@ -56,6 +59,23 @@ const { href, title, eyebrow, icon, cta, stat, variant = 'default', class: cls }
   .card--feature .eyebrow, .card--feature .icon, .card--feature .body { color: var(--feature-muted); }
   .card--feature .title { font-size: var(--text-xl); }
   .card--feature .cta { color: var(--feature-accent); font-size: var(--text-base); }
+
+  /* Picture background: tiles show through strongly at the bottom, the text sits on a near-solid scrim */
+  .card--bg { position: relative; overflow: hidden; isolation: isolate; min-height: 27rem; }
+  .card--bg > :not(.scrim, :global(.live-tiles)) { position: relative; z-index: 2; }
+  .scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom,
+      color-mix(in srgb, var(--surface) 93%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 93%, transparent) 50%,
+      color-mix(in srgb, var(--surface) 55%, transparent) 72%,
+      color-mix(in srgb, var(--surface) 0%, transparent) 100%);
+  }
+  .card--bg .cta {
+    align-self: flex-start; padding: var(--space-2) var(--space-4);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-full);
+    box-shadow: var(--shadow);
+  }
 
   @media (min-width: 48rem) { .card { padding: var(--space-6); } }
 </style>

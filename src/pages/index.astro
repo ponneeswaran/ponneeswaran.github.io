@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import LiveTiles from '../components/LiveTiles.astro';
 import { coinData, featured, face } from '../lib/coins';
 import { sketches } from '../data/sketches';
 
@@ -9,10 +10,13 @@ const { stats, coins } = coinData;
 const coinStat = stats.pieces > 0
   ? { value: stats.pieces.toLocaleString('en-IN'), label: `coins · ${stats.countries} countries` }
   : { value: '760+', label: 'coins' };
-const picks = featured(coins, 4);
-const sketchPicks = ['portrait-in-pencil', 'then-and-now', 'full-moon']
-  .map((slug) => sketches.find((s) => s.slug === slug))
-  .filter((s) => s !== undefined);
+// Live-tile backgrounds: a pool of pictures that the tiles flip through.
+const coinTiles = featured(coins, 40).map((c) => face(c)).filter((src): src is string => Boolean(src));
+const sketchTiles = await Promise.all(
+  sketches
+    .filter((s) => !s.spin && s.slug !== 'name-graffiti')
+    .map(async (s) => (await getImage({ src: s.image, width: 320, format: 'webp', quality: 70 })).src),
+);
 ---
 <Base>
   <section class="hero grid-12">
@@ -48,21 +52,13 @@ const sketchPicks = ['portrait-in-pencil', 'then-and-now', 'full-moon']
       title="Coin collection"
       cta="Browse"
     >
+      {coinTiles.length > 0 && <LiveTiles slot="bg" images={coinTiles} fit="contain" />}
       From countries around the world, catalogued on Numista.
-      {picks.length > 0 && (
-        <span class="coin-strip">
-          {picks.map((c) => <img src={face(c)} alt="" loading="lazy" decoding="async" />)}
-        </span>
-      )}
     </Card>
 
     <Card class="md:span-4" href="/sketches/" eyebrow="Art" icon="pencil" title="Pencil sketches" cta="Open the sketchbook">
+      {sketchTiles.length > 0 && <LiveTiles slot="bg" images={sketchTiles} columns={3} count={14} />}
       Pencil, ink and charcoal from my sketchbooks.
-      {sketchPicks.length > 0 && (
-        <span class="sketch-strip">
-          {sketchPicks.map((s) => <Image src={s.image} alt="" width={240} format="webp" quality={72} loading="lazy" />)}
-        </span>
-      )}
     </Card>
 
     <Card class="md:span-4" href="/blog/" eyebrow="Writing" icon="pen" title="Blog" cta="Read">
@@ -78,8 +74,4 @@ const sketchPicks = ['portrait-in-pencil', 'then-and-now', 'full-moon']
 <style>
   .hero { padding-block: var(--space-7) var(--space-6); }
   @media (min-width: 48rem) { .hero { padding-block: var(--space-9) var(--space-7); } }
-  .coin-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-top: var(--space-3); }
-  .sketch-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin-top: var(--space-3); }
-  .sketch-strip img { aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; padding: 3px; background: #fbfaf6; border: 2px solid #1b1714; }
-  .coin-strip img { aspect-ratio: 1; width: 100%; object-fit: contain; }
 </style>
