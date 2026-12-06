@@ -128,7 +128,7 @@ const { slides, interval = 5000, label = 'Featured pieces', class: cls } = Astro
 
 <style>
   .carousel {
-    --frame: #1b1714;
+    --frame: var(--mahogany);
     --mat: #fbfaf6;
     --mat-pad: clamp(10px, 2.5vw, 20px);
     display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
@@ -148,15 +148,15 @@ const { slides, interval = 5000, label = 'Featured pieces', class: cls } = Astro
 
   .frame {
     all: unset; box-sizing: border-box; display: block; cursor: zoom-in;
-    padding: 6px; background: var(--frame); border-radius: 2px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.18), 0 18px 36px rgb(0 0 0 / 0.2);
+    padding: 8px; background: var(--frame); border-radius: 2px;
+    box-shadow: var(--mahogany-edge), 0 2px 4px rgb(0 0 0 / 0.18), 0 18px 36px rgb(0 0 0 / 0.2);
   }
   .frame:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .mat { display: block; padding: var(--mat-pad); background: var(--mat); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 2px 6px rgb(0 0 0 / 0.12); }
   .mat img {
     width: auto; height: auto;
-    max-width: calc(100cqw - 12px - 2 * var(--mat-pad));
-    max-height: calc(100cqh - 12px - 2 * var(--mat-pad) - 8px);
+    max-width: calc(100cqw - 16px - 2 * var(--mat-pad));
+    max-height: calc(100cqh - 16px - 2 * var(--mat-pad) - 8px);
   }
 
   .bar { display: flex; align-items: center; gap: var(--space-2); width: min(100%, 30rem); }

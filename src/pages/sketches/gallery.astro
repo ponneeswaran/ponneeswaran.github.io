@@ -111,7 +111,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
 <style>
   /* The wall: a warm, softly lit surface the frames hang on. */
   .wall {
-    --frame: #1b1714;
+    --frame: var(--mahogany);
     --mat: #fbfaf6;
     position: relative;
     padding: var(--space-6) var(--space-4) var(--space-7);
@@ -122,12 +122,10 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
     border: 1px solid var(--border);
   }
   :global([data-theme="dark"]) .wall {
-    --frame: #0b0a09;
     background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 236 210 / 0.07), transparent 70%), var(--surface-sunken);
   }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme="light"])) .wall {
-      --frame: #0b0a09;
       background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 236 210 / 0.07), transparent 70%), var(--surface-sunken);
     }
   }
@@ -139,11 +137,11 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
 
   .frame {
     all: unset; box-sizing: border-box; display: block; width: 100%; cursor: zoom-in;
-    padding: 6px; background: var(--frame); border-radius: 2px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 0.18), 0 14px 28px rgb(0 0 0 / 0.18);
+    padding: 8px; background: var(--frame); border-radius: 2px;
+    box-shadow: var(--mahogany-edge), 0 2px 4px rgb(0 0 0 / 0.18), 0 14px 28px rgb(0 0 0 / 0.18);
     transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
   }
-  .frame:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgb(0 0 0 / 0.2), 0 20px 36px rgb(0 0 0 / 0.22); }
+  .frame:hover { transform: translateY(-3px); box-shadow: var(--mahogany-edge), 0 4px 8px rgb(0 0 0 / 0.2), 0 20px 36px rgb(0 0 0 / 0.22); }
   .frame:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   .mat { display: block; padding: clamp(8px, 4%, 22px); background: var(--mat); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 2px 6px rgb(0 0 0 / 0.12); }
   .mat img { width: 100%; height: auto; }
