@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = 'Ponneeswaran Natarajan: coins, game streams, pencil sketches and writing.' } = Astro.props;
+const fullTitle = title ? `${title} · Ponneeswaran Natarajan` : 'Ponneeswaran Natarajan';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/coins/', label: 'Coins' },
+  { href: '/streams/', label: 'Streams' },
+  { href: '/sketches/', label: 'Sketches' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Ponneeswaran</a>
+        <nav class="nav" aria-label="Main">
+          {links.map((l) => (
+            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} Ponneeswaran Natarajan</span>
+        <span class="social">
+          <a href="https://www.twitch.tv/kongucholan">Twitch</a>
+          <a href="https://github.com/ponneeswaran">GitHub</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
