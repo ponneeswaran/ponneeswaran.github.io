@@ -54,6 +54,10 @@ const items = collection.items ?? [];
 console.log(`Collection: ${items.length} entries. Top-level keys:`, describe(collection));
 if (items[0]) {
   console.log('Entry keys:', describe(items[0]));
+  console.log('Collection keys:', describe(items[0].collection));
+  const names = new Map();
+  for (const i of items) names.set(i.collection?.name ?? '(none)', (names.get(i.collection?.name ?? '(none)') ?? 0) + 1);
+  console.log('Collections:', Object.fromEntries(names));
   console.log('Type keys:', describe(items[0].type));
   console.log('Issue keys:', describe(items[0].issue));
 }
@@ -116,6 +120,7 @@ const coins = items.map((i) => {
     year: issueYear(i.issue),
     quantity: i.quantity ?? 1,
     grade: i.grade,
+    collection: i.collection?.name,
     value: t.value,
     composition: t.composition,
     obverse: t.obverse,

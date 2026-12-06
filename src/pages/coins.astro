@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import EmptyState from '../components/EmptyState.astro';
 import WorldMap from '../components/WorldMap.astro';
-import { coinData, countries, gradeLabels } from '../lib/coins';
+import { coinData, countries, collections, gradeLabels } from '../lib/coins';
 import { buildMap, displayName } from '../lib/worldmap';
 
 const { stats, coins, updated } = coinData;
 const countryList = countries(coins);
+const collectionList = collections(coins);
 const sorted = [...coins].sort(
   (a, b) => a.issuer.localeCompare(b.issuer) || String(a.year ?? '').localeCompare(String(b.year ?? '')),
 );
@@ -43,6 +44,12 @@ const updatedText = updated
           <option value="">All countries</option>
           {countryList.map(([name, n]) => <option value={name}>{name} ({n})</option>)}
         </select>
+        {collectionList.length > 1 && (
+          <select id="collection" aria-label="Collection">
+            <option value="">All collections</option>
+            {collectionList.map(([name, n]) => <option value={name}>{name} ({n})</option>)}
+          </select>
+        )}
       </div>
       <div class="status">
         <p class="count" id="count" aria-live="polite">{fmt(coins.length)} coins</p>
@@ -51,7 +58,7 @@ const updatedText = updated
 
       <ul class="coins" id="coins">
         {sorted.map((c) => (
-          <li data-country={c.issuer} data-region={map.regionOf.get(c.issuer) ?? ''} data-text={`${c.title ?? ''} ${c.issuer} ${c.year ?? ''} ${c.value ?? ''}`.toLowerCase()}>
+          <li data-country={c.issuer} data-collection={c.collection ?? ''} data-region={map.regionOf.get(c.issuer) ?? ''} data-text={`${c.title ?? ''} ${c.issuer} ${c.year ?? ''} ${c.value ?? ''}`.toLowerCase()}>
             <a href={c.url} target="_blank" rel="noopener">
               <div class="thumb">
                 {c.obverse ? <img src={c.obverse} alt="" loading="lazy" decoding="async" /> : <span>No photo</span>}
@@ -77,6 +84,7 @@ const updatedText = updated
 <script>
   const q = document.getElementById('q') as HTMLInputElement | null;
   const country = document.getElementById('country') as HTMLSelectElement | null;
+  const collection = document.getElementById('collection') as HTMLSelectElement | null;
   const list = document.getElementById('coins');
   const count = document.getElementById('count');
   const chip = document.getElementById('region-chip');
@@ -88,9 +96,10 @@ const updatedText = updated
     const apply = () => {
       const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       const c = country.value;
+      const col = collection?.value ?? '';
       let shown = 0;
       for (const li of items) {
-        const ok = (!c || li.dataset.country === c) && (!region || li.dataset.region === region) && terms.every((t) => li.dataset.text!.includes(t));
+        const ok = (!c || li.dataset.country === c) && (!col || li.dataset.collection === col) && (!region || li.dataset.region === region) && terms.every((t) => li.dataset.text!.includes(t));
         li.hidden = !ok;
         if (ok) shown++;
       }
@@ -99,6 +108,7 @@ const updatedText = updated
       chipName.textContent = labels[region] ?? region;
     };
     q.addEventListener('input', apply);
+    collection?.addEventListener('change', apply);
     country.addEventListener('change', () => {
       region = '';
       document.dispatchEvent(new Event('region-clear'));
@@ -115,11 +125,10 @@ const updatedText = updated
       document.dispatchEvent(new Event('region-clear'));
       apply();
     });
-    const fromUrl = new URLSearchParams(location.search).get('country');
-    if (fromUrl) {
-      country.value = fromUrl;
-      apply();
-    }
+    const params = new URLSearchParams(location.search);
+    if (params.get('country')) country.value = params.get('country')!;
+    if (collection && params.get('collection')) collection.value = params.get('collection')!;
+    if (params.get('country') || params.get('collection')) apply();
   }
 </script>
 
@@ -129,7 +138,7 @@ const updatedText = updated
   .stats dd { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
   .stats dt { color: var(--text-muted); font-size: var(--text-sm); }
   .controls { display: grid; gap: var(--space-2); }
-  @media (min-width: 40rem) { .controls { grid-template-columns: 2fr 1fr; } }
+  @media (min-width: 40rem) { .controls { grid-template-columns: 2fr 1fr; } .controls:has(#collection) { grid-template-columns: 2fr 1fr 1fr; } }
   .controls input, .controls select {
     font: inherit; font-size: max(16px, var(--text-base)); min-height: var(--tap); min-width: 0;
     padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
