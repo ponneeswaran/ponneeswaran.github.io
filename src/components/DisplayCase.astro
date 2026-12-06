@@ -1,9 +1,10 @@
 ---
 // A museum display case: coins on velvet with brass label plaques, 24 per page.
-// Tapping a coin opens it large; tapping the large coin flips it to the reverse.
+// Tapping a coin opens it large; tapping the large coin shows the reverse
+// (where the design usually is) and flips to the obverse.
 // With `filters`, adds search plus country and collection dropdowns (and honours
 // ?country=, ?collection= and ?region= in the URL).
-import { gradeLabels, details, countries, collections, type Coin } from '../lib/coins';
+import { gradeLabels, details, face, countries, collections, type Coin } from '../lib/coins';
 
 interface Props {
   coins: Coin[];
@@ -64,7 +65,7 @@ const collectionList = filters ? collections(coins) : [];
               data-url={c.url ?? ''}
             >
               <span class="mount">
-                {c.obverse ? <img src={c.obverse} alt="" loading="lazy" decoding="async" /> : <span class="blank">No photo</span>}
+                {face(c) ? <img src={face(c)} alt="" loading="lazy" decoding="async" /> : <span class="blank">No photo</span>}
               </span>
               <span class="plaque">
                 <strong>{c.title}</strong>
@@ -86,8 +87,8 @@ const collectionList = filters ? collections(coins) : [];
   <dialog class="viewer" data-viewer aria-label="Coin details">
     <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
     <button type="button" class="flip" data-flip aria-label="Flip coin">
-      <span class="face front"><img data-front alt="Obverse" /></span>
-      <span class="face back"><img data-back alt="Reverse" /></span>
+      <span class="face front"><img data-front alt="Reverse" /></span>
+      <span class="face back"><img data-back alt="Obverse" /></span>
     </button>
     <p class="flip-hint">Tap the coin to flip it</p>
     <h2 data-v-title></h2>
@@ -170,11 +171,11 @@ const collectionList = filters ? collections(coins) : [];
       const b = (e.target as Element).closest<HTMLButtonElement>('.coin');
       if (!b) return;
       const d = b.dataset;
-      front.src = d.obverse || '';
-      back.src = d.reverse || d.obverse || '';
+      front.src = d.reverse || d.obverse || '';
+      back.src = d.obverse || '';
       flip.classList.remove('flipped');
-      flip.disabled = !d.reverse;
-      hint.hidden = !d.reverse;
+      flip.disabled = !(d.reverse && d.obverse);
+      hint.hidden = flip.disabled;
       title.textContent = d.title || '';
       facts.replaceChildren();
       const rows: [string, string | undefined][] = [

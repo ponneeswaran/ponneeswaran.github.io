@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import { coinData, featured } from '../lib/coins';
+import { coinData, featured, face } from '../lib/coins';
 
 const { stats, coins } = coinData;
 const coinStat = stats.pieces > 0
@@ -46,7 +46,7 @@ const picks = featured(coins, 4);
       From countries around the world, catalogued on Numista.
       {picks.length > 0 && (
         <span class="coin-strip">
-          {picks.map((c) => <img src={c.obverse} alt="" loading="lazy" decoding="async" />)}
+          {picks.map((c) => <img src={face(c)} alt="" loading="lazy" decoding="async" />)}
         </span>
       )}
     </Card>

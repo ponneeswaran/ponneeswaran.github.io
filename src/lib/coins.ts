@@ -51,9 +51,14 @@ export function collections(coins: Coin[]) {
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+/** The side to show first: the reverse, where the design usually is. */
+export function face(c: Coin) {
+  return c.reverse || c.obverse;
+}
+
 /** A small set of coins with photos, rotating each day so the home page changes. */
 export function featured(coins: Coin[], n = 4) {
-  const withPhotos = coins.filter((c) => c.obverse);
+  const withPhotos = coins.filter((c) => face(c));
   if (withPhotos.length <= n) return withPhotos;
   const day = Math.floor(Date.now() / 86_400_000);
   const step = Math.max(1, Math.floor(withPhotos.length / n));
@@ -115,7 +120,7 @@ export function cabinets(coins: Coin[]): Cabinet[] {
 
 /** A few coins with photos to show through a cabinet's glass, spread across the cabinet. */
 export function preview(list: Coin[], n = 5) {
-  const withPhotos = list.filter((c) => c.obverse);
+  const withPhotos = list.filter((c) => face(c));
   if (withPhotos.length <= n) return withPhotos;
   const step = withPhotos.length / n;
   return Array.from({ length: n }, (_, i) => withPhotos[Math.floor(i * step)]);

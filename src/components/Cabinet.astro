@@ -1,7 +1,7 @@
 ---
 // A cabinet in the coin hall: a wooden frame with a few coins visible through
 // the glass and a brass plaque. The whole cabinet links to its display case.
-import { preview, type Cabinet } from '../lib/coins';
+import { preview, face, type Cabinet } from '../lib/coins';
 interface Props { cabinet: Cabinet; href: string; label?: string; class?: string }
 const { cabinet, href, label, class: cls } = Astro.props;
 const shown = preview(cabinet.coins, 5);
@@ -10,7 +10,7 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
 <a class:list={['cabinet', cls]} href={href}>
   <span class="glass">
     <span class="shelf">
-      {shown.map((c) => <img src={c.obverse} alt="" loading="lazy" decoding="async" />)}
+      {shown.map((c) => <img src={face(c)} alt="" loading="lazy" decoding="async" />)}
     </span>
   </span>
   <span class="plaque">
