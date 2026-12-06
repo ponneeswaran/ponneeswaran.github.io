@@ -1,0 +1,387 @@
+---
+// EXPERIMENT: an intro for /coins. Gold, silver, copper and iron coins rain
+// down in the dark, the lights come up on a round bank-vault door, and
+// tapping the door spins its wheel, pulls the locking bolts, swings the door
+// open and flies through the doorway into the coin hall.
+//
+// Plays every time the page opens, except with reduced motion. ?intro forces it.
+// Self-contained: delete this file and its one line in pages/coins/index.astro
+// to drop it.
+
+// Deterministic "random" so the art is the same on every build.
+let seed = 11;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+const METALS = ['gold', 'silver', 'copper', 'iron'] as const;
+const MARKS = ['★', '₹', '$', '€', '£', '¥', '1', '5', '10', '₹', '★', '2'];
+const coins = Array.from({ length: 56 }, (_, i) => ({
+  metal: METALS[i % 4],
+  mark: MARKS[Math.floor(rnd() * MARKS.length)],
+}));
+
+// Door art, in units where the doorway radius is 100.
+const deg = (a: number) => (a * Math.PI) / 180;
+const ring = (n: number, r: number, offset = 0) =>
+  Array.from({ length: n }, (_, i) => ({ x: +(Math.cos(deg((360 / n) * i + offset)) * r).toFixed(2), y: +(Math.sin(deg((360 / n) * i + offset)) * r).toFixed(2) }));
+const frameBolts = ring(28, 113, 6);
+const doorBolts = ring(16, 96);
+const lockBolts = Array.from({ length: 10 }, (_, i) => (360 / 10) * i + 18);
+const spokes = [0, 72, 144, 216, 288];
+---
+<div class="vault-intro" data-vault-intro aria-hidden="true">
+  <div class="scene" data-scene>
+    <div class="wall"></div>
+    <div class="throat"></div>
+
+    <!-- The steel frame around the doorway, with the hinges on the right -->
+    <svg class="frame" viewBox="-125 -125 250 250" aria-hidden="true">
+      <defs>
+        <linearGradient id="vi-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d9dde1" /><stop offset="0.45" stop-color="#7d848b" /><stop offset="0.7" stop-color="#a9afb5" /><stop offset="1" stop-color="#4b5157" />
+        </linearGradient>
+        <linearGradient id="vi-hinge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#5c636a" /><stop offset="0.4" stop-color="#d0d4d8" /><stop offset="1" stop-color="#444a50" />
+        </linearGradient>
+        <radialGradient id="vi-boltHead" cx="0.35" cy="0.35" r="0.7">
+          <stop offset="0" stop-color="#f1f3f5" /><stop offset="1" stop-color="#596067" />
+        </radialGradient>
+      </defs>
+      <circle r="122" fill="#000" opacity="0.35" transform="translate(3 5)" />
+      <path d="M0 -122 A122 122 0 1 1 0 122 A122 122 0 1 1 0 -122 Z M0 -100 A100 100 0 1 0 0 100 A100 100 0 1 0 0 -100 Z" fill="url(#vi-frame)" fill-rule="evenodd" />
+      <circle r="121" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="0.8" />
+      <circle r="104" fill="none" stroke="#2a2f34" stroke-width="2.5" />
+      <circle r="100.8" fill="none" stroke="#14181b" stroke-width="1.6" />
+      {frameBolts.map((b) => <circle cx={b.x} cy={b.y} r="2.6" fill="url(#vi-boltHead)" stroke="#2a2f34" stroke-width="0.5" />)}
+      {[-46, 46].map((y) => (
+        <g>
+          <rect x="104" y={y - 15} width="20" height="30" rx="3" fill="#000" opacity="0.35" transform="translate(2 3)" />
+          <rect x="104" y={y - 15} width="20" height="30" rx="3" fill="url(#vi-hinge)" />
+          <rect x="108" y={y - 19} width="8" height="38" rx="4" fill="url(#vi-hinge)" stroke="#2a2f34" stroke-width="0.6" />
+        </g>
+      ))}
+    </svg>
+
+    <!-- The door. Its hinge is the doorway's right edge. -->
+    <div class="hinge" data-hinge>
+      <button type="button" class="door" data-door tabindex="-1" aria-label="Open the vault">
+        <svg class="bolts" data-bolts viewBox="-115 -115 230 230" aria-hidden="true">
+          {lockBolts.map((a) => (
+            <g transform={`rotate(${a})`}>
+              <rect x="92" y="-5" width="20" height="10" rx="2.5" fill="url(#vi-hinge)" stroke="#2a2f34" stroke-width="0.6" />
+            </g>
+          ))}
+        </svg>
+        <svg class="face" viewBox="-104 -104 208 208" aria-hidden="true">
+          <defs>
+            <linearGradient id="vi-door" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6e9ec" /><stop offset="0.35" stop-color="#a4aab0" /><stop offset="0.6" stop-color="#c4c9ce" /><stop offset="1" stop-color="#6a7178" />
+            </linearGradient>
+            <radialGradient id="vi-sheen" cx="0.3" cy="0.25" r="0.8">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.45" /><stop offset="0.5" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <path id="vi-arcTop" d="M -78 0 A 78 78 0 0 1 78 0" />
+            <path id="vi-arcBot" d="M -84 0 A 84 84 0 0 0 84 0" />
+          </defs>
+          <circle r="103" fill="url(#vi-door)" />
+          <circle r="103" fill="none" stroke="#3b4147" stroke-width="2" />
+          {Array.from({ length: 14 }, (_, i) => <circle r={20 + i * 5.6} fill="none" stroke={i % 2 ? '#fff' : '#000'} stroke-opacity="0.07" stroke-width="1.2" />)}
+          <circle r="92" fill="none" stroke="#596067" stroke-width="2.2" />
+          <circle r="90.6" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="0.8" />
+          {doorBolts.map((b) => <circle cx={b.x} cy={b.y} r="2.8" fill="url(#vi-boltHead)" stroke="#3b4147" stroke-width="0.5" />)}
+          <circle r="66" fill="none" stroke="#596067" stroke-width="1.6" />
+          <circle r="64.8" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.7" />
+          <text class="engrave" font-size="8.5" letter-spacing="3"><textPath href="#vi-arcTop" startOffset="50%" text-anchor="middle">THE COIN HALL</textPath></text>
+          <text class="engrave" font-size="6" letter-spacing="2.5" dy="6"><textPath href="#vi-arcBot" startOffset="50%" text-anchor="middle">GOLD · SILVER · COPPER · IRON</textPath></text>
+          <circle r="103" fill="url(#vi-sheen)" />
+        </svg>
+        <svg class="wheel" data-wheel viewBox="-60 -60 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="vi-spoke" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#eef0f2" /><stop offset="0.5" stop-color="#8b9299" /><stop offset="1" stop-color="#c3c8cd" />
+            </linearGradient>
+            <radialGradient id="vi-knob" cx="0.35" cy="0.3" r="0.75">
+              <stop offset="0" stop-color="#ffe9a8" /><stop offset="0.45" stop-color="#d4a640" /><stop offset="1" stop-color="#7a5714" />
+            </radialGradient>
+            <radialGradient id="vi-hub" cx="0.35" cy="0.3" r="0.8">
+              <stop offset="0" stop-color="#f7f8f9" /><stop offset="0.6" stop-color="#9aa1a8" /><stop offset="1" stop-color="#555c63" />
+            </radialGradient>
+          </defs>
+          <g transform="translate(2.5 4)" opacity="0.35">
+            <circle r="38" fill="none" stroke="#000" stroke-width="6" />
+            {spokes.map((a) => <rect x="0" y="-3.5" width="50" height="7" fill="#000" transform={`rotate(${a - 90})`} />)}
+          </g>
+          {spokes.map((a) => (
+            <g transform={`rotate(${a - 90})`}>
+              <rect x="0" y="-3.5" width="48" height="7" rx="2" fill="url(#vi-spoke)" stroke="#4b5157" stroke-width="0.5" />
+              <circle cx="51" r="7" fill="url(#vi-knob)" stroke="#5c430f" stroke-width="0.6" />
+            </g>
+          ))}
+          <circle r="38" fill="none" stroke="#5f666d" stroke-width="6.5" />
+          <circle r="38" fill="none" stroke="url(#vi-spoke)" stroke-width="5" />
+          <circle r="15" fill="url(#vi-hub)" stroke="#40464c" stroke-width="0.8" />
+          <circle r="6" fill="url(#vi-knob)" stroke="#5c430f" stroke-width="0.6" />
+        </svg>
+      </button>
+      <!-- The door's back: the locking mechanism, seen as it swings past 90° -->
+      <svg class="back" viewBox="-104 -104 208 208" aria-hidden="true">
+        <circle r="103" fill="#5d646b" />
+        <circle r="103" fill="none" stroke="#2f353a" stroke-width="3" />
+        <circle r="80" fill="#4a5056" stroke="#30363b" stroke-width="2" />
+        {lockBolts.map((a) => <rect x="20" y="-3" width="72" height="6" rx="3" fill="#8e959c" transform={`rotate(${a})`} />)}
+        <circle r="24" fill="#8e959c" stroke="#30363b" stroke-width="2" />
+        <circle r="9" fill="#d4a640" />
+      </svg>
+    </div>
+
+    <div class="lights" data-lights></div>
+
+    <div class="rain" data-rain>
+      {coins.map((c) => <div class={`coin ${c.metal}`} data-coin><span>{c.mark}</span></div>)}
+    </div>
+  </div>
+
+  <p class="hint" data-hint>Tap the vault door to open it</p>
+  <button type="button" class="skip" data-skip>Skip ›</button>
+</div>
+
+<!-- Decide before first paint, so the page never flashes underneath. -->
+<script is:inline>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has('intro') || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.dataset.vaultPlay = 'play';
+        if (history.scrollRestoration) history.scrollRestoration = 'manual';
+        scrollTo(0, 0);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  const root = document.documentElement;
+  const el = document.querySelector<HTMLElement>('[data-vault-intro]')!;
+
+  if (root.dataset.vaultPlay !== 'play') {
+    el.remove();
+  } else {
+    const scene = el.querySelector<HTMLElement>('[data-scene]')!;
+    const lights = el.querySelector<HTMLElement>('[data-lights]')!;
+    const hinge = el.querySelector<HTMLElement>('[data-hinge]')!;
+    const door = el.querySelector<HTMLButtonElement>('[data-door]')!;
+    const wheel = el.querySelector<SVGElement>('[data-wheel]')!;
+    const bolts = el.querySelector<SVGElement>('[data-bolts]')!;
+    const coinEls = [...el.querySelectorAll<HTMLElement>('[data-coin]')];
+    const hint = el.querySelector<HTMLElement>('[data-hint]')!;
+    const skip = el.querySelector<HTMLButtonElement>('[data-skip]')!;
+
+    const vw = innerWidth, vh = innerHeight;
+    const anims: Animation[] = [];
+    const run = (target: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
+      const a = target.animate(frames, { fill: 'both', ...opts });
+      anims.push(a);
+      return a;
+    };
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+    // 1. Coins rain down in the dark, tumbling as they fall.
+    const unit = Math.min(vw, vh);
+    coinEls.forEach((c, i) => {
+      const size = Math.round(Math.min(72, Math.max(26, rand(0.07, 0.13) * unit)));
+      c.style.width = c.style.height = `${size}px`;
+      c.style.fontSize = `${size * 0.42}px`;
+      const x = rand(-0.05, 1.05) * vw - size / 2;
+      const drift = rand(-0.12, 0.12) * vw;
+      const r0 = rand(-40, 40), spinZ = rand(-220, 220), flips = Math.round(rand(1, 3)) * 360 * (Math.random() < 0.5 ? -1 : 1);
+      const delay = (i / coinEls.length) * 1500 + rand(0, 200);
+      run(c, [
+        { transform: `translate3d(${x}px, ${-size - 20}px, 0) rotate(${r0}deg) rotateY(0deg)` },
+        { transform: `translate3d(${x + drift}px, ${vh + 20}px, 0) rotate(${r0 + spinZ}deg) rotateY(${flips}deg)` },
+      ], { duration: rand(1100, 1600), delay, easing: 'cubic-bezier(.45,0,.85,.6)' });
+    });
+
+    // 2. The lights come up on the vault door while the last coins fall.
+    const LIGHTS_AT = 900, LIGHTS_TIME = 1300;
+    run(lights, [{ opacity: 1 }, { opacity: 0 }], { duration: LIGHTS_TIME, delay: LIGHTS_AT, easing: 'ease-out' });
+    const settle = run(scene, [{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }],
+      { duration: 1800, delay: LIGHTS_AT - 200, easing: 'cubic-bezier(.2,0,0,1)' });
+
+    let opening = false, finished = false;
+    const READY_AT = LIGHTS_AT + LIGHTS_TIME;
+    const timer = setTimeout(() => {
+      if (opening || finished) return;
+      el.classList.add('is-ready');
+      door.tabIndex = 0;
+      door.focus({ preventScroll: true });
+    }, READY_AT);
+
+    // 3. Tap: spin the wheel, pull the bolts, swing the door, fly through.
+    function open() {
+      if (opening || finished) return;
+      opening = true;
+      clearTimeout(timer);
+      el.classList.remove('is-ready');
+      el.classList.add('is-opening');
+      door.blur();
+      lights.getAnimations().forEach((a) => a.finish());
+      settle.finish();
+
+      const SPIN = 950, BOLTS_AT = 650, SWING_AT = 950, SWING = 1150, ZOOM_AT = 1500, ZOOM = 1000;
+      wheel.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(-30deg)', offset: 0.15 }, { transform: 'rotate(-600deg)' }],
+        { duration: SPIN, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+      bolts.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.84)' }],
+        { duration: 260, delay: BOLTS_AT, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
+      // A small clunk as the bolts clear.
+      hinge.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-0.6%)' }, { transform: 'translateX(0.3%)' }, { transform: 'translateX(0)' }],
+        { duration: 220, delay: BOLTS_AT + 220 });
+      hinge.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(4deg)', offset: 0.12 }, { transform: 'rotateY(108deg)' }],
+        { duration: SWING, delay: SWING_AT, easing: 'cubic-bezier(.5,0,.25,1)', fill: 'forwards' });
+
+      // Fly through the doorway: scale the scene until the doorway covers the screen.
+      const R = door.getBoundingClientRect().width / 2 / 1.04;
+      const c = el.querySelector<HTMLElement>('.throat')!.getBoundingClientRect();
+      const cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+      const reach = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy));
+      const k = (reach / R) * 1.15;
+      scene.style.transformOrigin = `${cx}px ${cy}px`;
+      scene.animate([{ transform: 'scale(1)' }, { transform: `scale(${k})` }],
+        { duration: ZOOM, delay: ZOOM_AT, easing: 'cubic-bezier(.6,0,.85,.45)', fill: 'forwards' });
+      const fade = el.animate([{ opacity: 1 }, { opacity: 0 }],
+        { duration: 380, delay: ZOOM_AT + ZOOM - 380, easing: 'ease-in', fill: 'forwards' });
+      fade.onfinish = done;
+    }
+
+    function done() {
+      finished = true;
+      el.remove();
+      delete root.dataset.vaultPlay;
+    }
+
+    function skipIntro() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      const fade = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' });
+      fade.onfinish = done;
+    }
+
+    door.addEventListener('click', open);
+    skip.addEventListener('click', skipIntro);
+    addEventListener('keydown', (e) => {
+      if (finished) return;
+      if (e.key === 'Escape') skipIntro();
+      if ((e.key === 'Enter' || e.key === ' ') && !opening && document.activeElement !== door) { e.preventDefault(); open(); }
+    });
+    // Rotating the phone mid-intro would leave the coins misplaced; just show the hall.
+    addEventListener('resize', () => { if (!opening && Math.abs(innerWidth - vw) > 40) skipIntro(); });
+  }
+</script>
+
+<style>
+  .vault-intro { display: none; }
+  :global(html[data-vault-play="play"]) { overflow: hidden; }
+  :global(html[data-vault-play="play"]) .vault-intro {
+    display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+    touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+    /* Doorway radius and centre; the page shows through the doorway once the door opens. */
+    --R: min(40vw, 29vh, 300px);
+    --cy: 46%;
+  }
+
+  .scene { position: absolute; inset: 0; will-change: transform; }
+
+  /* Steel wall with a round hole cut out for the doorway. */
+  .wall {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% var(--cy), rgb(255 236 200 / 0.14), transparent 70%),
+      radial-gradient(circle at 12px 12px, rgb(255 255 255 / 0.16) 2px, rgb(0 0 0 / 0.35) 2.6px, transparent 3.2px) 0 0 / 160px 120px,
+      repeating-linear-gradient(90deg, transparent 0 158px, rgb(0 0 0 / 0.45) 158px 160px),
+      repeating-linear-gradient(180deg, transparent 0 118px, rgb(0 0 0 / 0.35) 118px 120px),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #3a4046, #262b30 70%, #1b1f23);
+    -webkit-mask: radial-gradient(circle at 50% var(--cy), transparent var(--R), #000 calc(var(--R) + 1px));
+    mask: radial-gradient(circle at 50% var(--cy), transparent var(--R), #000 calc(var(--R) + 1px));
+  }
+  /* Depth inside the doorway */
+  .throat {
+    position: absolute; left: 50%; top: var(--cy); width: calc(var(--R) * 2); height: calc(var(--R) * 2);
+    transform: translate(-50%, -50%); border-radius: 50%;
+    box-shadow: inset 0 0 0 calc(var(--R) * 0.05) #15191c, inset 0 calc(var(--R) * 0.06) calc(var(--R) * 0.35) rgb(0 0 0 / 0.85);
+  }
+  .frame {
+    position: absolute; left: 50%; top: var(--cy); width: calc(var(--R) * 2.5); height: calc(var(--R) * 2.5);
+    transform: translate(-50%, -50%); overflow: visible; max-width: none;
+  }
+
+  .hinge {
+    position: absolute; left: 50%; top: var(--cy); width: calc(var(--R) * 2.08); height: calc(var(--R) * 2.08);
+    margin: calc(var(--R) * -1.04) 0 0 calc(var(--R) * -1.04);
+    transform-origin: 100% 50%; transform-style: preserve-3d; will-change: transform;
+  }
+  .scene { perspective: calc(var(--R) * 6); perspective-origin: 50% var(--cy); }
+  .door, .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .door { all: unset; position: absolute; inset: 0; cursor: pointer; border-radius: 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .door:focus-visible { outline: 3px solid #e8c368; outline-offset: 6px; }
+  .back { transform: rotateY(180deg); width: 100%; height: 100%; }
+  .face { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.5)); }
+  .bolts { position: absolute; left: -5.3%; top: -5.3%; width: 110.6%; height: 110.6%; max-width: none; transform-origin: 50% 50%; }
+  .wheel { position: absolute; left: 21.15%; top: 21.15%; width: 57.7%; height: 57.7%; max-width: none; transform-origin: 50% 50%; will-change: transform; }
+  .engrave { fill: #4b5157; font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+  .is-ready .door { animation: vi-glow 2.4s ease-in-out infinite; }
+  @keyframes vi-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(232 195 104 / 0); }
+    50% { box-shadow: 0 0 0 calc(var(--R) * 0.06) rgb(232 195 104 / 0.4); }
+  }
+  .is-ready .wheel { animation: vi-nudge 2.4s ease-in-out infinite; }
+  @keyframes vi-nudge { 0%, 70%, 100% { transform: rotate(0deg); } 80% { transform: rotate(-8deg); } 90% { transform: rotate(3deg); } }
+
+  .lights { position: absolute; inset: 0; background: #07090b; pointer-events: none; }
+
+  /* Coins */
+  .rain { position: absolute; inset: 0; pointer-events: none; perspective: 600px; overflow: hidden; }
+  .coin {
+    position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform;
+    display: grid; place-items: center; font-family: Georgia, serif; font-weight: 700; line-height: 1;
+    backface-visibility: visible;
+  }
+  .coin span { opacity: 0.55; }
+  .coin.gold {
+    background: radial-gradient(circle at 32% 28%, #fff6c8, #f2c94c 35%, #c9961f 70%, #8a6410);
+    box-shadow: inset 0 0 0 0.12em #a87c18, inset 0 0 0 0.22em #f6d873, 0 2px 4px rgb(0 0 0 / 0.5);
+    color: #8a6410; text-shadow: 0 1px 0 #fff3b8;
+  }
+  .coin.silver {
+    background: radial-gradient(circle at 32% 28%, #ffffff, #d9dde2 35%, #a2a9b1 70%, #6c737a);
+    box-shadow: inset 0 0 0 0.12em #8d949b, inset 0 0 0 0.22em #eef0f2, 0 2px 4px rgb(0 0 0 / 0.5);
+    color: #6c737a; text-shadow: 0 1px 0 #fff;
+  }
+  .coin.copper {
+    background: radial-gradient(circle at 32% 28%, #ffd9bf, #e0915f 35%, #b5602f 70%, #7a3a17);
+    box-shadow: inset 0 0 0 0.12em #9a4f25, inset 0 0 0 0.22em #eeac80, 0 2px 4px rgb(0 0 0 / 0.5);
+    color: #7a3a17; text-shadow: 0 1px 0 #ffd2b4;
+  }
+  .coin.iron {
+    background: radial-gradient(circle at 32% 28%, #b9bcbe, #85898c 35%, #5e6265 65%, #3b3d3f), radial-gradient(circle at 70% 70%, rgb(140 70 30 / 0.5), transparent 40%);
+    background-blend-mode: multiply;
+    box-shadow: inset 0 0 0 0.12em #4d5154, inset 0 0 0 0.22em #9a9ea1, 0 2px 4px rgb(0 0 0 / 0.5);
+    color: #34373a; text-shadow: 0 1px 0 #a9adb0;
+  }
+
+  .hint {
+    position: absolute; left: 50%; bottom: max(var(--space-6), env(safe-area-inset-bottom)); transform: translate(-50%, 8px);
+    margin: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+    background: rgb(10 12 14 / 0.75); color: #f3ead2; font-size: var(--text-sm); white-space: nowrap;
+    opacity: 0; transition: opacity 400ms var(--ease), transform 400ms var(--ease); pointer-events: none;
+  }
+  .is-ready .hint { opacity: 1; transform: translate(-50%, 0); }
+
+  .skip {
+    all: unset; position: absolute; top: max(var(--space-3), env(safe-area-inset-top)); right: max(var(--space-3), env(safe-area-inset-right));
+    min-height: var(--tap); padding: 0 var(--space-4); display: inline-flex; align-items: center; cursor: pointer;
+    border-radius: var(--radius-full); background: rgb(10 12 14 / 0.6); color: #f3ead2;
+    font-size: var(--text-sm); font-weight: var(--weight-medium); z-index: 2;
+  }
+  .skip:focus-visible { outline: 2px solid #e8c368; outline-offset: 2px; }
+  .is-opening .skip { opacity: 0; pointer-events: none; transition: opacity 200ms; }
+</style>
