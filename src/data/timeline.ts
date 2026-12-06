@@ -35,7 +35,7 @@ export const timeline: TimelineEntry[] = [
     video: { src: '/media/about/appex-office.mp4', poster: officePoster, alt: 'The Appex Innovation logo on the office reception wall' },
     photos: [
       { src: award, alt: 'Ponneeswaran receiving an award plaque in front of an Appex Innovation backdrop', caption: 'Receiving an award at Appex' },
-      { src: expo, alt: 'Ponneeswaran explaining the MyHealth Care-Seva app at an expo booth', caption: 'At the Care-Seva expo booth' },
+      { src: expo, alt: 'Ponneeswaran explaining the MyHealth Care-Seva app to visitors at an expo booth', caption: 'At the Care-Seva expo booth' },
       { src: standee, alt: 'Ponneeswaran inside the MyHealth Care-Seva event standee', caption: 'MyHealth Care-Seva standee' },
     ],
   },
