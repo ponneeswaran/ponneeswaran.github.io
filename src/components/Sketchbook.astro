@@ -137,11 +137,43 @@ const rings = Array.from({ length: 13 });
   // the finger; a quick flick or a drag past a third of the page finishes it.
   const api = book as any;
   const block = () => root.querySelector<HTMLElement>('.stf__block')!.getBoundingClientRect();
-  let g: { x: number; y: number; t: number; id: number; dir: 0 | 1 | -1; ox: number; oy: number; lower: boolean } | null = null;
+  let g: { x: number; y: number; t: number; id: number; dir: 0 | 1 | -1; ox: number; oy: number; lower: boolean; rev: boolean } | null = null;
+
+  // On phones the library only slides pages in when going back. Instead we
+  // step back one page with it already turned away, then un-curl it: the
+  // forward turn played in reverse.
+  const farLeft = () => { const r = book.getBoundsRect(); return r.left + 10; };
+  const corner = (lower: boolean) => { const r = book.getBoundsRect(); return { x: r.left + r.width - 2, y: lower ? r.top + r.height - 2 : r.top + 2 }; };
+  const liftAt = (x: number, ox: number, lower: boolean) => Math.min(Math.abs(ox - x) * 0.18, 80) * (lower ? -1 : 1);
+  const beginReverse = (lower: boolean) => {
+    book.turnToPage(book.getCurrentPageIndex() - 1);
+    const c = corner(lower);
+    api.startUserTouch(c);
+    // The library picks the turn's direction from the first move, so start at the corner.
+    api.userMove({ x: c.x - 8, y: c.y }, true);
+    api.userMove({ x: farLeft(), y: c.y + liftAt(farLeft(), c.x, lower) }, true);
+    update(book.getCurrentPageIndex());
+    return c;
+  };
+  let animating = false;
+  const flipBack = () => {
+    if (spread) { book.flipPrev('bottom'); return; }
+    if (animating || book.getCurrentPageIndex() === 0) return;
+    animating = true;
+    const c = beginReverse(true), from = farLeft(), to = c.x - 24, t0 = performance.now(), dur = reduced ? 1 : 750;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const x = from + (to - from) * e;
+      api.userMove({ x, y: c.y + liftAt(x, c.x, true) }, true);
+      if (k < 1) requestAnimationFrame(step);
+      else { api.userStop({ x: 0, y: 0 }); animating = false; }
+    };
+    requestAnimationFrame(step);
+  };
 
   bookEl.addEventListener('pointerdown', (e) => {
     if ((e.target as Element).closest('a')) return;
-    g = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, dir: 0, ox: 0, oy: 0, lower: true };
+    g = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, dir: 0, ox: 0, oy: 0, lower: true, rev: false };
   });
   bookEl.addEventListener('pointermove', (e) => {
     if (!g || e.pointerId !== g.id) return;
@@ -160,8 +192,21 @@ const rings = Array.from({ length: 13 });
       const lower = fy > r.top + r.height / 2;
       g.lower = lower;
       g.oy = lower ? r.top + r.height - 2 : r.top + 2;
-      g.ox = g.dir === 1 ? r.left + r.width - 2 : (spread ? r.left + 2 : r.left + r.pageWidth + 2);
-      api.startUserTouch({ x: g.ox, y: g.oy });
+      if (g.dir === -1 && !spread) {
+        if (animating) { g = null; return; }
+        g.rev = true;
+        const c = beginReverse(lower);
+        g.ox = c.x; g.oy = c.y;
+      } else {
+        g.ox = g.dir === 1 ? r.left + r.width - 2 : r.left + 2;
+        api.startUserTouch({ x: g.ox, y: g.oy });
+      }
+    }
+    if (g.rev) {
+      // The turned-away page follows the finger back across.
+      const x = Math.min(g.ox - 2, farLeft() + dx * 2);
+      api.userMove({ x, y: g.oy + dy * 0.3 + liftAt(x, g.ox, g.lower) }, true);
+      return;
     }
     // Lift the grabbed corner a little as it travels, so the fold runs on a diagonal.
     const lift = Math.min(Math.abs(dx) * 0.18, 80) * (g.lower ? -1 : 1);
@@ -176,12 +221,15 @@ const rings = Array.from({ length: 13 });
       const x = e.clientX - b.left;
       const pageLeft = spread ? r.left : r.left + r.pageWidth;
       const goBack = spread ? x < r.left + r.pageWidth : x < pageLeft + r.pageWidth / 3;
-      if (goBack) book.flipPrev('bottom'); else book.flipNext('bottom');
+      if (goBack) flipBack(); else book.flipNext('bottom');
     } else {
       const r = book.getBoundsRect();
       const fast = Math.abs(dx) / Math.max(dt, 1) > 0.45 && Math.abs(dx) > 30;
       const far = Math.abs(dx) > r.pageWidth / 4;
-      if (fast || far) {
+      if (g.rev) {
+        // Finish un-curling (stays back a page), or fold it away again (stays put).
+        api.userMove(fast || far ? { x: g.ox - 24, y: g.oy } : { x: farLeft(), y: g.oy + liftAt(farLeft(), g.ox, g.lower) }, true);
+      } else if (fast || far) {
         // Push the corner past the spine so the turn completes.
         const end = g.dir === 1 ? g.ox - 2 * r.pageWidth : g.ox + 2 * r.pageWidth;
         api.userMove({ x: end, y: g.oy }, true);
@@ -194,10 +242,10 @@ const rings = Array.from({ length: 13 });
   bookEl.addEventListener('pointercancel', (e) => { if (g && g.dir !== 0) api.userStop({ x: 0, y: 0 }); g = null; });
 
   fwd.addEventListener('click', () => book.flipNext('bottom'));
-  back.addEventListener('click', () => book.flipPrev('bottom'));
+  back.addEventListener('click', flipBack);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); book.flipNext('bottom'); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); book.flipPrev('bottom'); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); flipBack(); }
   });
 </script>
 
