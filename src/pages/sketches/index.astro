@@ -16,7 +16,7 @@ const ordered = [featured, ...sketches.filter((s) => s !== featured)].filter((s)
     <h1 class="title">Sketchbook</h1>
     <a class="switch" href="/sketches/gallery/">Gallery view →</a>
   </div>
-  <Sketchbook leaves={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} owner={site.shortName} backHref="/sketches/gallery/" cover={coverPiece && { image: coverPiece.image, alt: coverPiece.alt }} />
+  <Sketchbook leaves={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium, spin: s.spin }))} owner={site.shortName} backHref="/sketches/gallery/" cover={coverPiece && { image: coverPiece.image, alt: coverPiece.alt }} />
 </Base>
 
 <style>

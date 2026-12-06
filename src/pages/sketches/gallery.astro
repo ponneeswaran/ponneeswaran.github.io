@@ -16,14 +16,14 @@ const ordered = [featured, ...rest];
 const large = await Promise.all(
   ordered.map((s) => getImage({ src: s.image, width: Math.min(1600, s.image.width), format: 'webp', quality: 82 })),
 );
-const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, medium: s.medium, alt: s.alt }));
+const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, medium: s.medium, alt: s.alt, spin: !!s.spin }));
 ---
 <Base title="Sketch gallery" description="Ponneeswaran's pencil and ink sketches, hung as a small gallery.">
   <PageHeader eyebrow="Art" title="The sketch gallery" lede="Pencil, ink and charcoal from my sketchbooks. Tap a piece to see it up close." />
   <p class="book-link"><a class="text-link" href="/sketches/">‹ Back to the sketchbook</a></p>
 
   <section class="wall" aria-label="Gallery wall">
-    <Carousel class="featured" slides={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} label="Sketch slideshow" />
+    <Carousel class="featured" slides={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium, spin: s.spin }))} label="Sketch slideshow" />
 
     <ul class="hang">
       {ordered.map((s, i) => (
@@ -31,7 +31,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
           <figure class="piece">
             <button type="button" class="frame" data-open={i} aria-label={`View ${s.title}`}>
               <span class="mat">
-                <Image src={s.image} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 30vw, 44vw" format="webp" quality={78} loading="lazy" />
+                <Image class={s.spin ? 'ambigram' : undefined} src={s.image} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 30vw, 44vw" format="webp" quality={78} loading="lazy" />
               </span>
             </button>
             <figcaption class="label">
@@ -64,7 +64,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
 </Base>
 
 <script>
-  type Item = { src: string; title: string; medium: string; alt: string };
+  type Item = { src: string; title: string; medium: string; alt: string; spin: boolean };
   const items: Item[] = JSON.parse(document.querySelector('[data-sketches]')!.textContent || '[]');
   const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]')!;
   const img = viewer.querySelector<HTMLImageElement>('[data-img]')!;
@@ -78,6 +78,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
     const it = items[index];
     img.src = it.src;
     img.alt = it.alt;
+    img.classList.toggle('ambigram', it.spin);
     title.textContent = it.title;
     medium.textContent = it.medium;
     counter.textContent = `${index + 1} / ${items.length}`;

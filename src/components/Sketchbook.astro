@@ -8,7 +8,7 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
-interface Leaf { image: ImageMetadata; alt: string; title: string; caption?: string }
+interface Leaf { image: ImageMetadata; alt: string; title: string; caption?: string; spin?: boolean }
 interface Props { leaves: Leaf[]; owner: string; backHref: string; cover?: { image: ImageMetadata; alt: string } }
 const { leaves, owner, backHref, cover } = Astro.props;
 
@@ -42,7 +42,7 @@ const rings = Array.from({ length: 13 });
       {leaves.map((l, i) => [
         <div class="page paper right">
           <figure class="sheet">
-            <img src={pics[i].src} alt={l.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            <img class={l.spin ? 'ambigram' : undefined} src={pics[i].src} alt={l.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
             <figcaption class="hand">{l.title}{l.caption && <small> · {l.caption}</small>}</figcaption>
           </figure>
         </div>,

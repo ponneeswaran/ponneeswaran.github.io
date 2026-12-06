@@ -23,6 +23,8 @@ export interface Sketch {
   image: ImageMetadata;
   alt: string;
   featured?: boolean;
+  /** An ambigram: turn it upside down every couple of seconds to show it off. */
+  spin?: boolean;
 }
 
 export const sketches: Sketch[] = [
@@ -34,19 +36,19 @@ export const sketches: Sketch[] = [
     alt: 'A blurred charcoal figure behind frosted glass, two dark handprints pressed against it with ink running down.' },
   { slug: 'full-moon', title: '“Self-sacrifice… A nameless shinobi who protects peace within its shadow. That is a true shinobi.” – Uchiha Itachi', medium: 'Ink and coloured pencil', image: fullMoon,
     alt: 'A cloaked figure sitting on top of a chimney in front of a huge full moon, with clouds and power lines below.' },
-  { slug: 'clash', title: 'Clash', medium: 'Ink on paper', image: clash,
+  { slug: 'clash', title: 'Prideful Saiyan Prince Vegeta', medium: 'Ink on paper', image: clash,
     alt: 'Bold black ink of a fighter with a clenched fist, with dramatic speed lines bursting outward.' },
-  { slug: 'fallen-angel', title: 'Fallen angel', medium: 'Pencil and coloured pencil', image: fallenAngel,
+  { slug: 'fallen-angel', title: 'Fallen Angel', medium: 'Pencil and coloured pencil', image: fallenAngel,
     alt: 'Pencil sketch of a woman with one great dark wing, standing on rocky ground with red petals scattering.' },
-  { slug: 'fire-fist', title: 'Fire fist', medium: 'Coloured pencil', image: fireFist,
+  { slug: 'fire-fist', title: '“Fire Fist” Portgas D. Ace', medium: 'Coloured pencil', image: fireFist,
     alt: 'Coloured pencil drawing of a man seen from behind, arms outstretched with flames on his shoulders, against a pastel sky.' },
-  { slug: 'quiet-gaze', title: 'Quiet gaze', medium: 'Pencil', image: quietGaze,
+  { slug: 'quiet-gaze', title: 'Quiet Gaze', medium: 'Pencil', image: quietGaze,
     alt: 'Soft pencil portrait of a girl with long dark hair falling across one blue eye.' },
-  { slug: 'lone-swordsman', title: 'Lone swordsman', medium: 'Ink on paper', image: loneSwordsman,
+  { slug: 'lone-swordsman', title: 'In search of revenge – Uchiha Sasuke', medium: 'Ink on paper', image: loneSwordsman,
     alt: 'Black ink silhouette of a ninja with a sword at his back, standing to one side of an empty page.' },
-  { slug: 'free', title: 'Free', medium: 'Ink calligraphy', image: free,
-    alt: 'The word "free" in gothic ink calligraphy, written as an ambigram.' },
-  { slug: 'saiyan-prince', title: 'Prince', medium: 'Ink on paper', image: saiyanPrince,
+  { slug: 'free', title: 'Ambigram “Sree”', medium: 'Ink calligraphy', image: free, spin: true,
+    alt: 'The name "Sree" in gothic ink calligraphy, written as an ambigram that reads the same upside down.' },
+  { slug: 'saiyan-prince', title: '“Unleash your hidden potential” Son Gohan', medium: 'Ink on paper', image: saiyanPrince,
     alt: 'Black ink close-up of a scowling warrior with tall, swept-back spiky hair.' },
   { slug: 'name-graffiti', title: 'My name, in graffiti', medium: 'Ink and pencil', image: nameGraffiti,
     alt: 'The name Ponneeswaran in graffiti lettering, with a small cartoon character peeking up from the corner saying "Bello!".' },
