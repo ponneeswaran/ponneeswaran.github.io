@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:48:16.670Z",
+ "updated": "2026-12-06T11:22:23.675Z",
  "userId": 279200,
  "stats": {
   "entries": 770,
@@ -5151,7 +5151,11 @@
    "year": 1955,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces3603.html"
+   "value": "100 Lire",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/vatican/1824-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/vatican/1825-180.jpg",
+   "url": "https://en.numista.com/3603"
   },
   {
    "id": 62859436,
@@ -5163,7 +5167,11 @@
    "year": 1956,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces3603.html"
+   "value": "100 Lire",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/vatican/1824-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/vatican/1825-180.jpg",
+   "url": "https://en.numista.com/3603"
   },
   {
    "id": 62859442,
@@ -5175,7 +5183,11 @@
    "year": 1957,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces3603.html"
+   "value": "100 Lire",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/vatican/1824-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/vatican/1825-180.jpg",
+   "url": "https://en.numista.com/3603"
   },
   {
    "id": 62859447,
@@ -5187,7 +5199,11 @@
    "year": 1958,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces3603.html"
+   "value": "100 Lire",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/vatican/1824-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/vatican/1825-180.jpg",
+   "url": "https://en.numista.com/3603"
   },
   {
    "id": 54284837,
@@ -5199,7 +5215,11 @@
    "year": 1971,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces3632.html"
+   "value": "50 Lire",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/vatican/6a1bdcd293ca04.65977406-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/vatican/6a1bdcd5d00836.27697522-180.jpg",
+   "url": "https://en.numista.com/3632"
   },
   {
    "id": 54293211,
@@ -5211,7 +5231,11 @@
    "year": 2000,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces3672.html"
+   "value": "5 Cents",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/iles_cook/632872333d3732.56680725-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/iles_cook/632872340bf9a0.61818193-180.jpg",
+   "url": "https://en.numista.com/3672"
   },
   {
    "id": 51609858,
@@ -5223,7 +5247,11 @@
    "year": 1911,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces3683.html"
+   "value": "5 Cents",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/1619-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/1620-180.jpg",
+   "url": "https://en.numista.com/3683"
   },
   {
    "id": 66702975,
@@ -5235,7 +5263,11 @@
    "year": 1993,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces3685.html"
+   "value": "1 Ringgit",
+   "composition": "Tin brass",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/5f4f892a64dbf5.60975307-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/5f4f892ae686e0.11612018-180.jpg",
+   "url": "https://en.numista.com/3685"
   },
   {
    "id": 53814276,
@@ -5247,7 +5279,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces3688.html"
+   "value": "2 Dollars",
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/zimbabwe/174-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/zimbabwe/175-180.jpg",
+   "url": "https://en.numista.com/3688"
   },
   {
    "id": 52761397,
@@ -5259,7 +5295,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces3775.html"
+   "value": "25 Paisa",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/nepal/901-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nepal/902-180.jpg",
+   "url": "https://en.numista.com/3775"
   },
   {
    "id": 54342291,
@@ -5271,7 +5311,11 @@
    "year": 1993,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces3786.html"
+   "value": "2 Tetri",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/georgie/6a48058541fd61.15082133-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/georgie/6a4805885f0655.66173230-180.jpg",
+   "url": "https://en.numista.com/3786"
   },
   {
    "id": 51664626,
@@ -5283,7 +5327,11 @@
    "year": 1963,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces3824.html"
+   "value": "50 Cents",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/ceylon_period/691a5b92794633.37855706-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/ceylon_period/691a5b93ef6ab6.07225630-180.jpg",
+   "url": "https://en.numista.com/3824"
   },
   {
    "id": 51609743,
@@ -5295,7 +5343,11 @@
    "year": 1957,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces3840.html"
+   "value": "10 Satangs",
+   "composition": "Aluminium bronze (91% Copper, 9% Aluminium)",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/1496-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/1497-180.jpg",
+   "url": "https://en.numista.com/3840"
   },
   {
    "id": 51328592,
@@ -5307,7 +5359,11 @@
    "year": 1973,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces3892.html"
+   "value": "50 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2237-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3133-180.jpg",
+   "url": "https://en.numista.com/3892"
   },
   {
    "id": 55271580,
@@ -5319,7 +5375,11 @@
    "year": 1991,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces3917.html"
+   "value": "1 Dollar",
+   "composition": "Aluminium bronze",
+   "obverse": "https://en.numista.com/catalogue/photos/nouvelle-zelande/66fa579eaf7471.92897884-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nouvelle-zelande/66fa579fada702.63603795-180.jpg",
+   "url": "https://en.numista.com/3917"
   },
   {
    "id": 54482981,
@@ -5331,7 +5391,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces3927.html"
+   "value": "50 Cents",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/nouvelle-zelande/66f24ba8166946.87715027-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nouvelle-zelande/66f24ba941fee5.52631618-180.jpg",
+   "url": "https://en.numista.com/3927"
   },
   {
    "id": 51610791,
@@ -5343,7 +5407,11 @@
    "year": 1967,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces3990.html"
+   "value": "5 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2368-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3089-180.jpg",
+   "url": "https://en.numista.com/3990"
   },
   {
    "id": 51612479,
@@ -5355,7 +5423,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4038.html"
+   "value": "1 Penny",
+   "composition": "Copper plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/5529-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/5530-180.jpg",
+   "url": "https://en.numista.com/4038"
   },
   {
    "id": 51576541,
@@ -5367,7 +5439,11 @@
    "year": 1991,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces4112.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2297-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3162-180.jpg",
+   "url": "https://en.numista.com/4112"
   },
   {
    "id": 53534331,
@@ -5379,7 +5455,11 @@
    "year": 1941,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4125.html"
+   "value": "1 Pengo",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/hongrie/2246-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/hongrie/2247-180.jpg",
+   "url": "https://en.numista.com/4125"
   },
   {
    "id": 54633836,
@@ -5391,7 +5471,11 @@
    "year": 1992,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4173.html"
+   "value": "1 Peseta",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/sahara_occidental/67b7639b7bf072.39664688-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/sahara_occidental/67b7639c49ad87.05919134-180.jpg",
+   "url": "https://en.numista.com/4173"
   },
   {
    "id": 51626814,
@@ -5403,7 +5487,11 @@
    "year": 1957,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces4204.html"
+   "value": "10 Cents",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/malaya_borneo/27-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaya_borneo/28-180.jpg",
+   "url": "https://en.numista.com/4204"
   },
   {
    "id": 63088956,
@@ -5415,7 +5503,11 @@
    "year": 1971,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces4279.html"
+   "value": "5 Bututs",
+   "composition": "Bronze (97% Copper, 0.5% Tin, 2.5% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/gambie/68a9d35d662764.22378355-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/gambie/68a9d3604dd195.23187650-180.jpg",
+   "url": "https://en.numista.com/4279"
   },
   {
    "id": 56153587,
@@ -5427,7 +5519,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4290.html"
+   "value": "5 Fils",
+   "composition": "Bronze",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/264-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/263-180.jpg",
+   "url": "https://en.numista.com/4290"
   },
   {
    "id": 53240906,
@@ -5439,7 +5535,11 @@
    "year": 2003,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4387.html"
+   "value": "1 Franc",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/burundi/5f87a976495c04.99212553-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/burundi/5f87a976f19bf2.10186070-180.jpg",
+   "url": "https://en.numista.com/4387"
   },
   {
    "id": 55921566,
@@ -5451,7 +5551,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces4452.html"
+   "value": "1 Franc",
+   "composition": "Aluminium (98.3-97.6% Aluminium, 2.4-1.7% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/rwanda/95-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/rwanda/94-180.jpg",
+   "url": "https://en.numista.com/4452"
   },
   {
    "id": 55271535,
@@ -5463,7 +5567,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces4694.html"
+   "value": "20 Cents",
+   "composition": "Bronze plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/618cfcae1ac9c1.13307979-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/618cfcae8a3102.96301397-180.jpg",
+   "url": "https://en.numista.com/4694"
   },
   {
    "id": 62859806,
@@ -5475,7 +5583,11 @@
    "year": 1987,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4696.html"
+   "value": "5 Cruzados",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/bresil/2490-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bresil/2491-180.jpg",
+   "url": "https://en.numista.com/4696"
   },
   {
    "id": 63243703,
@@ -5487,7 +5599,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces4748.html"
+   "value": "50 Bani",
+   "composition": "Brass clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/moldavie/6999778b076f49.92638610-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/moldavie/6999778bac50d1.44400764-180.jpg",
+   "url": "https://en.numista.com/4748"
   },
   {
    "id": 51594051,
@@ -5499,7 +5615,11 @@
    "year": 1989,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces4850.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2287-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3207-180.jpg",
+   "url": "https://en.numista.com/4850"
   },
   {
    "id": 52877908,
@@ -5511,7 +5631,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4951.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/60036b2683e269.10820790-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/60036b2761f909.54338035-180.jpg",
+   "url": "https://en.numista.com/4951"
   },
   {
    "id": 52877949,
@@ -5523,7 +5647,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4953.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/60036a8475f789.96058641-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/60036a86037a95.51075159-180.jpg",
+   "url": "https://en.numista.com/4953"
   },
   {
    "id": 52878392,
@@ -5535,7 +5663,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4955.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/600369eaa4a722.86545980-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/600369eba39027.58724475-180.jpg",
+   "url": "https://en.numista.com/4955"
   },
   {
    "id": 52878445,
@@ -5547,7 +5679,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces4957.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/60036950e7bd94.37339237-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/60036952367ff3.82770514-180.jpg",
+   "url": "https://en.numista.com/4957"
   },
   {
    "id": 54633828,
@@ -5559,7 +5695,11 @@
    "year": 1981,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5004.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/sri_lanka_period/67daac40068b19.67962119-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/sri_lanka_period/67daac405f3085.38978882-180.jpg",
+   "url": "https://en.numista.com/5004"
   },
   {
    "id": 55786026,
@@ -5571,7 +5711,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces5008.html"
+   "value": "3 Som",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/kirghizistan/62e15d171c2865.49554543-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/kirghizistan/62e15d176a6387.53810538-180.jpg",
+   "url": "https://en.numista.com/5008"
   },
   {
    "id": 51577601,
@@ -5583,7 +5727,11 @@
    "year": 1999,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5020.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2431-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3193-180.jpg",
+   "url": "https://en.numista.com/5020"
   },
   {
    "id": 51612448,
@@ -5595,7 +5743,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5021.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2503-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3234-180.jpg",
+   "url": "https://en.numista.com/5021"
   },
   {
    "id": 51665729,
@@ -5607,7 +5759,11 @@
    "year": 2002,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5109.html"
+   "value": "1 Lev",
+   "composition": "Bimetallic: copper-nickel centre in brass ring",
+   "obverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e81121bdb17.70223659-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e8114664ac7.97588236-180.jpg",
+   "url": "https://en.numista.com/5109"
   },
   {
    "id": 54293266,
@@ -5619,7 +5775,11 @@
    "year": 1993,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5156.html"
+   "value": "1 Guaraní",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/paraguay/605cde730290f1.98205078-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/paraguay/605cde73737c99.91437720-180.jpg",
+   "url": "https://en.numista.com/5156"
   },
   {
    "id": 52790373,
@@ -5631,7 +5791,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5204.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/pakistan/433-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/pakistan/434-180.jpg",
+   "url": "https://en.numista.com/5204"
   },
   {
    "id": 51594083,
@@ -5643,7 +5807,11 @@
    "year": 1994,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5311.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2463-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3209-180.jpg",
+   "url": "https://en.numista.com/5311"
   },
   {
    "id": 51663879,
@@ -5655,7 +5823,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5312.html"
+   "value": "2 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2451-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3200-180.jpg",
+   "url": "https://en.numista.com/5312"
   },
   {
    "id": 51577374,
@@ -5667,7 +5839,11 @@
    "year": 1996,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces5313.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2425-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3189-180.jpg",
+   "url": "https://en.numista.com/5313"
   },
   {
    "id": 51577407,
@@ -5679,7 +5855,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5314.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2429-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3190-180.jpg",
+   "url": "https://en.numista.com/5314"
   },
   {
    "id": 66925543,
@@ -5691,7 +5871,11 @@
    "year": 1996,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces5314.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2429-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3190-180.jpg",
+   "url": "https://en.numista.com/5314"
   },
   {
    "id": 53715550,
@@ -5703,7 +5887,11 @@
    "year": 1992,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5372.html"
+   "value": "25 Fils",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/bahrein/5ffe22f81fe9e4.13641581-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bahrein/695964c95542b6.83455732-180.jpg",
+   "url": "https://en.numista.com/5372"
   },
   {
    "id": 53388598,
@@ -5715,7 +5903,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5408.html"
+   "value": "5 Cents",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/belize/6814ad19dfb2f1.98186652-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/belize/6814ad19e176b0.97621003-180.jpg",
+   "url": "https://en.numista.com/5408"
   },
   {
    "id": 51577186,
@@ -5727,7 +5919,11 @@
    "year": 1993,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5469.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2417-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3184-180.jpg",
+   "url": "https://en.numista.com/5469"
   },
   {
    "id": 51577753,
@@ -5739,7 +5935,11 @@
    "year": 2003,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5470.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2441-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3197-180.jpg",
+   "url": "https://en.numista.com/5470"
   },
   {
    "id": 51576714,
@@ -5751,7 +5951,11 @@
    "year": 1992,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5471.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2315-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3166-180.jpg",
+   "url": "https://en.numista.com/5471"
   },
   {
    "id": 51577466,
@@ -5763,7 +5967,11 @@
    "year": 1998,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5472.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2437-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3191-180.jpg",
+   "url": "https://en.numista.com/5472"
   },
   {
    "id": 51577333,
@@ -5775,7 +5983,11 @@
    "year": 1995,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5473.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2419-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3188-180.jpg",
+   "url": "https://en.numista.com/5473"
   },
   {
    "id": 51610925,
@@ -5787,7 +5999,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5474.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2443-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3183-180.jpg",
+   "url": "https://en.numista.com/5474"
   },
   {
    "id": 51577734,
@@ -5799,7 +6015,11 @@
    "year": 2002,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5475.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2439-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3196-180.jpg",
+   "url": "https://en.numista.com/5475"
   },
   {
    "id": 51663942,
@@ -5811,7 +6031,11 @@
    "year": 2005,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5477.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2399-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3177-180.jpg",
+   "url": "https://en.numista.com/5477"
   },
   {
    "id": 51663931,
@@ -5823,7 +6047,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5478.html"
+   "value": "2 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3198-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3199-180.jpg",
+   "url": "https://en.numista.com/5478"
   },
   {
    "id": 55786057,
@@ -5835,7 +6063,11 @@
    "year": 1980,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5532.html"
+   "value": "50 Att",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/laos/6ac7bced47ab16.38659944-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/laos/6ac7bceed2d801.94422514-180.jpg",
+   "url": "https://en.numista.com/5532"
   },
   {
    "id": 51608500,
@@ -5847,7 +6079,11 @@
    "year": 1959,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5612.html"
+   "value": "25 Pyas",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/myanmar/191-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/myanmar/192-180.jpg",
+   "url": "https://en.numista.com/5612"
   },
   {
    "id": 55325516,
@@ -5859,7 +6095,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5629.html"
+   "value": "50 Pence",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/5545-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/5546-180.jpg",
+   "url": "https://en.numista.com/5629"
   },
   {
    "id": 51328580,
@@ -5871,7 +6111,11 @@
    "year": 1972,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5659.html"
+   "value": "50 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2239-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3131-180.jpg",
+   "url": "https://en.numista.com/5659"
   },
   {
    "id": 51329212,
@@ -5883,7 +6127,11 @@
    "year": 1990,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5675.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2283-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3158-180.jpg",
+   "url": "https://en.numista.com/5675"
   },
   {
    "id": 51329162,
@@ -5895,7 +6143,11 @@
    "year": 1989,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces5676.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2800-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3152-180.jpg",
+   "url": "https://en.numista.com/5676"
   },
   {
    "id": 51576958,
@@ -5907,7 +6159,11 @@
    "year": 2003,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5677.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2389-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3174-180.jpg",
+   "url": "https://en.numista.com/5677"
   },
   {
    "id": 51329096,
@@ -5919,7 +6175,11 @@
    "year": 1987,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces5678.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2271-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3150-180.jpg",
+   "url": "https://en.numista.com/5678"
   },
   {
    "id": 51576810,
@@ -5931,7 +6191,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5679.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2381-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3171-180.jpg",
+   "url": "https://en.numista.com/5679"
   },
   {
    "id": 51576931,
@@ -5943,7 +6207,11 @@
    "year": 2002,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5680.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2385-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3173-180.jpg",
+   "url": "https://en.numista.com/5680"
   },
   {
    "id": 51623804,
@@ -5955,7 +6223,11 @@
    "year": 2002,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5680.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2385-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3173-180.jpg",
+   "url": "https://en.numista.com/5680"
   },
   {
    "id": 51329178,
@@ -5967,7 +6239,11 @@
    "year": 1989,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5681.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2293-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3153-180.jpg",
+   "url": "https://en.numista.com/5681"
   },
   {
    "id": 51575438,
@@ -5979,7 +6255,11 @@
    "year": 1990,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5682.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2281-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3159-180.jpg",
+   "url": "https://en.numista.com/5682"
   },
   {
    "id": 51328637,
@@ -5991,7 +6271,11 @@
    "year": 1986,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5697.html"
+   "value": "50 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2253-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3139-180.jpg",
+   "url": "https://en.numista.com/5697"
   },
   {
    "id": 51577209,
@@ -6003,7 +6287,11 @@
    "year": 1993,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5699.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2421-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3185-180.jpg",
+   "url": "https://en.numista.com/5699"
   },
   {
    "id": 51577233,
@@ -6015,7 +6303,11 @@
    "year": 1994,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces5700.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2423-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3186-180.jpg",
+   "url": "https://en.numista.com/5700"
   },
   {
    "id": 51577699,
@@ -6027,7 +6319,11 @@
    "year": 2000,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5703.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2433-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3194-180.jpg",
+   "url": "https://en.numista.com/5703"
   },
   {
    "id": 51577099,
@@ -6039,7 +6335,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5704.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2445-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3181-180.jpg",
+   "url": "https://en.numista.com/5704"
   },
   {
    "id": 51577717,
@@ -6051,7 +6351,11 @@
    "year": 2001,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5705.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2427-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3195-180.jpg",
+   "url": "https://en.numista.com/5705"
   },
   {
    "id": 51594318,
@@ -6063,7 +6367,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5706.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2541-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3228-180.jpg",
+   "url": "https://en.numista.com/5706"
   },
   {
    "id": 56172799,
@@ -6075,7 +6383,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5707.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3224-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3225-180.jpg",
+   "url": "https://en.numista.com/5707"
   },
   {
    "id": 51594276,
@@ -6087,7 +6399,11 @@
    "year": 2003,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces5709.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2551-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3218-180.jpg",
+   "url": "https://en.numista.com/5709"
   },
   {
    "id": 51624995,
@@ -6099,7 +6415,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5715.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf738a891ad5.58719263-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf738e611504.03549233-180.jpg",
+   "url": "https://en.numista.com/5715"
   },
   {
    "id": 53388447,
@@ -6111,7 +6431,11 @@
    "year": 1979,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces5718.html"
+   "value": "25 Chetrums",
+   "composition": "Aluminium bronze plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/bhoutan/6284b85a2bf548.12633627-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bhoutan/6284b85a9ebd51.38092543-180.jpg",
+   "url": "https://en.numista.com/5718"
   },
   {
    "id": 53653479,
@@ -6123,7 +6447,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces5737.html"
+   "value": "2 Rupees",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/nepal/596-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nepal/597-180.jpg",
+   "url": "https://en.numista.com/5737"
   },
   {
    "id": 53653558,
@@ -6135,7 +6463,11 @@
    "year": 1974,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5865.html"
+   "value": "10 Lire",
+   "composition": "Aluminium (96.2% Aluminium, 3.5% Mangnesium, 0.3% Manganese)",
+   "obverse": "https://en.numista.com/catalogue/photos/saint-marin/69e4a4b64fb628.72405352-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/saint-marin/69e4a4b9c17b86.16100452-180.jpg",
+   "url": "https://en.numista.com/5865"
   },
   {
    "id": 54292631,
@@ -6147,7 +6479,11 @@
    "year": 2004,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces5950.html"
+   "value": "1 Cent",
+   "composition": "Brass (64% Copper, 36% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/seychelles/231-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/seychelles/232-180.jpg",
+   "url": "https://en.numista.com/5950"
   },
   {
    "id": 51664605,
@@ -6159,7 +6495,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6067.html"
+   "value": "5 Denars",
+   "composition": "Nickel brass (Copper 80%, Zinc 17%, Nickel 3%)",
+   "obverse": "https://en.numista.com/catalogue/photos/macedoine/261-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/macedoine/262-180.jpg",
+   "url": "https://en.numista.com/6067"
   },
   {
    "id": 53814252,
@@ -6171,7 +6511,11 @@
    "year": 1988,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6079.html"
+   "value": "10 Zaires",
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/zaire_period/653ab941c26c43.35913198-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/zaire_period/653ab941ce99e0.20122119-180.jpg",
+   "url": "https://en.numista.com/6079"
   },
   {
    "id": 51594245,
@@ -6183,7 +6527,11 @@
    "year": 2001,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6085.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2539-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3216-180.jpg",
+   "url": "https://en.numista.com/6085"
   },
   {
    "id": 53388435,
@@ -6195,7 +6543,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6126.html"
+   "value": "20 Cedis",
+   "composition": "Nickel clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/ghana/226-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/ghana/227-180.jpg",
+   "url": "https://en.numista.com/6126"
   },
   {
    "id": 54342371,
@@ -6207,7 +6559,11 @@
    "year": 1994,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6185.html"
+   "value": "1 Escudo",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/cap-vert/6985a77653eff0.17419065-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/cap-vert/6985a77759baa2.96103219-180.jpg",
+   "url": "https://en.numista.com/6185"
   },
   {
    "id": 51610001,
@@ -6219,7 +6575,11 @@
    "year": 1966,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces6325.html"
+   "value": "25 Paise",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2202-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3118-180.jpg",
+   "url": "https://en.numista.com/6325"
   },
   {
    "id": 55371389,
@@ -6231,7 +6591,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6336.html"
+   "value": "5 Baisa",
+   "composition": "Copper clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/oman/626ea8ba512c54.11591347-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/oman/626ea8baa05a78.19632046-180.jpg",
+   "url": "https://en.numista.com/6336"
   },
   {
    "id": 55326027,
@@ -6243,7 +6607,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6380.html"
+   "value": "10 Euro Cents",
+   "composition": "Nordic gold",
+   "obverse": "https://en.numista.com/catalogue/photos/italie/61ff8e96f36940.99941016-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/italie/61ff8e9861f679.81769825-180.jpg",
+   "url": "https://en.numista.com/6380"
   },
   {
    "id": 54293410,
@@ -6255,7 +6623,11 @@
    "year": 1977,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6388.html"
+   "value": "½ Penny",
+   "composition": "Bronze",
+   "obverse": "https://en.numista.com/catalogue/photos/ile_de_man/3293-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/ile_de_man/3294-180.jpg",
+   "url": "https://en.numista.com/6388"
   },
   {
    "id": 51664601,
@@ -6267,7 +6639,11 @@
    "year": 2017,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6533.html"
+   "value": "10 Denars",
+   "composition": "Nickel brass (70% Copper, 18% Zinc, 12% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/macedoine/155-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/macedoine/156-180.jpg",
+   "url": "https://en.numista.com/6533"
   },
   {
    "id": 51632513,
@@ -6279,7 +6655,11 @@
    "year": 1947,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6555.html"
+   "value": "¼ Rupee",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/1933-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/1934-180.jpg",
+   "url": "https://en.numista.com/6555"
   },
   {
    "id": 51576732,
@@ -6291,7 +6671,11 @@
    "year": 1993,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6560.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2317-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3168-180.jpg",
+   "url": "https://en.numista.com/6560"
   },
   {
    "id": 51625001,
@@ -6303,7 +6687,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6624.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7476b2ae45.61204761-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7478e87330.25109890-180.jpg",
+   "url": "https://en.numista.com/6624"
   },
   {
    "id": 55171157,
@@ -6315,7 +6703,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6731.html"
+   "value": "1 Cent",
+   "composition": "Copper plated zinc",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6a9e9f7aa13a03.75223086-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6a9e9f7c51b587.74942260-180.jpg",
+   "url": "https://en.numista.com/6731"
   },
   {
    "id": 54264995,
@@ -6327,7 +6719,11 @@
    "year": 1971,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces6821.html"
+   "value": "1 Đồng",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/south-vietnam/698c8d42345020.55839185-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/south-vietnam/698c8d42f275f0.80546405-180.jpg",
+   "url": "https://en.numista.com/6821"
   },
   {
    "id": 54633915,
@@ -6339,7 +6735,11 @@
    "year": 2021,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces6895.html"
+   "value": "10 Meticais",
+   "composition": "Bimetallic: nickel clad steel centre in brass ring",
+   "obverse": "https://en.numista.com/catalogue/photos/mozambique/735-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/mozambique/736-180.jpg",
+   "url": "https://en.numista.com/6895"
   },
   {
    "id": 51611312,
@@ -6351,7 +6751,11 @@
    "year": 1976,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces6905.html"
+   "value": "1 Rial",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/yemen_nord/64bc039f431f01.77042557-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/yemen_nord/64bc03a022cf35.30055308-180.jpg",
+   "url": "https://en.numista.com/6905"
   },
   {
    "id": 63089691,
@@ -6363,7 +6767,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces6918.html"
+   "value": "½ Dollar ",
+   "composition": "Copper-nickel clad copper (91.67% Copper, 8.33% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65d3659822e655.38791181-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65d36599b31038.25939913-180.jpg",
+   "url": "https://en.numista.com/6918"
   },
   {
    "id": 51576771,
@@ -6375,7 +6783,11 @@
    "year": 1994,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7008.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2391-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3169-180.jpg",
+   "url": "https://en.numista.com/7008"
   },
   {
    "id": 51328654,
@@ -6387,7 +6799,11 @@
    "year": 1997,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces7009.html"
+   "value": "50 Paise",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2255-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3141-180.jpg",
+   "url": "https://en.numista.com/7009"
   },
   {
    "id": 51594128,
@@ -6399,7 +6815,11 @@
    "year": 1995,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7016.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2513-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3211-180.jpg",
+   "url": "https://en.numista.com/7016"
   },
   {
    "id": 56325067,
@@ -6411,7 +6831,11 @@
    "year": 1998,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces7039.html"
+   "value": "5 Lisente",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/lesotho/252-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/lesotho/253-180.jpg",
+   "url": "https://en.numista.com/7039"
   },
   {
    "id": 54293240,
@@ -6423,7 +6847,11 @@
    "year": 2000,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7084.html"
+   "value": "5 Cents",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/namibia_period/6537c8da57ffe7.28794180-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/namibia_period/6537c8da5fb710.85181197-180.jpg",
+   "url": "https://en.numista.com/7084"
   },
   {
    "id": 51594449,
@@ -6435,7 +6863,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7121.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2495-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3226-180.jpg",
+   "url": "https://en.numista.com/7121"
   },
   {
    "id": 62860540,
@@ -6447,7 +6879,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces7236.html"
+   "value": "5 Bahts",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/2848-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/2849-180.jpg",
+   "url": "https://en.numista.com/7236"
   },
   {
    "id": 63089606,
@@ -6459,7 +6895,11 @@
    "year": 1991,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces7323.html"
+   "value": "1 Naira",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/nigeria/112-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nigeria/113-180.jpg",
+   "url": "https://en.numista.com/7323"
   },
   {
    "id": 55171148,
@@ -6471,7 +6911,11 @@
    "year": 1979,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7436.html"
+   "value": "5 Sen",
+   "composition": "Magnesium clad aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/cambodge/62e3290555f6e2.71225140-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/cambodge/62e32905967810.19357631-180.jpg",
+   "url": "https://en.numista.com/7436"
   },
   {
    "id": 53653611,
@@ -6483,7 +6927,11 @@
    "year": 1977,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7439.html"
+   "value": "1 Peso",
+   "composition": "Nickel brass (79% Copper, 20% Zinc, 1% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/guinee_bissau/62be26be259244.84369335-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/guinee_bissau/62be26be86e173.72301829-180.jpg",
+   "url": "https://en.numista.com/7439"
   },
   {
    "id": 63243673,
@@ -6495,7 +6943,11 @@
    "year": 1987,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7441.html"
+   "value": "25 Francs Guinéens",
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/guinee/68d6c5407f5b76.54762947-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/guinee/68d6c5441557d3.48821295-180.jpg",
+   "url": "https://en.numista.com/7441"
   },
   {
    "id": 56153164,
@@ -6507,7 +6959,11 @@
    "year": 2004,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7444.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2537-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3219-180.jpg",
+   "url": "https://en.numista.com/7444"
   },
   {
    "id": 52878564,
@@ -6519,7 +6975,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7458.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/627c981ed48a33.90064641-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/627c981fd9dbd1.05017738-180.jpg",
+   "url": "https://en.numista.com/7458"
   },
   {
    "id": 53653754,
@@ -6531,7 +6991,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7463.html"
+   "value": "10 Piastres",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/soudan/6259c770915227.57638023-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/soudan/6259c770de9002.43127635-180.jpg",
+   "url": "https://en.numista.com/7463"
   },
   {
    "id": 52878511,
@@ -6543,7 +7007,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7509.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5102-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5103-180.jpg",
+   "url": "https://en.numista.com/7509"
   },
   {
    "id": 63088805,
@@ -6555,7 +7023,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces7528.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7604ae8e46.07532364-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf760704ad46.68115326-180.jpg",
+   "url": "https://en.numista.com/7528"
   },
   {
    "id": 52878629,
@@ -6567,7 +7039,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7577.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5253-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5254-180.jpg",
+   "url": "https://en.numista.com/7577"
   },
   {
    "id": 52878742,
@@ -6579,7 +7055,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7578.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/624d9178dd8355.80341561-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/624d917937f820.33109916-180.jpg",
+   "url": "https://en.numista.com/7578"
   },
   {
    "id": 51626668,
@@ -6591,7 +7071,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7580.html"
+   "value": "1 Cent",
+   "composition": "Copper plated zinc",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4181-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4182-180.jpg",
+   "url": "https://en.numista.com/7580"
   },
   {
    "id": 52668648,
@@ -6603,7 +7087,11 @@
    "year": 1988,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7637.html"
+   "value": "50 Halalas",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/saudi-arabia-period/663250f6798ad8.19856612-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/saudi-arabia-period/663250f682f943.05418623-180.jpg",
+   "url": "https://en.numista.com/7637"
   },
   {
    "id": 51327671,
@@ -6615,7 +7103,11 @@
    "year": 1978,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces7804.html"
+   "value": "5 Paise",
+   "composition": "Aluminium (96% Aluminium, 4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2373-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3093-180.jpg",
+   "url": "https://en.numista.com/7804"
   },
   {
    "id": 54869276,
@@ -6627,7 +7119,11 @@
    "year": 1978,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces7804.html"
+   "value": "5 Paise",
+   "composition": "Aluminium (96% Aluminium, 4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2373-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3093-180.jpg",
+   "url": "https://en.numista.com/7804"
   },
   {
    "id": 51327970,
@@ -6639,7 +7135,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces7806.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2335-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3109-180.jpg",
+   "url": "https://en.numista.com/7806"
   },
   {
    "id": 54869325,
@@ -6651,7 +7151,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces7806.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2335-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3109-180.jpg",
+   "url": "https://en.numista.com/7806"
   },
   {
    "id": 51328047,
@@ -6663,7 +7167,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces7807.html"
+   "value": "20 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2196-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3115-180.jpg",
+   "url": "https://en.numista.com/7807"
   },
   {
    "id": 51328077,
@@ -6675,7 +7183,11 @@
    "year": 1983,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces7808.html"
+   "value": "20 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2198-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3116-180.jpg",
+   "url": "https://en.numista.com/7808"
   },
   {
    "id": 51612554,
@@ -6687,7 +7199,11 @@
    "year": 1963,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces7810.html"
+   "value": "50 Paise",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2216-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3125-180.jpg",
+   "url": "https://en.numista.com/7810"
   },
   {
    "id": 54460367,
@@ -6699,7 +7215,11 @@
    "year": 1967,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces8008.html"
+   "value": "10 Cents",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/nouvelle-zelande/6a86b5e7283896.48486868-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nouvelle-zelande/6a86b5ea95cb98.54214922-180.jpg",
+   "url": "https://en.numista.com/8008"
   },
   {
    "id": 51625008,
@@ -6711,7 +7231,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces8123.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf767d96a2e9.25517235-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7680b34356.88470368-180.jpg",
+   "url": "https://en.numista.com/8123"
   },
   {
    "id": 51625019,
@@ -6723,7 +7247,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces8126.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4962-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4963-180.jpg",
+   "url": "https://en.numista.com/8126"
   },
   {
    "id": 79237147,
@@ -6735,7 +7263,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces8127.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6a74aff9874932.28210119-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6a74affb1c5c37.69297992-180.jpg",
+   "url": "https://en.numista.com/8127"
   },
   {
    "id": 51637714,
@@ -6747,7 +7279,11 @@
    "year": 1946,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces8239.html"
+   "value": "½ Rupee",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/6aac2b566310a2.71588561-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/6aac2b57ea4669.42040733-180.jpg",
+   "url": "https://en.numista.com/8239"
   },
   {
    "id": 52710313,
@@ -6759,7 +7295,11 @@
    "year": 1950,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces8684.html"
+   "value": "¼ Rupee",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2180-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3024-180.jpg",
+   "url": "https://en.numista.com/8684"
   },
   {
    "id": 51664726,
@@ -6771,7 +7311,11 @@
    "year": 1940,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces8849.html"
+   "value": "1 Anna",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/1717-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/1718-180.jpg",
+   "url": "https://en.numista.com/8849"
   },
   {
    "id": 55271411,
@@ -6783,7 +7327,11 @@
    "year": 1998,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces8863.html"
+   "value": "10 Paisa",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/nepal/946-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nepal/947-180.jpg",
+   "url": "https://en.numista.com/8863"
   },
   {
    "id": 54293353,
@@ -6795,7 +7343,11 @@
    "year": 1995,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces9217.html"
+   "value": "5 Denars",
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/macedoine/267-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/macedoine/268-180.jpg",
+   "url": "https://en.numista.com/9217"
   },
   {
    "id": 63089654,
@@ -6807,7 +7359,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces9221.html"
+   "value": "50 Yuan",
+   "composition": "Aluminium-nickel bronze (92% Copper, 6% Aluminium, 2% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/taiwan/302-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/taiwan/303-180.jpg",
+   "url": "https://en.numista.com/9221"
   },
   {
    "id": 66703035,
@@ -6819,7 +7375,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces9329.html"
+   "value": "50 Piastres",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/egypte/6632b112c58497.91393775-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/egypte/6632b11534aec4.55377683-180.jpg",
+   "url": "https://en.numista.com/9329"
   },
   {
    "id": 63243817,
@@ -6830,7 +7390,11 @@
    "issuerCode": "haiti",
    "year": 1995,
    "quantity": 1,
-   "url": "https://en.numista.com/catalogue/pieces9545.html"
+   "value": "20 Centimes",
+   "composition": "Nickel clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/haiti/6a57d010bccf85.25604627-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/haiti/6a57d012378ca7.16971264-180.jpg",
+   "url": "https://en.numista.com/9545"
   },
   {
    "id": 54292655,
@@ -6842,7 +7406,11 @@
    "year": 1996,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces9591.html"
+   "value": "2½ Piastres",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/jordanie/60bcd298ec7d36.76552858-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/jordanie/60bcd2996355f6.63350445-180.jpg",
+   "url": "https://en.numista.com/9591"
   },
   {
    "id": 55325535,
@@ -6854,7 +7422,11 @@
    "year": 2019,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces9609.html"
+   "value": "50 Euro Cents",
+   "composition": "Nordic gold",
+   "obverse": "https://en.numista.com/catalogue/photos/portugal/605d7b635ff8a3.48533355-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/portugal/605d7b63ea0a88.29605629-180.jpg",
+   "url": "https://en.numista.com/9609"
   },
   {
    "id": 51609395,
@@ -6866,7 +7438,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces9761.html"
+   "value": "2 Euros",
+   "composition": "Bimetallic: nickel brass clad nickel centre in copper-nickel ring",
+   "obverse": "https://en.numista.com/catalogue/photos/autriche/612b5910ca3219.30085676-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/autriche/612b591167a159.41914993-180.jpg",
+   "url": "https://en.numista.com/9761"
   },
   {
    "id": 52902424,
@@ -6878,7 +7454,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces9953.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65d62825851ee4.69763460-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65d62827023401.60460787-180.jpg",
+   "url": "https://en.numista.com/9953"
   },
   {
    "id": 53388579,
@@ -6890,7 +7470,11 @@
    "year": 1978,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10147.html"
+   "value": "10 Centavos de Córdoba",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/nicaragua/609d76c1625536.97886094-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nicaragua/609d76c1aae669.56737437-180.jpg",
+   "url": "https://en.numista.com/10147"
   },
   {
    "id": 52902019,
@@ -6902,7 +7486,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces10334.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/60036c39d87288.64260140-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/60036c3a928b31.96356101-180.jpg",
+   "url": "https://en.numista.com/10334"
   },
   {
    "id": 51327771,
@@ -6914,7 +7502,11 @@
    "year": 1975,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces10615.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2329-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3101-180.jpg",
+   "url": "https://en.numista.com/10615"
   },
   {
    "id": 54869330,
@@ -6926,7 +7518,11 @@
    "year": 1975,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces10615.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2329-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3101-180.jpg",
+   "url": "https://en.numista.com/10615"
   },
   {
    "id": 51328564,
@@ -6938,7 +7534,11 @@
    "year": 1964,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10618.html"
+   "value": "50 Paise",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2224-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3128-180.jpg",
+   "url": "https://en.numista.com/10618"
   },
   {
    "id": 51328572,
@@ -6949,7 +7549,11 @@
    "issuerCode": "inde",
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10619.html"
+   "value": "50 Paise",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2228-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3130-180.jpg",
+   "url": "https://en.numista.com/10619"
   },
   {
    "id": 51619277,
@@ -6961,7 +7565,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces10620.html"
+   "value": "50 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2251-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3137-180.jpg",
+   "url": "https://en.numista.com/10620"
   },
   {
    "id": 51329074,
@@ -6973,7 +7581,11 @@
    "year": 1969,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10621.html"
+   "value": "1 Rupee",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2235-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3146-180.jpg",
+   "url": "https://en.numista.com/10621"
   },
   {
    "id": 51575467,
@@ -6985,7 +7597,11 @@
    "year": 1990,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10622.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2295-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3160-180.jpg",
+   "url": "https://en.numista.com/10622"
   },
   {
    "id": 51576555,
@@ -6997,7 +7613,11 @@
    "year": 1991,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10623.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3432-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3433-180.jpg",
+   "url": "https://en.numista.com/10623"
   },
   {
    "id": 51594025,
@@ -7009,7 +7629,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10624.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2289-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3206-180.jpg",
+   "url": "https://en.numista.com/10624"
   },
   {
    "id": 51623583,
@@ -7021,7 +7645,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces10624.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2289-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3206-180.jpg",
+   "url": "https://en.numista.com/10624"
   },
   {
    "id": 52667941,
@@ -7033,7 +7661,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10716.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2528-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3055-180.jpg",
+   "url": "https://en.numista.com/10716"
   },
   {
    "id": 52667946,
@@ -7045,7 +7677,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10716.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2528-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3055-180.jpg",
+   "url": "https://en.numista.com/10716"
   },
   {
    "id": 51329120,
@@ -7057,7 +7693,11 @@
    "year": 1988,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces10785.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2275-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3151-180.jpg",
+   "url": "https://en.numista.com/10785"
   },
   {
    "id": 51594099,
@@ -7069,7 +7709,11 @@
    "year": 1995,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10788.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2511-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3210-180.jpg",
+   "url": "https://en.numista.com/10788"
   },
   {
    "id": 51594257,
@@ -7081,7 +7725,11 @@
    "year": 2003,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces10789.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2549-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3217-180.jpg",
+   "url": "https://en.numista.com/10789"
   },
   {
    "id": 55325977,
@@ -7093,7 +7741,11 @@
    "year": 2018,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces10854.html"
+   "value": "5 Euro Cents",
+   "composition": "Copper plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/espagne/61ff754bb64b05.15685511-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/espagne/61ff754d067f05.21439227-180.jpg",
+   "url": "https://en.numista.com/10854"
   },
   {
    "id": 51626459,
@@ -7105,7 +7757,11 @@
    "year": 2015,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces10969.html"
+   "value": "1 Cent",
+   "composition": "Copper plated zinc (97.5% Zinc, 2.5% Copper)",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5297-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5298-180.jpg",
+   "url": "https://en.numista.com/10969"
   },
   {
    "id": 51625095,
@@ -7117,7 +7773,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces11010.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be7d1a013716.00222234-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be7d1c0f5548.22455334-180.jpg",
+   "url": "https://en.numista.com/11010"
   },
   {
    "id": 52902055,
@@ -7129,7 +7789,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces11130.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/60036d10d53500.19339609-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/60036d11ce7449.18150627-180.jpg",
+   "url": "https://en.numista.com/11130"
   },
   {
    "id": 51576690,
@@ -7141,7 +7805,11 @@
    "year": 1992,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces11144.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2313-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3167-180.jpg",
+   "url": "https://en.numista.com/11144"
   },
   {
    "id": 53715195,
@@ -7153,7 +7821,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces11191.html"
+   "value": "1 Rupee",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/nepal/1340-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/nepal/1341-180.jpg",
+   "url": "https://en.numista.com/11191"
   },
   {
    "id": 51619426,
@@ -7165,7 +7837,11 @@
    "year": 1959,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces11768.html"
+   "value": "1 Escudo",
+   "composition": "Nickel brass (61% Copper, 20% Zinc, 19% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_portugaise/1229-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_portugaise/1230-180.jpg",
+   "url": "https://en.numista.com/11768"
   },
   {
    "id": 52761277,
@@ -7177,7 +7853,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces11952.html"
+   "value": "1 Escudo",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/portugal/3369-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/portugal/3370-180.jpg",
+   "url": "https://en.numista.com/11952"
   },
   {
    "id": 56324822,
@@ -7189,7 +7869,11 @@
    "year": 1936,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces11979.html"
+   "value": "1 Penny",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/rhodesie_du_sud/210-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/rhodesie_du_sud/211-180.jpg",
+   "url": "https://en.numista.com/11979"
   },
   {
    "id": 54633880,
@@ -7201,7 +7885,11 @@
    "year": 1962,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces11992.html"
+   "value": "20 Centavos",
+   "composition": "Bronze (95% Copper, 3% Zinc, 2% Tin)",
+   "obverse": "https://en.numista.com/catalogue/photos/sao_tome-et-principe/357-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/sao_tome-et-principe/358-180.jpg",
+   "url": "https://en.numista.com/11992"
   },
   {
    "id": 51577288,
@@ -7213,7 +7901,11 @@
    "year": 1995,
    "quantity": 2,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces12045.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2415-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3187-180.jpg",
+   "url": "https://en.numista.com/12045"
   },
   {
    "id": 51577795,
@@ -7225,7 +7917,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces12046.html"
+   "value": "2 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2455-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3202-180.jpg",
+   "url": "https://en.numista.com/12046"
   },
   {
    "id": 51594227,
@@ -7237,7 +7933,11 @@
    "year": 1996,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces12048.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2517-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3213-180.jpg",
+   "url": "https://en.numista.com/12048"
   },
   {
    "id": 51594691,
@@ -7249,7 +7949,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces12050.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2531-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3056-180.jpg",
+   "url": "https://en.numista.com/12050"
   },
   {
    "id": 52667763,
@@ -7261,7 +7965,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces12050.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2531-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3056-180.jpg",
+   "url": "https://en.numista.com/12050"
   },
   {
    "id": 51632525,
@@ -7273,7 +7981,11 @@
    "year": 1947,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces12426.html"
+   "value": "1 Rupee",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/6aac2b6927a261.63504548-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/6aac2b6a8d1444.45656911-180.jpg",
+   "url": "https://en.numista.com/12426"
   },
   {
    "id": 51595108,
@@ -7285,7 +7997,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces13789.html"
+   "value": "10 Rupees",
+   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2621-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3253-180.jpg",
+   "url": "https://en.numista.com/13789"
   },
   {
    "id": 56172767,
@@ -7297,7 +8013,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces13792.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2487-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3236-180.jpg",
+   "url": "https://en.numista.com/13792"
   },
   {
    "id": 54633903,
@@ -7309,7 +8029,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces13799.html"
+   "value": "25 Piastres",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/egypte/2344-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/egypte/2345-180.jpg",
+   "url": "https://en.numista.com/13799"
   },
   {
    "id": 51594534,
@@ -7321,7 +8045,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces13934.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2533-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3058-180.jpg",
+   "url": "https://en.numista.com/13934"
   },
   {
    "id": 51665782,
@@ -7333,7 +8061,11 @@
    "year": 1990,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces14617.html"
+   "value": "1 Pound",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/gibraltar/781-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/gibraltar/782-180.jpg",
+   "url": "https://en.numista.com/14617"
   },
   {
    "id": 52902085,
@@ -7345,7 +8077,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces14668.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/60036e66bfe735.29163365-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/60036e6790fa00.98873367-180.jpg",
+   "url": "https://en.numista.com/14668"
   },
   {
    "id": 51625110,
@@ -7357,7 +8093,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15022.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be7f9841b123.67017634-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be7f990cf120.42923019-180.jpg",
+   "url": "https://en.numista.com/15022"
   },
   {
    "id": 51625115,
@@ -7369,7 +8109,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15025.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be80c26e3491.71602592-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be80c32bd096.09161708-180.jpg",
+   "url": "https://en.numista.com/15025"
   },
   {
    "id": 51329060,
@@ -7381,7 +8125,11 @@
    "year": 1964,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15275.html"
+   "value": "1 Rupee",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2233-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3145-180.jpg",
+   "url": "https://en.numista.com/15275"
   },
   {
    "id": 53196847,
@@ -7392,7 +8140,11 @@
    "issuerCode": "inde",
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15276.html"
+   "value": "10 Rupees",
+   "composition": "Silver (.800)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2631-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3240-180.jpg",
+   "url": "https://en.numista.com/15276"
   },
   {
    "id": 51573454,
@@ -7404,7 +8156,11 @@
    "year": 1970,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15330.html"
+   "value": "20 Paise",
+   "composition": "Aluminium bronze",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/1824-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3113-180.jpg",
+   "url": "https://en.numista.com/15330"
   },
   {
    "id": 54830754,
@@ -7416,7 +8172,11 @@
    "year": 1970,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces15377.html"
+   "value": "10 Rupees",
+   "composition": "Silver (.800)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2633-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3241-180.jpg",
+   "url": "https://en.numista.com/15377"
   },
   {
    "id": 54830759,
@@ -7428,7 +8188,11 @@
    "year": 1970,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces15377.html"
+   "value": "10 Rupees",
+   "composition": "Silver (.800)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2633-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3241-180.jpg",
+   "url": "https://en.numista.com/15377"
   },
   {
    "id": 63089570,
@@ -7440,7 +8204,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15609.html"
+   "value": "10 Yuan",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/taiwan/375-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/taiwan/376-180.jpg",
+   "url": "https://en.numista.com/15609"
   },
   {
    "id": 52667668,
@@ -7452,7 +8220,11 @@
    "year": 1994,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15760.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/sri_lanka_period/67c0b42aa19179.97562143-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/sri_lanka_period/67c0b42b572d79.92389287-180.jpg",
+   "url": "https://en.numista.com/15760"
   },
   {
    "id": 51328553,
@@ -7464,7 +8236,11 @@
    "year": 1964,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces15765.html"
+   "value": "50 Paise",
+   "composition": "Nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2214-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3126-180.jpg",
+   "url": "https://en.numista.com/15765"
   },
   {
    "id": 51327874,
@@ -7476,7 +8252,11 @@
    "year": 1978,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces15776.html"
+   "value": "10 Paise",
+   "composition": "Aluminium (96% Aluminium, 4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2321-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3104-180.jpg",
+   "url": "https://en.numista.com/15776"
   },
   {
    "id": 54869315,
@@ -7488,7 +8268,11 @@
    "year": 1978,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15776.html"
+   "value": "10 Paise",
+   "composition": "Aluminium (96% Aluminium, 4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2321-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3104-180.jpg",
+   "url": "https://en.numista.com/15776"
   },
   {
    "id": 51327962,
@@ -7500,7 +8284,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15793.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2337-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3108-180.jpg",
+   "url": "https://en.numista.com/15793"
   },
   {
    "id": 54869322,
@@ -7512,7 +8300,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15793.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2337-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3108-180.jpg",
+   "url": "https://en.numista.com/15793"
   },
   {
    "id": 52790280,
@@ -7524,7 +8316,11 @@
    "year": 2003,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15794.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2395-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3175-180.jpg",
+   "url": "https://en.numista.com/15794"
   },
   {
    "id": 51576987,
@@ -7536,7 +8332,11 @@
    "year": 2004,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15795.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2393-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3176-180.jpg",
+   "url": "https://en.numista.com/15795"
   },
   {
    "id": 51594137,
@@ -7548,7 +8348,11 @@
    "year": 1995,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15796.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2515-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3212-180.jpg",
+   "url": "https://en.numista.com/15796"
   },
   {
    "id": 56172820,
@@ -7560,7 +8364,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces15798.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2505-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3235-180.jpg",
+   "url": "https://en.numista.com/15798"
   },
   {
    "id": 52668467,
@@ -7572,7 +8380,11 @@
    "year": 2008,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15928.html"
+   "value": "10 Baisa",
+   "composition": "Copper clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/oman/63b44755207747.77389568-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/oman/63b44755a53af3.69045014-180.jpg",
+   "url": "https://en.numista.com/15928"
   },
   {
    "id": 51329089,
@@ -7584,7 +8396,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces15937.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2277-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3149-180.jpg",
+   "url": "https://en.numista.com/15937"
   },
   {
    "id": 51575510,
@@ -7596,7 +8412,11 @@
    "year": 1991,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15938.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2301-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3163-180.jpg",
+   "url": "https://en.numista.com/15938"
   },
   {
    "id": 51576793,
@@ -7608,7 +8428,11 @@
    "year": 1995,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces15939.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2387-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3170-180.jpg",
+   "url": "https://en.numista.com/15939"
   },
   {
    "id": 51328603,
@@ -7620,7 +8444,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces15940.html"
+   "value": "50 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2247-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3135-180.jpg",
+   "url": "https://en.numista.com/15940"
   },
   {
    "id": 51327801,
@@ -7632,7 +8460,11 @@
    "year": 1976,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces15948.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2344-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3102-180.jpg",
+   "url": "https://en.numista.com/15948"
   },
   {
    "id": 54869308,
@@ -7644,7 +8476,11 @@
    "year": 1976,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces15948.html"
+   "value": "10 Paise",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2344-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3102-180.jpg",
+   "url": "https://en.numista.com/15948"
   },
   {
    "id": 51575487,
@@ -7656,7 +8492,11 @@
    "year": 1990,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces16062.html"
+   "value": "1 Rupee",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2299-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3161-180.jpg",
+   "url": "https://en.numista.com/16062"
   },
   {
    "id": 51327839,
@@ -7668,7 +8508,11 @@
    "year": 1977,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces16172.html"
+   "value": "10 Paise",
+   "composition": "Aluminium (96.5-96% Aluminium, 3.5-4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2319-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3103-180.jpg",
+   "url": "https://en.numista.com/16172"
   },
   {
    "id": 54869335,
@@ -7680,7 +8524,11 @@
    "year": 1977,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces16172.html"
+   "value": "10 Paise",
+   "composition": "Aluminium (96.5-96% Aluminium, 3.5-4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2319-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3103-180.jpg",
+   "url": "https://en.numista.com/16172"
   },
   {
    "id": 51625130,
@@ -7692,7 +8540,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces16196.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be817c4f1565.62938149-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be817cd86c99.19869873-180.jpg",
+   "url": "https://en.numista.com/16196"
   },
   {
    "id": 51625131,
@@ -7704,7 +8556,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces16196.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be817c4f1565.62938149-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be817cd86c99.19869873-180.jpg",
+   "url": "https://en.numista.com/16196"
   },
   {
    "id": 52902115,
@@ -7716,7 +8572,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces16546.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/624d95f2944106.53558527-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/624d95f322a634.83548786-180.jpg",
+   "url": "https://en.numista.com/16546"
   },
   {
    "id": 52710536,
@@ -7728,7 +8588,10 @@
    "year": 1978,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces16570.html"
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/italie/6064f6567e46b8.43491114-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/italie/6064f657b498a0.37353750-180.jpg",
+   "url": "https://en.numista.com/16570"
   },
   {
    "id": 54965533,
@@ -7740,7 +8603,11 @@
    "year": 1835,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces16616.html"
+   "value": "1⁄12 Anna",
+   "composition": "Copper",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/2132-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/2133-180.jpg",
+   "url": "https://en.numista.com/16616"
   },
   {
    "id": 51327626,
@@ -7752,7 +8619,11 @@
    "year": 1977,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces16626.html"
+   "value": "5 Paise",
+   "composition": "Aluminium (96.5-96% Aluminium, 3.5-4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2371-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3092-180.jpg",
+   "url": "https://en.numista.com/16626"
   },
   {
    "id": 54869269,
@@ -7764,7 +8635,11 @@
    "year": 1977,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces16626.html"
+   "value": "5 Paise",
+   "composition": "Aluminium (96.5-96% Aluminium, 3.5-4% Magnesium)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2371-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3092-180.jpg",
+   "url": "https://en.numista.com/16626"
   },
   {
    "id": 51328521,
@@ -7776,7 +8651,11 @@
    "year": 1985,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces16628.html"
+   "value": "25 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2212-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3123-180.jpg",
+   "url": "https://en.numista.com/16628"
   },
   {
    "id": 51619306,
@@ -7788,7 +8667,11 @@
    "year": 1937,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces16632.html"
+   "value": "1 Anna",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/hyderabad_princely_state/33-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/hyderabad_princely_state/34-180.jpg",
+   "url": "https://en.numista.com/16632"
   },
   {
    "id": 56172857,
@@ -7800,7 +8683,11 @@
    "year": 2009,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces16924.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2535-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3059-180.jpg",
+   "url": "https://en.numista.com/16924"
   },
   {
    "id": 51594848,
@@ -7812,7 +8699,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces16925.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2573-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3067-180.jpg",
+   "url": "https://en.numista.com/16925"
   },
   {
    "id": 51577772,
@@ -7824,7 +8715,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces16942.html"
+   "value": "2 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2453-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3201-180.jpg",
+   "url": "https://en.numista.com/16942"
   },
   {
    "id": 51328496,
@@ -7836,7 +8731,11 @@
    "year": 1981,
    "quantity": 1,
    "grade": "vg",
-   "url": "https://en.numista.com/catalogue/pieces16943.html"
+   "value": "25 Paise",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2208-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3121-180.jpg",
+   "url": "https://en.numista.com/16943"
   },
   {
    "id": 51625149,
@@ -7848,7 +8747,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces17265.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be8249963767.72565331-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be824bce1386.33529477-180.jpg",
+   "url": "https://en.numista.com/17265"
   },
   {
    "id": 51595121,
@@ -7860,7 +8763,11 @@
    "year": 2010,
    "quantity": 2,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces17311.html"
+   "value": "10 Rupees",
+   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2623-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3254-180.jpg",
+   "url": "https://en.numista.com/17311"
   },
   {
    "id": 51577003,
@@ -7872,7 +8779,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces17312.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2405-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3179-180.jpg",
+   "url": "https://en.numista.com/17312"
   },
   {
    "id": 52667367,
@@ -7884,7 +8795,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces17313.html"
+   "value": "2 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2407-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3203-180.jpg",
+   "url": "https://en.numista.com/17313"
   },
   {
    "id": 66702911,
@@ -7896,7 +8811,11 @@
    "year": 2015,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces17323.html"
+   "value": "1 Sen",
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/brunei/695c1b90e51841.36844581-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/brunei/695c1b9267e3a9.44336794-180.jpg",
+   "url": "https://en.numista.com/17323"
   },
   {
    "id": 51619461,
@@ -7908,7 +8827,11 @@
    "year": 1942,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces17533.html"
+   "value": "½ Anna",
+   "composition": "Brass",
+   "obverse": "https://en.numista.com/catalogue/photos/gwalior_princely_state/65-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/gwalior_princely_state/66-180.jpg",
+   "url": "https://en.numista.com/17533"
   },
   {
    "id": 51665488,
@@ -7920,7 +8843,11 @@
    "year": 1942,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces18132.html"
+   "value": "1 Franc",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/france/6a08d42b03e6d6.61097812-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/france/6a08d42c4635d0.21116516-180.jpg",
+   "url": "https://en.numista.com/18132"
   },
   {
    "id": 54284716,
@@ -7932,7 +8859,11 @@
    "year": 1972,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces18684.html"
+   "value": "10 Rupees",
+   "composition": "Silver (.500) (Copper 40%, Nickel 5%, Zinc 5%)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/1066-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3242-180.jpg",
+   "url": "https://en.numista.com/18684"
   },
   {
    "id": 53872491,
@@ -7944,7 +8875,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces18700.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2567-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3064-180.jpg",
+   "url": "https://en.numista.com/18700"
   },
   {
    "id": 52902150,
@@ -7956,7 +8891,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces19025.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/627c995cc28178.45203056-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/627c995de0ed61.00054359-180.jpg",
+   "url": "https://en.numista.com/19025"
   },
   {
    "id": 51625157,
@@ -7968,7 +8907,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces19265.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65be8321302e80.28346408-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65be8323275652.14950427-180.jpg",
+   "url": "https://en.numista.com/19265"
   },
   {
    "id": 63089494,
@@ -7980,7 +8923,11 @@
    "year": 2017,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces19429.html"
+   "value": "10 Yuan",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/taiwan/350-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/taiwan/351-180.jpg",
+   "url": "https://en.numista.com/19429"
   },
   {
    "id": 52902384,
@@ -7992,7 +8939,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces19974.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f39c63e00e97.12770907-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f39c64bb9004.59006408-180.jpg",
+   "url": "https://en.numista.com/19974"
   },
   {
    "id": 55371296,
@@ -8004,7 +8955,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces19977.html"
+   "value": "1 Cent",
+   "composition": "Copper plated steel (94% steel, 1.5% nickel, 4.5% copper plating)",
+   "obverse": "https://en.numista.com/catalogue/photos/canada/64fa23e2625b35.92327956-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/canada/64fb4c3bb23644.69767075-180.jpg",
+   "url": "https://en.numista.com/19977"
   },
   {
    "id": 51665844,
@@ -8016,7 +8971,11 @@
    "year": 1940,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces20327.html"
+   "value": "1 Rupee",
+   "composition": "Silver (.500)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/2003-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/2004-180.jpg",
+   "url": "https://en.numista.com/20327"
   },
   {
    "id": 51625165,
@@ -8028,7 +8987,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces20923.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf77d88197f8.44267650-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf77db52fcd3.20916590-180.jpg",
+   "url": "https://en.numista.com/20923"
   },
   {
    "id": 56172865,
@@ -8040,7 +9003,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces21186.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2563-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3063-180.jpg",
+   "url": "https://en.numista.com/21186"
   },
   {
    "id": 52902181,
@@ -8052,7 +9019,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces21839.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/625b3356742690.53188233-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/625b3356ce5d82.62670271-180.jpg",
+   "url": "https://en.numista.com/21839"
   },
   {
    "id": 62860704,
@@ -8064,7 +9035,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces22038.html"
+   "value": "10 Bahts",
+   "composition": "Bimetallic: aluminium bronze centre in copper-nickel ring",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/1884-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/1885-180.jpg",
+   "url": "https://en.numista.com/22038"
   },
   {
    "id": 59485512,
@@ -8076,7 +9051,11 @@
    "year": 1943,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces22399.html"
+   "value": "¼ Rupee",
+   "composition": "Silver (.500)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde_britannique/1925-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde_britannique/1926-180.jpg",
+   "url": "https://en.numista.com/22399"
   },
   {
    "id": 53653682,
@@ -8088,7 +9067,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces22456.html"
+   "value": "1 Taka",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/bangladesh/256-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bangladesh/257-180.jpg",
+   "url": "https://en.numista.com/22456"
   },
   {
    "id": 52902246,
@@ -8100,7 +9083,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces22539.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6931b50871ef63.43320355-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6931b50952f6b0.02174059-180.jpg",
+   "url": "https://en.numista.com/22539"
   },
   {
    "id": 51625172,
@@ -8112,7 +9099,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces22804.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf78b7d137e7.01984073-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf78bab7e353.69859924-180.jpg",
+   "url": "https://en.numista.com/22804"
   },
   {
    "id": 53872518,
@@ -8124,7 +9115,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces23116.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2553-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3061-180.jpg",
+   "url": "https://en.numista.com/23116"
   },
   {
    "id": 51607809,
@@ -8136,7 +9131,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces23187.html"
+   "value": "50 Paise",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/6ab8c466bad253.17926031-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/6ab8c41c452474.76158945-180.jpg",
+   "url": "https://en.numista.com/23187"
   },
   {
    "id": 51594772,
@@ -8148,7 +9147,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces23593.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2557-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3060-180.jpg",
+   "url": "https://en.numista.com/23593"
   },
   {
    "id": 52667914,
@@ -8160,7 +9163,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces23730.html"
+   "value": "5 Sen",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/62768afcf37ad2.95587455-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/628f9e9a9ebc79.57807010-180.jpg",
+   "url": "https://en.numista.com/23730"
   },
   {
    "id": 55271559,
@@ -8172,7 +9179,11 @@
    "year": 2018,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces23731.html"
+   "value": "10 Sen",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/754-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/753-180.jpg",
+   "url": "https://en.numista.com/23731"
   },
   {
    "id": 55271557,
@@ -8184,7 +9195,11 @@
    "year": 2021,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces23734.html"
+   "value": "20 Sen",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/628109267c6877.28641836-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/62810926cf3367.66178964-180.jpg",
+   "url": "https://en.numista.com/23734"
   },
   {
    "id": 55371421,
@@ -8196,7 +9211,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces23737.html"
+   "value": "50 Sen",
+   "composition": "Nickel brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/756-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/755-180.jpg",
+   "url": "https://en.numista.com/23737"
   },
   {
    "id": 55785974,
@@ -8208,7 +9227,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces23821.html"
+   "value": "50 Livres",
+   "composition": "Nickel clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/liban/65758ffdce2ce3.90577727-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/liban/65758ffe503c49.77536565-180.jpg",
+   "url": "https://en.numista.com/23821"
   },
   {
    "id": 52902217,
@@ -8220,7 +9243,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces24693.html"
+   "value": "1 Dollar",
+   "composition": "Manganese brass clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5e13b926698027.05745473-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5e13b927184110.06618161-180.jpg",
+   "url": "https://en.numista.com/24693"
   },
   {
    "id": 51625175,
@@ -8232,7 +9259,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces24704.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7930519c04.63995593-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7931dce229.56303891-180.jpg",
+   "url": "https://en.numista.com/24704"
   },
   {
    "id": 51625188,
@@ -8244,7 +9275,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces24705.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5282-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5283-180.jpg",
+   "url": "https://en.numista.com/24705"
   },
   {
    "id": 51664641,
@@ -8256,7 +9291,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces24941.html"
+   "value": "1 Rupee",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2409-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3180-180.jpg",
+   "url": "https://en.numista.com/24941"
   },
   {
    "id": 51624182,
@@ -8268,7 +9307,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces24943.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2577-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3070-180.jpg",
+   "url": "https://en.numista.com/24943"
   },
   {
    "id": 51664688,
@@ -8280,7 +9323,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces24945.html"
+   "value": "10 Rupees",
+   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2625-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3255-180.jpg",
+   "url": "https://en.numista.com/24945"
   },
   {
    "id": 51594796,
@@ -8292,7 +9339,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "f",
-   "url": "https://en.numista.com/catalogue/pieces25172.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2569-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3065-180.jpg",
+   "url": "https://en.numista.com/25172"
   },
   {
    "id": 53872459,
@@ -8304,7 +9355,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces25173.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2561-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3062-180.jpg",
+   "url": "https://en.numista.com/25173"
   },
   {
    "id": 56172744,
@@ -8316,7 +9371,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces25598.html"
+   "value": "2 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2457-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3204-180.jpg",
+   "url": "https://en.numista.com/25598"
   },
   {
    "id": 51666801,
@@ -8328,7 +9387,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces25746.html"
+   "value": "10 Pence",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/5541-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/5542-180.jpg",
+   "url": "https://en.numista.com/25746"
   },
   {
    "id": 51619464,
@@ -8340,7 +9403,11 @@
    "year": 1888,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces26649.html"
+   "value": "¼ Anna",
+   "composition": "Copper",
+   "obverse": "https://en.numista.com/catalogue/photos/indore_princely_state/9-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/indore_princely_state/10-180.jpg",
+   "url": "https://en.numista.com/26649"
   },
   {
    "id": 51594327,
@@ -8352,7 +9419,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces27293.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2473-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3223-180.jpg",
+   "url": "https://en.numista.com/27293"
   },
   {
    "id": 54970079,
@@ -8364,7 +9435,11 @@
    "year": 2004,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces27349.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3221-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3222-180.jpg",
+   "url": "https://en.numista.com/27349"
   },
   {
    "id": 54970054,
@@ -8376,7 +9451,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces27377.html"
+   "value": "5 Rupees",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2543-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3227-180.jpg",
+   "url": "https://en.numista.com/27377"
   },
   {
    "id": 63243738,
@@ -8388,7 +9467,11 @@
    "year": 2005,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces27402.html"
+   "value": "10 Kopecks",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/transnistrie/695-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/transnistrie/696-180.jpg",
+   "url": "https://en.numista.com/27402"
   },
   {
    "id": 54633887,
@@ -8400,7 +9483,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces27528.html"
+   "value": "2 Pesos",
+   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring (Cu 75 Ni 25 - Cu 92 Al 6 Ni 2)",
+   "obverse": "https://en.numista.com/catalogue/photos/argentine/1072-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/argentine/1073-180.jpg",
+   "url": "https://en.numista.com/27528"
   },
   {
    "id": 51610814,
@@ -8412,7 +9499,11 @@
    "year": 1982,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces27568.html"
+   "value": "2 Rupees",
+   "composition": "Copper-nickel (75% Copper, 25% Nickel)",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2447-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3182-180.jpg",
+   "url": "https://en.numista.com/27568"
   },
   {
    "id": 51594344,
@@ -8424,7 +9515,11 @@
    "year": 2006,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces27645.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2499-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3229-180.jpg",
+   "url": "https://en.numista.com/27645"
   },
   {
    "id": 51594303,
@@ -8436,7 +9531,11 @@
    "year": 2005,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces27777.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2493-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3220-180.jpg",
+   "url": "https://en.numista.com/27777"
   },
   {
    "id": 55271512,
@@ -8448,7 +9547,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces28244.html"
+   "value": "50 Cents",
+   "composition": "Bronze plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/65ab70f4b47533.06530046-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/65ab70f56da358.77848842-180.jpg",
+   "url": "https://en.numista.com/28244"
   },
   {
    "id": 51594871,
@@ -8460,7 +9563,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces28577.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2581-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3068-180.jpg",
+   "url": "https://en.numista.com/28577"
   },
   {
    "id": 52696371,
@@ -8472,7 +9579,11 @@
    "year": 2000,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces28608.html"
+   "value": "2 Stotinki",
+   "composition": "Bronze plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e7ff37b9898.85021494-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e7ff5a16a66.52563982-180.jpg",
+   "url": "https://en.numista.com/28608"
   },
   {
    "id": 52696389,
@@ -8484,7 +9595,11 @@
    "year": 2000,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces28610.html"
+   "value": "1 Stotinka",
+   "composition": "Bronze plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e801c9f4942.20043274-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e801f07bf00.84263830-180.jpg",
+   "url": "https://en.numista.com/28610"
   },
   {
    "id": 51612321,
@@ -8496,7 +9611,11 @@
    "year": 2000,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces28611.html"
+   "value": "5 Stotinki",
+   "composition": "Bronze plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e7fc5d4bc53.86897403-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/bulgarie/6a1e7fc8185158.23533556-180.jpg",
+   "url": "https://en.numista.com/28611"
   },
   {
    "id": 56153240,
@@ -8508,7 +9627,11 @@
    "year": 2015,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces28729.html"
+   "value": "5 Forint",
+   "composition": "Nickel brass (75% Copper, 4% Nickel, 21% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/hongrie/62daed02aa9536.17369964-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/hongrie/62daed035c6752.65514450-180.jpg",
+   "url": "https://en.numista.com/28729"
   },
   {
    "id": 52667381,
@@ -8520,7 +9643,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces29033.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2589-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3069-180.jpg",
+   "url": "https://en.numista.com/29033"
   },
   {
    "id": 51625194,
@@ -8532,7 +9659,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces29265.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a08311bb2.50066519-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-180.jpg",
+   "url": "https://en.numista.com/29265"
   },
   {
    "id": 51625204,
@@ -8544,7 +9675,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces32172.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7aae09b8d1.44488190-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-180.jpg",
+   "url": "https://en.numista.com/32172"
   },
   {
    "id": 53875440,
@@ -8556,7 +9691,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces32705.html"
+   "value": "5 Rupees",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3238-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3239-180.jpg",
+   "url": "https://en.numista.com/32705"
   },
   {
    "id": 51594830,
@@ -8568,7 +9707,11 @@
    "year": 2010,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces33016.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2571-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3066-180.jpg",
+   "url": "https://en.numista.com/33016"
   },
   {
    "id": 55921584,
@@ -8580,7 +9723,11 @@
    "year": 2020,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces33450.html"
+   "value": "2 Dinars",
+   "composition": "Plated steel (brass plating over copper plating)",
+   "obverse": "https://en.numista.com/catalogue/photos/serbie/399-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/serbie/400-180.jpg",
+   "url": "https://en.numista.com/33450"
   },
   {
    "id": 51625211,
@@ -8592,7 +9739,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces33916.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b38ef7cf2.81467764-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-180.jpg",
+   "url": "https://en.numista.com/33916"
   },
   {
    "id": 51625215,
@@ -8604,7 +9755,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces33985.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab3273c05.90603458-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-180.jpg",
+   "url": "https://en.numista.com/33985"
   },
   {
    "id": 51625224,
@@ -8616,7 +9771,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces33986.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4994-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4995-180.jpg",
+   "url": "https://en.numista.com/33986"
   },
   {
    "id": 51594908,
@@ -8628,7 +9787,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces35107.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2583-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3073-180.jpg",
+   "url": "https://en.numista.com/35107"
   },
   {
    "id": 51595133,
@@ -8640,7 +9803,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces35289.html"
+   "value": "10 Rupees",
+   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2627-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3256-180.jpg",
+   "url": "https://en.numista.com/35289"
   },
   {
    "id": 54292815,
@@ -8652,7 +9819,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces36165.html"
+   "value": "10 Laari",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/maldives/427-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/maldives/428-180.jpg",
+   "url": "https://en.numista.com/36165"
   },
   {
    "id": 63243858,
@@ -8664,7 +9835,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces37461.html"
+   "value": "5 Diram",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/208-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/209-180.jpg",
+   "url": "https://en.numista.com/37461"
   },
   {
    "id": 54967016,
@@ -8676,7 +9851,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces40522.html"
+   "value": "1 Dirham",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.jpg",
+   "url": "https://en.numista.com/40522"
   },
   {
    "id": 56324955,
@@ -8688,7 +9867,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "unc",
-   "url": "https://en.numista.com/catalogue/pieces42555.html"
+   "value": "10 Centavos",
+   "composition": "Brass plated steel (93.3% Steel, 4.7% Copper, 2.0% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c158b1e5.78674151-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-180.jpg",
+   "url": "https://en.numista.com/42555"
   },
   {
    "id": 55271590,
@@ -8700,7 +9883,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces42896.html"
+   "value": "20 Cents",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/317-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/316-180.jpg",
+   "url": "https://en.numista.com/42896"
   },
   {
    "id": 55271569,
@@ -8712,7 +9899,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces42897.html"
+   "value": "50 Cents",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/318-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/319-180.jpg",
+   "url": "https://en.numista.com/42897"
   },
   {
    "id": 55271604,
@@ -8724,7 +9915,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces42898.html"
+   "value": "1 Dollar",
+   "composition": "Bimetallic: nickel plated steel centre in brass plated steel ring",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/1652-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/1653-180.jpg",
+   "url": "https://en.numista.com/42898"
   },
   {
    "id": 51625391,
@@ -8736,7 +9931,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces43010.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd33e2a07.11131204-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-180.jpg",
+   "url": "https://en.numista.com/43010"
   },
   {
    "id": 51625396,
@@ -8748,7 +9947,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces43520.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5964f464.38532845-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-180.jpg",
+   "url": "https://en.numista.com/43520"
   },
   {
    "id": 51625402,
@@ -8760,7 +9963,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces43521.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5280-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5281-180.jpg",
+   "url": "https://en.numista.com/43521"
   },
   {
    "id": 51625408,
@@ -8772,7 +9979,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces43522.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7cdf91b291.15833029-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-180.jpg",
+   "url": "https://en.numista.com/43522"
   },
   {
    "id": 51625410,
@@ -8784,7 +9995,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces43523.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da3a2d038.31164689-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-180.jpg",
+   "url": "https://en.numista.com/43523"
   },
   {
    "id": 63088923,
@@ -8796,7 +10011,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces43597.html"
+   "value": "5 Centavos",
+   "composition": "Brass plated steel (92% Steel, 5.6% Copper, 2.4% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/honduras/6a57d3975f24a8.64378567-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-180.jpg",
+   "url": "https://en.numista.com/43597"
   },
   {
    "id": 52790327,
@@ -8808,7 +10027,11 @@
    "year": 2007,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces44007.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2587-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3077-180.jpg",
+   "url": "https://en.numista.com/44007"
   },
   {
    "id": 52666601,
@@ -8820,7 +10043,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces44217.html"
+   "value": "10 Kwanzas",
+   "composition": "Bimetallic: brass plated steel centre in nickel plated steel ring",
+   "obverse": "https://en.numista.com/catalogue/photos/angola/265-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/angola/266-180.jpg",
+   "url": "https://en.numista.com/44217"
   },
   {
    "id": 53875356,
@@ -8832,7 +10059,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces44250.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2593-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3071-180.jpg",
+   "url": "https://en.numista.com/44250"
   },
   {
    "id": 51594920,
@@ -8844,7 +10075,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces44902.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2591-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3075-180.jpg",
+   "url": "https://en.numista.com/44902"
   },
   {
    "id": 52790316,
@@ -8856,7 +10091,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces46235.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2599-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3074-180.jpg",
+   "url": "https://en.numista.com/46235"
   },
   {
    "id": 63243848,
@@ -8868,7 +10107,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces46289.html"
+   "value": "1 Diram",
+   "composition": "Plated steel (brass and copper plated)",
+   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/119-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/120-180.jpg",
+   "url": "https://en.numista.com/46289"
   },
   {
    "id": 63243853,
@@ -8880,7 +10123,11 @@
    "year": 2011,
    "quantity": 1,
    "grade": "au",
-   "url": "https://en.numista.com/catalogue/pieces46290.html"
+   "value": "2 Diram",
+   "composition": "Plated steel (brass and copper plated)",
+   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/121-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/122-180.jpg",
+   "url": "https://en.numista.com/46290"
   },
   {
    "id": 53872603,
@@ -8892,7 +10139,11 @@
    "year": 2013,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces47743.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2607-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3054-180.jpg",
+   "url": "https://en.numista.com/47743"
   },
   {
    "id": 51594894,
@@ -8904,7 +10155,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces47745.html"
+   "value": "5 Rupees",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2585-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3076-180.jpg",
+   "url": "https://en.numista.com/47745"
   },
   {
    "id": 51595141,
@@ -8916,7 +10171,11 @@
    "year": 2012,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces48683.html"
+   "value": "10 Rupees",
+   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2613-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3258-180.jpg",
+   "url": "https://en.numista.com/48683"
   },
   {
    "id": 51663922,
@@ -8928,7 +10187,11 @@
    "year": 2015,
    "quantity": 1,
    "grade": "vf",
-   "url": "https://en.numista.com/catalogue/pieces54953.html"
+   "value": "5 Euro Cents",
+   "composition": "Copper plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fe9557e50.56073141-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-180.jpg",
+   "url": "https://en.numista.com/54953"
   },
   {
    "id": 51625414,
@@ -8940,7 +10203,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces56544.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a25de923.67531746-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-180.jpg",
+   "url": "https://en.numista.com/56544"
   },
   {
    "id": 51625417,
@@ -8952,7 +10219,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces58741.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.jpg",
+   "url": "https://en.numista.com/58741"
   },
   {
    "id": 52710036,
@@ -8964,7 +10235,11 @@
    "year": 2014,
    "quantity": 1,
    "grade": "xf",
-   "url": "https://en.numista.com/catalogue/pieces58741.html"
+   "value": "¼ Dollar ",
+   "composition": "Copper-nickel clad copper",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.jpg",
+   "url": "https://en.numista.com/58741"
   },
   {
    "id": 51625424,
