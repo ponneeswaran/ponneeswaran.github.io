@@ -1,10 +1,11 @@
 ---
-// The sketch gallery: framed pieces hung on a gallery wall, each with a small
-// wall label. Tapping a piece opens it large; swipe, arrow keys or the buttons
+// The sketch gallery: an auto-rotating slideshow up top, then every piece
+// framed on a gallery wall with a small wall label. Tapping a piece opens it large; swipe, arrow keys or the buttons
 // move between pieces.
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Carousel from '../components/Carousel.astro';
 import { sketches } from '../data/sketches';
 
 const featured = sketches.find((s) => s.featured) ?? sketches[0];
@@ -21,23 +22,13 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
   <PageHeader eyebrow="Art" title="The sketch gallery" lede="Pencil, ink and charcoal from my sketchbooks. Tap a piece to see it up close." />
 
   <section class="wall" aria-label="Gallery wall">
-    <figure class="piece piece--featured">
-      <button type="button" class="frame" data-open="0" aria-label={`View ${featured.title}`}>
-        <span class="mat">
-          <Image src={featured.image} alt={featured.alt} widths={[480, 800, 1200]} sizes="(min-width: 48rem) 34rem, 88vw" format="webp" quality={80} loading="eager" />
-        </span>
-      </button>
-      <figcaption class="label">
-        <strong>{featured.title}</strong>
-        <span>{featured.medium}</span>
-      </figcaption>
-    </figure>
+    <Carousel class="featured" slides={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} label="Sketch slideshow" />
 
     <ul class="hang">
-      {rest.map((s, i) => (
+      {ordered.map((s, i) => (
         <li>
           <figure class="piece">
-            <button type="button" class="frame" data-open={i + 1} aria-label={`View ${s.title}`}>
+            <button type="button" class="frame" data-open={i} aria-label={`View ${s.title}`}>
               <span class="mat">
                 <Image src={s.image} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 30vw, 44vw" format="webp" quality={78} loading="lazy" />
               </span>
@@ -141,8 +132,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
   @media (min-width: 48rem) { .wall { padding: var(--space-8) var(--space-7); } }
 
   .piece { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
-  .piece--featured { margin-bottom: var(--space-7); }
-  .piece--featured .frame { width: min(100%, 34rem); }
+  .featured { margin-bottom: var(--space-7); }
 
   .frame {
     all: unset; box-sizing: border-box; display: block; width: 100%; cursor: zoom-in;
