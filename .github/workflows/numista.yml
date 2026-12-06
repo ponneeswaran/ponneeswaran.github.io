@@ -1,0 +1,47 @@
+name: Update Numista data
+
+# Refreshes data/coins.json from the Numista API once a day and commits it.
+# The site build reads that file, so the API key never reaches the browser.
+on:
+  schedule:
+    - cron: '30 0 * * *' # 06:00 IST
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/fetch-numista.mjs
+      - .github/workflows/numista.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: numista-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # Secrets aren't available to PRs from forks.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/fetch-numista.mjs
+        env:
+          NUMISTA_API_KEY: ${{ secrets.NUMISTA_API_KEY }}
+      - name: Commit if changed
+        run: |
+          git add data/
+          # Ignore a change that is only the timestamp.
+          if git diff --cached --quiet -I '"updated"'; then
+            echo "No collection changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Numista collection data"
+          git push

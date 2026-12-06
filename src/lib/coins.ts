@@ -1,0 +1,52 @@
+import data from '../../data/coins.json';
+
+export interface Coin {
+  id: number;
+  typeId?: number;
+  title?: string;
+  category?: string;
+  issuer: string;
+  issuerCode?: string;
+  year?: number | string;
+  quantity: number;
+  grade?: string;
+  value?: string;
+  composition?: string;
+  obverse?: string;
+  reverse?: string;
+  url?: string;
+}
+
+export interface CoinData {
+  updated: string | null;
+  stats: { entries: number; pieces: number; types: number; countries: number };
+  coins: Coin[];
+}
+
+export const coinData = data as unknown as CoinData;
+
+export const gradeLabels: Record<string, string> = {
+  g: 'Good',
+  vg: 'Very good',
+  f: 'Fine',
+  vf: 'Very fine',
+  xf: 'Extremely fine',
+  au: 'About uncirculated',
+  unc: 'Uncirculated',
+};
+
+/** Countries (issuers) with how many entries each, most first. */
+export function countries(coins: Coin[]) {
+  const counts = new Map<string, number>();
+  for (const c of coins) counts.set(c.issuer, (counts.get(c.issuer) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+/** A small set of coins with photos, rotating each day so the home page changes. */
+export function featured(coins: Coin[], n = 4) {
+  const withPhotos = coins.filter((c) => c.obverse);
+  if (withPhotos.length <= n) return withPhotos;
+  const day = Math.floor(Date.now() / 86_400_000);
+  const step = Math.max(1, Math.floor(withPhotos.length / n));
+  return Array.from({ length: n }, (_, i) => withPhotos[(day * 7 + i * step) % withPhotos.length]);
+}
