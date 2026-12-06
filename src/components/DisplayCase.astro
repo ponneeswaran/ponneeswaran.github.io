@@ -5,7 +5,7 @@
 // Coins are ordered and grouped by face value (each currency kept apart).
 // With `filters`, adds search plus country and collection dropdowns (and honours
 // ?country=, ?collection= and ?region= in the URL).
-import { gradeLabels, details, face, countries, collections, byFaceValue, type Coin } from '../lib/coins';
+import { gradeLabels, details, face, countries, collections, byFaceValue, groupOrigin, type Coin } from '../lib/coins';
 
 interface Props {
   coins: Coin[];
@@ -45,7 +45,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
     <ul class="coins" data-list>
       {groups.map((g, gi) => [
         <li class="group" data-head={gi}>
-          <span class="group-name">{g.label}{manyCurrencies && <span class="group-cur"> · {g.currency}</span>}</span>
+          <span class="group-name">{g.label}{manyCurrencies && <span class="group-cur"> · {groupOrigin(g)}</span>}</span>
           <span class="group-count">{g.coins.length}</span>
         </li>,
         ...g.coins.map((c) => {

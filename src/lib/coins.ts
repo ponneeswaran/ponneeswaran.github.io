@@ -188,3 +188,9 @@ export function byFaceValue(coins: Coin[]): ValueGroup[] {
   }
   return groups;
 }
+
+/** Where a group's coins come from: the country if they share one, else the currency's short name. */
+export function groupOrigin(g: ValueGroup) {
+  const issuers = new Set(g.coins.map((c) => c.issuer));
+  return issuers.size === 1 ? g.coins[0].issuer : g.currency.replace(/\s*\(.*\)\s*$/, '');
+}
