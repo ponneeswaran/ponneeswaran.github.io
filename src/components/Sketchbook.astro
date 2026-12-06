@@ -53,6 +53,7 @@ const rings = Array.from({ length: 13 });
 
       <div class="page paper right"><div class="inner note">
         <p class="hand">That's the whole book, for now.</p>
+        <button type="button" class="restart" data-restart>↺ Back to the cover</button>
         <a class="end-link" href={backHref}>See them all on the gallery wall</a>
       </div></div>
       <div class="page cover back-cover" data-density="hard"></div>
@@ -68,6 +69,7 @@ const rings = Array.from({ length: 13 });
   <button type="button" class="turn" data-back aria-label="Previous page">‹</button>
   <span class="where" data-where aria-live="polite">Cover</span>
   <button type="button" class="turn" data-fwd aria-label="Next page">›</button>
+  <button type="button" class="turn restart-ctl" data-restart aria-label="Back to the cover" hidden>↺</button>
 </div>
 
 <script>
@@ -121,6 +123,8 @@ const rings = Array.from({ length: 13 });
     where.textContent = i === 0 ? 'Cover' : n >= 1 && n <= count ? `${n} of ${count}` : 'The end';
     back.disabled = i === 0;
     fwd.disabled = i >= last;
+    // At the end, offer a way straight back to the cover.
+    document.querySelectorAll<HTMLElement>('.restart-ctl').forEach((b) => (b.hidden = i < last - (spread ? 2 : 1)));
     history.replaceState(null, '', n >= 1 && n <= count && i !== 0 ? `?p=${n}` : location.pathname);
     placeSpiral();
   };
@@ -172,7 +176,7 @@ const rings = Array.from({ length: 13 });
   };
 
   bookEl.addEventListener('pointerdown', (e) => {
-    if ((e.target as Element).closest('a')) return;
+    if ((e.target as Element).closest('a, button')) return;
     g = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, dir: 0, ox: 0, oy: 0, lower: true, rev: false };
   });
   bookEl.addEventListener('pointermove', (e) => {
@@ -241,6 +245,18 @@ const rings = Array.from({ length: 13 });
   bookEl.addEventListener('pointerup', finish);
   bookEl.addEventListener('pointercancel', (e) => { if (g && g.dir !== 0) api.userStop({ x: 0, y: 0 }); g = null; });
 
+  // "Back to the cover": close the book with a quick fade rather than
+  // turning every page back one by one. (Pages are cloned mid-turn, so listen on the document.)
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-restart]')) return;
+    fit.classList.add('closing');
+    setTimeout(() => {
+      book.turnToPage(0);
+      update(0);
+      fit.classList.remove('closing');
+    }, reduced ? 0 : 220);
+  });
+
   fwd.addEventListener('click', () => book.flipNext('bottom'));
   back.addEventListener('click', flipBack);
   document.addEventListener('keydown', (e) => {
@@ -280,7 +296,16 @@ const rings = Array.from({ length: 13 });
 
   .page { overflow: hidden; }
   .page :global(*) { pointer-events: none; }
-  .page .end-link { pointer-events: auto; }
+  .page .end-link, .page .restart { pointer-events: auto; }
+  .restart {
+    all: unset; cursor: pointer; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+    background: #2c2a28; color: #f6f0e4; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  }
+  .restart:focus-visible { outline: 2px solid #9a4f12; outline-offset: 2px; }
+  .restart-ctl { font-size: 1.25rem; }
+  .restart-ctl[hidden] { display: none; }
+  .book-fit { transition: opacity 220ms var(--ease); }
+  .book-fit.closing { opacity: 0; }
 
   /* Paper, with punched holes along the spiral edge and a little curve shading. */
   .paper {
