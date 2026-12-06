@@ -9,7 +9,8 @@
     "postinstall": "node scripts/cf-build.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "page-flip": "^2.0.7"
   },
   "engines": {
     "node": ">=22.12.0"

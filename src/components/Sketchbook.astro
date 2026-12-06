@@ -1,0 +1,387 @@
+---
+// A spiral-bound sketchbook you flip through, with real page curl: pages bend
+// from the corner you grab, with moving shadows (StPageFlip). On wide screens
+// it opens into a spread, where the left page is the back of the last sheet
+// (the drawing faintly shows through); on phones it's one page at a time.
+// Turn by dragging a corner, swiping, tapping a page, the buttons or the
+// arrow keys. ?p=N opens at sketch N.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Leaf { image: ImageMetadata; alt: string; title: string; caption?: string; spin?: boolean }
+interface Props { leaves: Leaf[]; owner: string; backHref: string; cover?: { image: ImageMetadata; alt: string } }
+const { leaves, owner, backHref, cover } = Astro.props;
+
+const pics = await Promise.all(
+  leaves.map((l) => getImage({ src: l.image, width: Math.min(1000, l.image.width), format: 'webp', quality: 78 })),
+);
+const coverPic = cover ? await getImage({ src: cover.image, width: 900, format: 'webp', quality: 80 }) : null;
+const rings = Array.from({ length: 13 });
+---
+<div class="desk" data-book data-count={leaves.length}>
+  <div class="book-fit">
+    <div class="book" data-flip>
+      <div class="page cover" data-density="hard"><div class="inner">
+        {coverPic && cover ? (
+          <span class="cover-label cover-label--art">
+            <img src={coverPic.src} alt={cover.alt} decoding="async" />
+            <span class="cover-hint">Sketchbook · swipe or tap to open</span>
+          </span>
+        ) : (
+          <span class="cover-label">
+            <span class="cover-kicker">Sketchbook</span>
+            <strong>{owner}</strong>
+            <span class="cover-hint">Swipe or tap to open</span>
+          </span>
+        )}
+      </div></div>
+      <div class="page paper left" data-spread-only><div class="inner note">
+        <p class="hand">Pencil, ink and charcoal.<br />{leaves.length} pieces.</p>
+      </div></div>
+
+      {leaves.map((l, i) => [
+        <div class="page paper right">
+          <figure class="sheet">
+            <img class={l.spin ? 'ambigram' : undefined} src={pics[i].src} alt={l.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            <figcaption class="hand">{l.title}{l.caption && <small> · {l.caption}</small>}</figcaption>
+          </figure>
+        </div>,
+        <div class="page paper left" data-spread-only>
+          <img class="ghost" src={pics[i].src} alt="" loading="lazy" decoding="async" />
+        </div>,
+      ])}
+
+      <div class="page paper right"><div class="inner note">
+        <p class="hand">That's the whole book, for now.</p>
+        <button type="button" class="restart" data-restart>↺ Back to the cover</button>
+        <a class="end-link" href={backHref}>See them all on the gallery wall</a>
+      </div></div>
+      <div class="page cover back-cover" data-density="hard"></div>
+    </div>
+
+    <div class="spiral" data-spiral aria-hidden="true" hidden>
+      {rings.map(() => <span class="ring"></span>)}
+    </div>
+  </div>
+</div>
+
+<div class="book-controls">
+  <button type="button" class="turn" data-back aria-label="Previous page">‹</button>
+  <span class="where" data-where aria-live="polite">Cover</span>
+  <button type="button" class="turn" data-fwd aria-label="Next page">›</button>
+  <button type="button" class="turn restart-ctl" data-restart aria-label="Back to the cover" hidden>↺</button>
+</div>
+
+<script>
+  import { PageFlip } from 'page-flip';
+
+  const root = document.querySelector<HTMLElement>('[data-book]')!;
+  const fit = root.querySelector<HTMLElement>('.book-fit')!;
+  const bookEl = root.querySelector<HTMLElement>('[data-flip]')!;
+  const spiral = root.querySelector<HTMLElement>('[data-spiral]')!;
+  const where = document.querySelector('[data-where]')!;
+  const back = document.querySelector<HTMLButtonElement>('[data-back]')!;
+  const fwd = document.querySelector<HTMLButtonElement>('[data-fwd]')!;
+  const count = Number(root.dataset.count);
+
+  // Page size ratio and limits. Below two minimum pages wide, it's one page at a time.
+  const W = 480, H = 632, MIN_W = 260;
+  const spread = root.offsetWidth >= MIN_W * 2 + 40 && innerHeight > 520;
+  root.classList.toggle('is-spread', spread);
+  // On phones a sheet's back isn't shown, so those pages are dropped.
+  if (!spread) root.querySelectorAll('[data-spread-only]').forEach((el) => el.remove());
+
+  // Sketch number <-> page index.
+  const pageOf = (n: number) => (spread ? 2 * n : n);
+  const sketchOf = (i: number) => (spread ? (i % 2 === 1 ? (i + 1) / 2 : i / 2) : i);
+  const last = spread ? 2 * count + 3 : count + 2;
+
+  const p = Number(new URLSearchParams(location.search).get('p'));
+  const startPage = p >= 1 && p <= count ? pageOf(p) : 0;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const book = new PageFlip(bookEl, {
+    width: W, height: H, size: 'stretch',
+    minWidth: MIN_W, maxWidth: 560, minHeight: 340, maxHeight: 740,
+    showCover: true, usePortrait: true, mobileScrollSupport: true,
+    flippingTime: reduced ? 1 : 900, maxShadowOpacity: 0.45, startPage,
+    // We handle touch and mouse ourselves (below), so the swipe direction decides the turn.
+    useMouseEvents: false,
+  } as any);
+  book.loadFromHTML(root.querySelectorAll<HTMLElement>('.page'));
+
+  const placeSpiral = () => {
+    const r = book.getBoundsRect();
+    spiral.hidden = false;
+    spiral.style.left = `${r.left + r.pageWidth}px`;
+    spiral.style.top = `${r.top}px`;
+    spiral.style.height = `${r.height}px`;
+  };
+
+  const update = (i: number) => {
+    const n = sketchOf(i);
+    where.textContent = i === 0 ? 'Cover' : n >= 1 && n <= count ? `${n} of ${count}` : 'The end';
+    back.disabled = i === 0;
+    fwd.disabled = i >= last;
+    // At the end, offer a way straight back to the cover.
+    document.querySelectorAll<HTMLElement>('.restart-ctl').forEach((b) => (b.hidden = i < last - (spread ? 2 : 1)));
+    history.replaceState(null, '', n >= 1 && n <= count && i !== 0 ? `?p=${n}` : location.pathname);
+    placeSpiral();
+  };
+
+  book.on('flip', (e) => update(Number(e.data)));
+  book.on('update', placeSpiral);
+  book.on('changeOrientation', () => location.reload());
+  window.addEventListener('resize', placeSpiral);
+  update(startPage);
+
+  // Gestures. The library guesses direction from where a drag starts, which
+  // made right-to-left swipes turn back. Here the swipe direction decides:
+  // right-to-left turns forward, left-to-right turns back. The page follows
+  // the finger; a quick flick or a drag past a third of the page finishes it.
+  const api = book as any;
+  const block = () => root.querySelector<HTMLElement>('.stf__block')!.getBoundingClientRect();
+  let g: { x: number; y: number; t: number; id: number; dir: 0 | 1 | -1; ox: number; oy: number; lower: boolean; rev: boolean } | null = null;
+
+  // On phones the library only slides pages in when going back. Instead we
+  // step back one page with it already turned away, then un-curl it: the
+  // forward turn played in reverse.
+  const farLeft = () => { const r = book.getBoundsRect(); return r.left + 10; };
+  const corner = (lower: boolean) => { const r = book.getBoundsRect(); return { x: r.left + r.width - 2, y: lower ? r.top + r.height - 2 : r.top + 2 }; };
+  const liftAt = (x: number, ox: number, lower: boolean) => Math.min(Math.abs(ox - x) * 0.18, 80) * (lower ? -1 : 1);
+  const beginReverse = (lower: boolean) => {
+    book.turnToPage(book.getCurrentPageIndex() - 1);
+    const c = corner(lower);
+    api.startUserTouch(c);
+    // The library picks the turn's direction from the first move, so start at the corner.
+    api.userMove({ x: c.x - 8, y: c.y }, true);
+    api.userMove({ x: farLeft(), y: c.y + liftAt(farLeft(), c.x, lower) }, true);
+    update(book.getCurrentPageIndex());
+    return c;
+  };
+  let animating = false;
+  const flipBack = () => {
+    if (spread) { book.flipPrev('bottom'); return; }
+    if (animating || book.getCurrentPageIndex() === 0) return;
+    animating = true;
+    const c = beginReverse(true), from = farLeft(), to = c.x - 24, t0 = performance.now(), dur = reduced ? 1 : 750;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const x = from + (to - from) * e;
+      api.userMove({ x, y: c.y + liftAt(x, c.x, true) }, true);
+      if (k < 1) requestAnimationFrame(step);
+      else { api.userStop({ x: 0, y: 0 }); animating = false; }
+    };
+    requestAnimationFrame(step);
+  };
+
+  bookEl.addEventListener('pointerdown', (e) => {
+    if ((e.target as Element).closest('a, button')) return;
+    g = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, dir: 0, ox: 0, oy: 0, lower: true, rev: false };
+  });
+  bookEl.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (g.dir === 0) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) { g = null; return; } // a scroll
+      const i = book.getCurrentPageIndex();
+      g.dir = dx < 0 ? 1 : -1;
+      if ((g.dir === 1 && i >= last) || (g.dir === -1 && i === 0)) { g = null; return; }
+      bookEl.setPointerCapture(e.pointerId);
+      // Grab the page by its outer corner (forward) or spine-side corner of the
+      // left page (back), on the same half as the finger.
+      const r = book.getBoundsRect(), b = block();
+      const fy = e.clientY - b.top;
+      const lower = fy > r.top + r.height / 2;
+      g.lower = lower;
+      g.oy = lower ? r.top + r.height - 2 : r.top + 2;
+      if (g.dir === -1 && !spread) {
+        if (animating) { g = null; return; }
+        g.rev = true;
+        const c = beginReverse(lower);
+        g.ox = c.x; g.oy = c.y;
+      } else {
+        g.ox = g.dir === 1 ? r.left + r.width - 2 : r.left + 2;
+        api.startUserTouch({ x: g.ox, y: g.oy });
+      }
+    }
+    if (g.rev) {
+      // The turned-away page follows the finger back across.
+      const x = Math.min(g.ox - 2, farLeft() + dx * 2);
+      api.userMove({ x, y: g.oy + dy * 0.3 + liftAt(x, g.ox, g.lower) }, true);
+      return;
+    }
+    // Lift the grabbed corner a little as it travels, so the fold runs on a diagonal.
+    const lift = Math.min(Math.abs(dx) * 0.18, 80) * (g.lower ? -1 : 1);
+    api.userMove({ x: g.ox + dx, y: g.oy + dy * 0.3 + lift }, true);
+  });
+  const finish = (e: PointerEvent) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dt = performance.now() - g.t;
+    if (g.dir === 0) {
+      // A tap: the outer two thirds turn forward, the spine side turns back.
+      const r = book.getBoundsRect(), b = block();
+      const x = e.clientX - b.left;
+      const pageLeft = spread ? r.left : r.left + r.pageWidth;
+      const goBack = spread ? x < r.left + r.pageWidth : x < pageLeft + r.pageWidth / 3;
+      if (goBack) flipBack(); else book.flipNext('bottom');
+    } else {
+      const r = book.getBoundsRect();
+      const fast = Math.abs(dx) / Math.max(dt, 1) > 0.45 && Math.abs(dx) > 30;
+      const far = Math.abs(dx) > r.pageWidth / 4;
+      if (g.rev) {
+        // Finish un-curling (stays back a page), or fold it away again (stays put).
+        api.userMove(fast || far ? { x: g.ox - 24, y: g.oy } : { x: farLeft(), y: g.oy + liftAt(farLeft(), g.ox, g.lower) }, true);
+      } else if (fast || far) {
+        // Push the corner past the spine so the turn completes.
+        const end = g.dir === 1 ? g.ox - 2 * r.pageWidth : g.ox + 2 * r.pageWidth;
+        api.userMove({ x: end, y: g.oy }, true);
+      }
+      api.userStop({ x: 0, y: 0 });
+    }
+    g = null;
+  };
+  bookEl.addEventListener('pointerup', finish);
+  bookEl.addEventListener('pointercancel', (e) => { if (g && g.dir !== 0) api.userStop({ x: 0, y: 0 }); g = null; });
+
+  // "Back to the cover": close the book with a quick fade rather than
+  // turning every page back one by one. (Pages are cloned mid-turn, so listen on the document.)
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('[data-restart]')) return;
+    fit.classList.add('closing');
+    setTimeout(() => {
+      book.turnToPage(0);
+      update(0);
+      fit.classList.remove('closing');
+    }, reduced ? 0 : 220);
+  });
+
+  fwd.addEventListener('click', () => book.flipNext('bottom'));
+  back.addEventListener('click', flipBack);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); book.flipNext('bottom'); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); flipBack(); }
+  });
+</script>
+
+<style>
+  /* StPageFlip's own layout rules (it ships them as a separate stylesheet). */
+  .book-fit :global(.stf__parent) { position: relative; display: block; box-sizing: border-box; transform: translateZ(0); touch-action: pan-y; }
+  .book-fit :global(.stf__wrapper) { position: relative; width: 100%; box-sizing: border-box; }
+  .book-fit :global(.stf__block) { position: absolute; width: 100%; height: 100%; box-sizing: border-box; perspective: 2000px; }
+  .book-fit :global(.stf__item) { display: none; position: absolute; transform-style: preserve-3d; }
+  .book-fit :global(.stf__outerShadow), .book-fit :global(.stf__innerShadow),
+  .book-fit :global(.stf__hardShadow), .book-fit :global(.stf__hardInnerShadow) { position: absolute; left: 0; top: 0; }
+
+  .desk {
+    --paper: #f6f0e4;
+    --paper-back: #f1eadc;
+    --board: #2c2a28;
+    --holes: calc(100% / 13);
+    padding: var(--space-4) 0 var(--space-3);
+    user-select: none; -webkit-user-select: none;
+    /* A page mid-turn can swing past the screen edge; without this, iPhone
+       Safari widens the page and zooms out, which looks like a stutter. */
+    overflow: hidden;
+    overflow: clip;
+  }
+  .book-fit {
+    position: relative; margin-inline: auto;
+    /* Keep the whole book (and the buttons) on screen. */
+    max-width: min(100%, calc((100dvh - 13rem) * 0.76));
+    padding-left: 14px; /* room for the spiral on phones */
+  }
+  .is-spread .book-fit { max-width: min(100%, calc((100dvh - 16rem) * 0.76 * 2)); padding-left: 0; }
+
+  .page { overflow: hidden; }
+  .page :global(*) { pointer-events: none; }
+  .page .end-link, .page .restart { pointer-events: auto; }
+  .restart {
+    all: unset; cursor: pointer; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+    background: #2c2a28; color: #f6f0e4; font-size: var(--text-sm); font-weight: var(--weight-medium);
+  }
+  .restart:focus-visible { outline: 2px solid #9a4f12; outline-offset: 2px; }
+  .restart-ctl { font-size: 1.25rem; }
+  .restart-ctl[hidden] { display: none; }
+  .book-fit { transition: opacity 220ms var(--ease); }
+  .book-fit.closing { opacity: 0; }
+
+  /* Paper, with punched holes along the spiral edge and a little curve shading. */
+  .paper {
+    background:
+      radial-gradient(circle, rgb(40 36 32 / 0.65) 0 3.5px, transparent 4px) 9px 0 / 8px var(--holes) repeat-y,
+      linear-gradient(to right, rgb(0 0 0 / 0.10), transparent 7%),
+      var(--paper);
+  }
+  .is-spread .paper.left {
+    background:
+      radial-gradient(circle, rgb(40 36 32 / 0.65) 0 3.5px, transparent 4px) calc(100% - 9px) 0 / 8px var(--holes) repeat-y,
+      linear-gradient(to left, rgb(0 0 0 / 0.12), transparent 9%),
+      var(--paper-back);
+  }
+
+  .sheet {
+    margin: 0; position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+    padding: 6% 6% 4% calc(6% + 14px);
+  }
+  .sheet img { flex: 1; min-height: 0; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .ghost {
+    position: absolute; inset: 6% calc(6% + 14px) 12% 6%; width: auto; height: auto; max-width: none;
+    object-fit: contain; transform: scaleX(-1); opacity: 0.04; filter: grayscale(1) contrast(1.6) blur(0.6px);
+    -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent);
+    mix-blend-mode: multiply;
+  }
+  .hand {
+    font-family: "Bradley Hand", "Segoe Print", "Comic Neue", "Chalkboard SE", cursive;
+    color: #3d3a36; font-size: clamp(0.9rem, 0.75rem + 0.6vw, 1.15rem); text-align: center; line-height: 1.3;
+  }
+  .hand small { font-size: 0.8em; color: #6d675f; }
+  .inner { position: absolute; inset: 0; display: grid; place-items: center; }
+  .note { display: grid; place-items: center; align-content: center; gap: var(--space-3); padding: 12%; }
+  .end-link { color: #9a4f12; font-weight: var(--weight-medium); font-size: var(--text-sm); }
+
+  /* Covers */
+  .cover {
+    background:
+      radial-gradient(circle, rgb(0 0 0 / 0.75) 0 3.5px, transparent 4px) 9px 0 / 8px var(--holes) repeat-y,
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.015) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, #3a3734, var(--board));
+  }
+  .back-cover { background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.015) 0 2px, transparent 2px 5px), linear-gradient(200deg, #3a3734, var(--board)); }
+  .cover-label {
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-1);
+    padding: var(--space-4) var(--space-5); background: #efe6d2; color: #2b2723; border-radius: 3px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+    transform: rotate(-1.5deg);
+  }
+  .cover-label--art { width: 82%; padding: var(--space-2) var(--space-2) var(--space-3); gap: var(--space-2); transform: rotate(-2deg); }
+  .cover-label--art img { width: 100%; height: auto; mix-blend-mode: multiply; }
+  .cover-kicker { font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: #6d675f; }
+  .cover-label strong { font-family: "Bradley Hand", "Segoe Print", cursive; font-size: var(--text-lg); font-weight: 700; }
+  .cover-hint { font-size: var(--text-xs); color: #6d675f; }
+
+  /* The spiral sits on the hinge, above the pages. */
+  .spiral {
+    position: absolute; width: 26px; margin-left: -13px; z-index: 50;
+    display: flex; flex-direction: column; justify-content: space-around; pointer-events: none;
+  }
+  .spiral[hidden] { display: none; }
+  .ring {
+    display: block; height: 7px; border-radius: 6px;
+    background: linear-gradient(to bottom, #6a6762, #1e1d1b 55%, #3b3936);
+    box-shadow: 0 2px 2px rgb(0 0 0 / 0.35);
+  }
+
+  .book-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-3); }
+  .turn {
+    all: unset; width: var(--tap); height: var(--tap); display: grid; place-items: center; cursor: pointer;
+    border-radius: var(--radius-full); border: 1px solid var(--border); background: var(--surface);
+    font-size: 1.5rem; line-height: 1; color: var(--text);
+  }
+  .turn:hover { border-color: var(--text-muted); }
+  .turn:disabled { opacity: 0.35; cursor: default; }
+  .turn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .where { min-width: 6rem; text-align: center; color: var(--text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+</style>

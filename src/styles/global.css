@@ -61,3 +61,12 @@ h3 { font-size: var(--text-md); }
 .muted { color: var(--text-muted); }
 .prose { max-width: var(--measure); }
 .prose a, .text-link { color: var(--accent); text-underline-offset: 0.2em; }
+
+/* Ambigrams: flip upside down every 2 seconds so both readings show. */
+.ambigram { animation: ambigram 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes ambigram {
+  0%, 40% { transform: rotate(0deg); }
+  50%, 90% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .ambigram { animation: none; } }

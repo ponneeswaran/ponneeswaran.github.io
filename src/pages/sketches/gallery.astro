@@ -1,0 +1,191 @@
+---
+// The sketch gallery: an auto-rotating slideshow up top, then every piece
+// framed on a gallery wall with a small wall label. Tapping a piece opens it large; swipe, arrow keys or the buttons
+// move between pieces.
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Carousel from '../../components/Carousel.astro';
+import { sketches } from '../../data/sketches';
+
+const featured = sketches.find((s) => s.featured) ?? sketches[0];
+const rest = sketches.filter((s) => s !== featured);
+const ordered = [featured, ...rest];
+
+// One large copy of each piece for the viewer.
+const large = await Promise.all(
+  ordered.map((s) => getImage({ src: s.image, width: Math.min(1600, s.image.width), format: 'webp', quality: 82 })),
+);
+const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, medium: s.medium, alt: s.alt, spin: !!s.spin }));
+---
+<Base title="Sketch gallery" description="Ponneeswaran's pencil and ink sketches, hung as a small gallery.">
+  <PageHeader eyebrow="Art" title="The sketch gallery" lede="Pencil, ink and charcoal from my sketchbooks. Tap a piece to see it up close." />
+  <p class="book-link"><a class="text-link" href="/sketches/">‹ Back to the sketchbook</a></p>
+
+  <section class="wall" aria-label="Gallery wall">
+    <Carousel class="featured" slides={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium, spin: s.spin }))} label="Sketch slideshow" />
+
+    <ul class="hang">
+      {ordered.map((s, i) => (
+        <li>
+          <figure class="piece">
+            <button type="button" class="frame" data-open={i} aria-label={`View ${s.title}`}>
+              <span class="mat">
+                <Image class={s.spin ? 'ambigram' : undefined} src={s.image} alt={s.alt} widths={[360, 560, 800]} sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 30vw, 44vw" format="webp" quality={78} loading="lazy" />
+              </span>
+            </button>
+            <figcaption class="label">
+              <strong>{s.title}</strong>
+              <span>{s.medium}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <p class="note">{sketches.length} pieces · more as I photograph them.</p>
+
+  <dialog class="viewer" data-viewer aria-label="Sketch viewer">
+    <div class="viewer-top">
+      <span class="counter" data-counter></span>
+      <form method="dialog"><button class="icon-btn" aria-label="Close">✕</button></form>
+    </div>
+    <div class="stage" data-stage>
+      <img data-img alt="" />
+    </div>
+    <div class="viewer-bottom">
+      <button type="button" class="icon-btn" data-prev aria-label="Previous sketch">‹</button>
+      <p class="viewer-label"><strong data-title></strong> <span data-medium></span></p>
+      <button type="button" class="icon-btn" data-next aria-label="Next sketch">›</button>
+    </div>
+  </dialog>
+  <script type="application/json" data-sketches set:html={JSON.stringify(viewerData)} />
+</Base>
+
+<script>
+  type Item = { src: string; title: string; medium: string; alt: string; spin: boolean };
+  const items: Item[] = JSON.parse(document.querySelector('[data-sketches]')!.textContent || '[]');
+  const viewer = document.querySelector<HTMLDialogElement>('[data-viewer]')!;
+  const img = viewer.querySelector<HTMLImageElement>('[data-img]')!;
+  const title = viewer.querySelector('[data-title]')!;
+  const medium = viewer.querySelector('[data-medium]')!;
+  const counter = viewer.querySelector('[data-counter]')!;
+  let index = 0;
+
+  const show = (i: number) => {
+    index = (i + items.length) % items.length;
+    const it = items[index];
+    img.src = it.src;
+    img.alt = it.alt;
+    img.classList.toggle('ambigram', it.spin);
+    title.textContent = it.title;
+    medium.textContent = it.medium;
+    counter.textContent = `${index + 1} / ${items.length}`;
+    // Warm the next one so swiping feels instant.
+    new Image().src = items[(index + 1) % items.length].src;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) =>
+    b.addEventListener('click', () => { show(Number(b.dataset.open)); viewer.showModal(); }),
+  );
+  viewer.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
+  viewer.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
+  viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target === viewer.querySelector('[data-stage]')) viewer.close(); });
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  // Swipe left/right on phones.
+  let x0: number | null = null, y0 = 0;
+  viewer.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  viewer.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+</script>
+
+<style>
+  /* The wall: a warm, softly lit surface the frames hang on. */
+  .wall {
+    --frame: #1b1714;
+    --mat: #fbfaf6;
+    position: relative;
+    padding: var(--space-6) var(--space-4) var(--space-7);
+    border-radius: var(--radius);
+    background:
+      radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 255 255 / 0.55), transparent 70%),
+      var(--surface-sunken);
+    border: 1px solid var(--border);
+  }
+  :global([data-theme="dark"]) .wall {
+    --frame: #0b0a09;
+    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 236 210 / 0.07), transparent 70%), var(--surface-sunken);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .wall {
+      --frame: #0b0a09;
+      background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 236 210 / 0.07), transparent 70%), var(--surface-sunken);
+    }
+  }
+  @media (min-width: 48rem) { .wall { padding: var(--space-8) var(--space-7); } }
+
+  .piece { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+  .featured { margin-bottom: var(--space-7); }
+  .book-link { margin: calc(-1 * var(--space-3)) 0 var(--space-5); font-weight: var(--weight-medium); }
+
+  .frame {
+    all: unset; box-sizing: border-box; display: block; width: 100%; cursor: zoom-in;
+    padding: 6px; background: var(--frame); border-radius: 2px;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.18), 0 14px 28px rgb(0 0 0 / 0.18);
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  }
+  .frame:hover { transform: translateY(-3px); box-shadow: 0 4px 8px rgb(0 0 0 / 0.2), 0 20px 36px rgb(0 0 0 / 0.22); }
+  .frame:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .mat { display: block; padding: clamp(8px, 4%, 22px); background: var(--mat); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), inset 0 2px 6px rgb(0 0 0 / 0.12); }
+  .mat img { width: 100%; height: auto; }
+
+  /* Small museum wall label */
+  .label { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.06); max-width: 100%; }
+  .label strong { font-size: var(--text-sm); line-height: 1.3; }
+  .label span { font-size: var(--text-xs); color: var(--text-muted); }
+
+  /* Salon-style hang: columns let tall and wide pieces sit naturally. */
+  .hang { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--space-5); }
+  .hang li { break-inside: avoid; margin-bottom: var(--space-6); }
+  @media (min-width: 40rem) { .hang { columns: 3; column-gap: var(--space-6); } .hang li { margin-bottom: var(--space-7); } }
+
+  .note { color: var(--text-muted); font-size: var(--text-sm); margin-top: var(--space-5); text-align: center; }
+
+  /* Viewer */
+  .viewer {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+    background: rgb(12 11 10 / 0.96); color: #f2efea;
+    display: none; flex-direction: column;
+  }
+  .viewer[open] { display: flex; }
+  .viewer::backdrop { background: rgb(12 11 10 / 0.9); }
+  .viewer-top, .viewer-bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+  .viewer-top { padding-top: max(var(--space-2), env(safe-area-inset-top)); }
+  .viewer-bottom { padding-bottom: max(var(--space-3), env(safe-area-inset-bottom)); }
+  .viewer-top form { margin: 0; }
+  .counter { font-size: var(--text-sm); color: #b9b4ad; font-variant-numeric: tabular-nums; padding-left: var(--space-2); }
+  .stage { position: relative; flex: 1; min-height: 0; }
+  .stage img { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 2 * var(--space-3)); max-height: 100%; object-fit: contain; box-shadow: 0 10px 40px rgb(0 0 0 / 0.5); }
+  .viewer-label { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+  .viewer-label strong { font-size: var(--text-base); }
+  .viewer-label span { font-size: var(--text-sm); color: #b9b4ad; }
+  .icon-btn {
+    all: unset; width: var(--tap); height: var(--tap); display: grid; place-items: center; cursor: pointer;
+    border-radius: var(--radius-full); font-size: 1.6rem; line-height: 1; color: #f2efea;
+  }
+  .icon-btn:hover { background: rgb(255 255 255 / 0.08); }
+  .icon-btn:focus-visible { outline: 2px solid #e8a368; outline-offset: 2px; }
+  .viewer-top .icon-btn { font-size: 1.1rem; }
+</style>
