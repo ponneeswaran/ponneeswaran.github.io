@@ -3,10 +3,10 @@
 // framed on a gallery wall with a small wall label. Tapping a piece opens it large; swipe, arrow keys or the buttons
 // move between pieces.
 import { Image, getImage } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Carousel from '../components/Carousel.astro';
-import { sketches } from '../data/sketches';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Carousel from '../../components/Carousel.astro';
+import { sketches } from '../../data/sketches';
 
 const featured = sketches.find((s) => s.featured) ?? sketches[0];
 const rest = sketches.filter((s) => s !== featured);
@@ -18,9 +18,9 @@ const large = await Promise.all(
 );
 const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, medium: s.medium, alt: s.alt }));
 ---
-<Base title="Pencil sketches" description="Ponneeswaran's pencil and ink sketches, hung as a small gallery.">
+<Base title="Sketch gallery" description="Ponneeswaran's pencil and ink sketches, hung as a small gallery.">
   <PageHeader eyebrow="Art" title="The sketch gallery" lede="Pencil, ink and charcoal from my sketchbooks. Tap a piece to see it up close." />
-  <p class="book-link"><a class="text-link" href="/sketches/book/">Flip through it as a sketchbook →</a></p>
+  <p class="book-link"><a class="text-link" href="/sketches/">‹ Back to the sketchbook</a></p>
 
   <section class="wall" aria-label="Gallery wall">
     <Carousel class="featured" slides={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} label="Sketch slideshow" />

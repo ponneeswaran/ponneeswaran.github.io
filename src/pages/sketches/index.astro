@@ -1,0 +1,27 @@
+---
+// The sketches section opens as a spiral sketchbook you flip through;
+// the framed gallery wall is one tap away at /sketches/gallery/.
+import Base from '../../layouts/Base.astro';
+import Sketchbook from '../../components/Sketchbook.astro';
+import { sketches } from '../../data/sketches';
+import { site } from '../../data/site';
+
+const featured = sketches.find((s) => s.featured) ?? sketches[0];
+// The graffiti name piece becomes the cover, so it isn't repeated inside.
+const coverPiece = sketches.find((s) => s.slug === 'name-graffiti');
+const ordered = [featured, ...sketches.filter((s) => s !== featured)].filter((s) => s !== coverPiece);
+---
+<Base title="Pencil sketches" description="Flip through Ponneeswaran's sketchbook of pencil, ink and charcoal drawings.">
+  <div class="top">
+    <h1 class="title">Sketchbook</h1>
+    <a class="switch" href="/sketches/gallery/">Gallery view →</a>
+  </div>
+  <Sketchbook leaves={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} owner={site.shortName} backHref="/sketches/gallery/" cover={coverPiece && { image: coverPiece.image, alt: coverPiece.alt }} />
+</Base>
+
+<style>
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-top: var(--space-5); }
+  .title { font-size: var(--text-lg); }
+  .switch { color: var(--accent); font-weight: var(--weight-medium); font-size: var(--text-sm); text-decoration: none; display: inline-flex; min-height: var(--tap); align-items: center; }
+  .switch:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>
