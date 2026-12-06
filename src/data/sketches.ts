@@ -17,6 +17,7 @@ import saiyanPrince from '../assets/sketches/saiyan-prince.jpg';
 import nameGraffiti from '../assets/sketches/name-graffiti.jpg';
 import fairy from '../assets/sketches/fairy.jpg';
 import music from '../assets/sketches/music.jpg';
+import cherryFuji from '../assets/sketches/cherry-blossoms-fuji.jpg';
 
 export interface Sketch {
   slug: string;
@@ -56,6 +57,8 @@ export const sketches: Sketch[] = [
     alt: 'Charcoal drawing of a girl seen from behind, with a bass clef for an ear and a line of sheet music flowing out across a dark, smoky background.' },
   { slug: 'fairy', title: '“My little fairy”', medium: 'Ink line art', image: fairy,
     alt: 'Flowing ink line art of a winged fairy with long swirling hair, her body drawn in ornamental tribal-style curves.' },
+  { slug: 'cherry-blossoms-fuji', title: 'Cherry blossoms and Mt. Fuji', medium: 'Acrylic · my first acrylic painting', image: cherryFuji,
+    alt: 'Acrylic painting of snow-capped Mount Fuji under a deep blue sky, with a lake in front and pink cherry blossom branches framing the right side.' },
   { slug: 'name-graffiti', title: 'My name, in graffiti', medium: 'Ink and pencil', image: nameGraffiti,
     alt: 'The name Ponneeswaran in graffiti lettering, with a small cartoon character peeking up from the corner saying "Bello!".' },
 ];
