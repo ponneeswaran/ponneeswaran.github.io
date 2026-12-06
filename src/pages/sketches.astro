@@ -20,6 +20,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
 ---
 <Base title="Pencil sketches" description="Ponneeswaran's pencil and ink sketches, hung as a small gallery.">
   <PageHeader eyebrow="Art" title="The sketch gallery" lede="Pencil, ink and charcoal from my sketchbooks. Tap a piece to see it up close." />
+  <p class="book-link"><a class="text-link" href="/sketches/book/">Flip through it as a sketchbook →</a></p>
 
   <section class="wall" aria-label="Gallery wall">
     <Carousel class="featured" slides={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} label="Sketch slideshow" />
@@ -133,6 +134,7 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
 
   .piece { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
   .featured { margin-bottom: var(--space-7); }
+  .book-link { margin: calc(-1 * var(--space-3)) 0 var(--space-5); font-weight: var(--weight-medium); }
 
   .frame {
     all: unset; box-sizing: border-box; display: block; width: 100%; cursor: zoom-in;

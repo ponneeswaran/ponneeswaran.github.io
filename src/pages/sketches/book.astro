@@ -1,0 +1,23 @@
+---
+// The same sketches, bound as a spiral sketchbook you can flip through.
+import Base from '../../layouts/Base.astro';
+import Sketchbook from '../../components/Sketchbook.astro';
+import { sketches } from '../../data/sketches';
+import { site } from '../../data/site';
+
+const featured = sketches.find((s) => s.featured) ?? sketches[0];
+const ordered = [featured, ...sketches.filter((s) => s !== featured)];
+---
+<Base title="Sketchbook" description="Flip through Ponneeswaran's sketchbook of pencil, ink and charcoal drawings.">
+  <div class="top">
+    <a class="back" href="/sketches/">‹ Gallery</a>
+    <h1 class="visually-hidden">Sketchbook</h1>
+  </div>
+  <Sketchbook leaves={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} owner={site.shortName} backHref="/sketches/" />
+</Base>
+
+<style>
+  .top { padding-top: var(--space-4); }
+  .back { color: var(--text-muted); text-decoration: none; font-size: var(--text-sm); display: inline-flex; min-height: var(--tap); align-items: center; }
+  .back:hover { color: var(--text); }
+</style>
