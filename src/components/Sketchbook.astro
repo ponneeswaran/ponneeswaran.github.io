@@ -265,6 +265,10 @@ const rings = Array.from({ length: 13 });
     --holes: calc(100% / 13);
     padding: var(--space-4) 0 var(--space-3);
     user-select: none; -webkit-user-select: none;
+    /* A page mid-turn can swing past the screen edge; without this, iPhone
+       Safari widens the page and zooms out, which looks like a stutter. */
+    overflow: hidden;
+    overflow: clip;
   }
   .book-fit {
     position: relative; margin-inline: auto;
