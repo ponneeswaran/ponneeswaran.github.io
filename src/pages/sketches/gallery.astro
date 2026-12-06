@@ -122,12 +122,12 @@ const viewerData = ordered.map((s, i) => ({ src: large[i].src, title: s.title, m
     border: 1px solid var(--border);
   }
   :global([data-theme="dark"]) .wall {
-    --frame: #0b0a09;
+    --frame: #b08d5f;
     background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 236 210 / 0.07), transparent 70%), var(--surface-sunken);
   }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme="light"])) .wall {
-      --frame: #0b0a09;
+      --frame: #b08d5f;
       background: radial-gradient(ellipse 70% 40% at 50% 0%, rgb(255 236 210 / 0.07), transparent 70%), var(--surface-sunken);
     }
   }

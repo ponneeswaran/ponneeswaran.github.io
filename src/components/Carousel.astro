@@ -133,6 +133,11 @@ const { slides, interval = 5000, label = 'Featured pieces', class: cls } = Astro
     --mat-pad: clamp(10px, 2.5vw, 20px);
     display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
   }
+  /* Dark mode: a light oak frame so it stands out against the dark page. */
+  :global([data-theme="dark"]) .carousel { --frame: #b08d5f; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .carousel { --frame: #b08d5f; }
+  }
   .stage {
     position: relative; width: 100%;
     height: clamp(17rem, 50vh, 32rem);
