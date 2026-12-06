@@ -6,5 +6,7 @@
   "assets": {
     "directory": "./site"
   },
-  "preview_urls": true
+  "preview_urls": true,
+  // Required by `wrangler preview`, which builds the branch previews. Can stay empty.
+  "previews": {}
 }
