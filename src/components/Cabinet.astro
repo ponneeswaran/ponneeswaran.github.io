@@ -1,7 +1,8 @@
 ---
 // A cabinet in the coin hall: a wooden frame with a few coins visible through
 // the glass and a brass plaque. The whole cabinet links to its display case.
-import { preview, face, type Cabinet } from '../lib/coins';
+import { preview, type Cabinet } from '../lib/coins';
+import CoinFlip from './CoinFlip.astro';
 interface Props { cabinet: Cabinet; href: string; label?: string; class?: string }
 const { cabinet, href, label, class: cls } = Astro.props;
 const shown = preview(cabinet.coins, 5);
@@ -10,7 +11,7 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
 <a class:list={['cabinet', cls]} href={href}>
   <span class="glass">
     <span class="shelf">
-      {shown.map((c) => <img src={face(c)} alt="" loading="lazy" decoding="async" />)}
+      {shown.map((c) => <span class="slot"><CoinFlip coin={c} /></span>)}
     </span>
   </span>
   <span class="plaque">
@@ -39,7 +40,8 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
     box-shadow: inset 0 0 24px rgba(0,0,0,0.6);
   }
   .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); align-items: center; }
-  .shelf img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; transform: scale(1); box-shadow: 0 4px 8px rgba(0,0,0,0.55); background: #2a0d1a; }
+  .slot { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.55); }
+  .slot :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #2a0d1a; }
   .plaque {
     align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
     padding: 6px 14px; border-radius: 4px;

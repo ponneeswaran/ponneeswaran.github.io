@@ -11,7 +11,10 @@ const coinStat = stats.pieces > 0
   ? { value: stats.pieces.toLocaleString('en-IN'), label: `coins · ${stats.countries} countries` }
   : { value: '760+', label: 'coins' };
 // Live-tile backgrounds: a pool of pictures that the tiles flip through.
-const coinTiles = featured(coins, 40).map((c) => face(c)).filter((src): src is string => Boolean(src));
+// Coins come as [reverse, obverse] pairs so each tile shows both sides before moving on.
+const coinTiles = featured(coins, 40)
+  .map((c) => (c.reverse && c.obverse ? ([c.reverse, c.obverse] as [string, string]) : face(c)))
+  .filter((x): x is string | [string, string] => Boolean(x));
 const sketchTiles = await Promise.all(
   sketches
     .filter((s) => !s.spin && s.slug !== 'name-graffiti')

@@ -64,8 +64,9 @@ if (items[0]) {
 
 // 3. Catalogue details for types we haven't cached yet.
 const types = await readJson(TYPES_FILE, {});
-// Types cached before face values were stored (no `currency` key) are fetched once more.
-const missing = [...new Set(items.map((i) => i.type?.id).filter(Boolean))].filter((id) => !types[id] || !('currency' in types[id]));
+// Types cached before face values / orientation were stored are fetched once more (one-off, ~700 calls).
+const missing = [...new Set(items.map((i) => i.type?.id).filter(Boolean))]
+  .filter((id) => !types[id] || !('currency' in types[id]) || !('orientation' in types[id]));
 const batch = missing.slice(0, MAX_NEW_TYPES);
 console.log(`Types: ${missing.length} not cached, fetching ${batch.length} this run.`);
 
@@ -96,6 +97,8 @@ for (const id of batch) {
       obverseLarge: t.obverse?.picture,
       reverse: t.reverse?.thumbnail,
       reverseLarge: t.reverse?.picture,
+      // "coin" (↑↓, turns top-to-bottom), "medal" (↑↑, turns side-to-side), "variable", ...
+      orientation: t.orientation ?? null,
     };
   } catch (err) {
     console.warn(`Skipping type ${id}: ${err.message}`);
@@ -131,9 +134,14 @@ const coins = items.map((i) => {
     composition: t.composition,
     obverse: t.obverse,
     reverse: t.reverse,
+    orientation: t.orientation ?? undefined,
     url: t.url ?? (i.type?.id ? `https://en.numista.com/catalogue/pieces${i.type.id}.html` : undefined),
   };
 });
+
+const orientations = {};
+for (const c of coins) orientations[c.orientation ?? 'unknown'] = (orientations[c.orientation ?? 'unknown'] ?? 0) + 1;
+console.log('Orientations:', orientations);
 
 const out = {
   updated: new Date().toISOString(),
