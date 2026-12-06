@@ -120,7 +120,7 @@ const coins = items.map((i) => {
     year: issueYear(i.issue),
     quantity: i.quantity ?? 1,
     grade: i.grade,
-    collection: i.collection?.name,
+    collection: i.collection?.name?.trim(),
     value: t.value,
     composition: t.composition,
     obverse: t.obverse,
