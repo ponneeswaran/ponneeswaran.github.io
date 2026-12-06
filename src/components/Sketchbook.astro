@@ -9,8 +9,9 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Leaf { image: ImageMetadata; alt: string; title: string; caption?: string }
-interface Props { leaves: Leaf[]; owner: string; backHref: string }
-const { leaves, owner, backHref } = Astro.props;
+interface Props { leaves: Leaf[]; owner: string; backHref: string; cover?: { image: ImageMetadata; alt: string } }
+const { leaves, owner, backHref, cover } = Astro.props;
+const coverPic = cover ? await getImage({ src: cover.image, width: 900, format: 'webp', quality: 80 }) : null;
 
 const pics = await Promise.all(
   leaves.map((l) => getImage({ src: l.image, width: Math.min(1000, l.image.width), format: 'webp', quality: 78 })),
@@ -30,11 +31,18 @@ const rings = Array.from({ length: 13 });
     <!-- Leaf 0 is the front cover -->
     <div class="leaf" data-leaf>
       <div class="face front cover">
-        <span class="cover-label">
-          <span class="cover-kicker">Sketchbook</span>
-          <strong>{owner}</strong>
-          <span class="cover-hint">Swipe or tap to open</span>
-        </span>
+        {coverPic && cover ? (
+          <span class="cover-label cover-label--art">
+            <img src={coverPic.src} alt={cover.alt} loading="eager" decoding="async" />
+            <span class="cover-hint">Sketchbook · swipe or tap to open</span>
+          </span>
+        ) : (
+          <span class="cover-label">
+            <span class="cover-kicker">Sketchbook</span>
+            <strong>{owner}</strong>
+            <span class="cover-hint">Swipe or tap to open</span>
+          </span>
+        )}
       </div>
       <div class="face back paper inside-cover">
         <p class="hand">Pencil, ink and charcoal.<br />{leaves.length} pieces.</p>
@@ -293,6 +301,8 @@ const rings = Array.from({ length: 13 });
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
     transform: rotate(-1.5deg);
   }
+  .cover-label--art { width: 82%; padding: var(--space-2) var(--space-2) var(--space-3); gap: var(--space-2); transform: rotate(-2deg); }
+  .cover-label--art img { width: 100%; height: auto; mix-blend-mode: multiply; pointer-events: none; }
   .cover-kicker { font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: #6d675f; }
   .cover-label strong { font-family: "Bradley Hand", "Segoe Print", cursive; font-size: var(--text-lg); font-weight: 700; }
   .cover-hint { font-size: var(--text-xs); color: #6d675f; }

@@ -6,14 +6,16 @@ import { sketches } from '../../data/sketches';
 import { site } from '../../data/site';
 
 const featured = sketches.find((s) => s.featured) ?? sketches[0];
-const ordered = [featured, ...sketches.filter((s) => s !== featured)];
+// The graffiti name piece becomes the cover, so it isn't repeated inside.
+const coverPiece = sketches.find((s) => s.slug === 'name-graffiti');
+const ordered = [featured, ...sketches.filter((s) => s !== featured)].filter((s) => s !== coverPiece);
 ---
 <Base title="Sketchbook" description="Flip through Ponneeswaran's sketchbook of pencil, ink and charcoal drawings.">
   <div class="top">
     <a class="back" href="/sketches/">‹ Gallery</a>
     <h1 class="visually-hidden">Sketchbook</h1>
   </div>
-  <Sketchbook leaves={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} owner={site.shortName} backHref="/sketches/" />
+  <Sketchbook leaves={ordered.map((s) => ({ image: s.image, alt: s.alt, title: s.title, caption: s.medium }))} owner={site.shortName} backHref="/sketches/" cover={coverPiece && { image: coverPiece.image, alt: coverPiece.alt }} />
 </Base>
 
 <style>
