@@ -3,6 +3,7 @@
 // the framed gallery wall is one tap away at /sketches/gallery/.
 import Base from '../../layouts/Base.astro';
 import Sketchbook from '../../components/Sketchbook.astro';
+import DeskIntro from '../../components/DeskIntro.astro'; // experiment: desk intro animation
 import { sketches } from '../../data/sketches';
 import { site } from '../../data/site';
 
@@ -12,6 +13,7 @@ const coverPiece = sketches.find((s) => s.slug === 'name-graffiti');
 const ordered = [featured, ...sketches.filter((s) => s !== featured)].filter((s) => s !== coverPiece);
 ---
 <Base title="Pencil sketches" description="Flip through Ponneeswaran's sketchbook of pencil, ink and charcoal drawings.">
+  <DeskIntro />
   <div class="top">
     <h1 class="title">Sketchbook</h1>
     <a class="switch" href="/sketches/gallery/">Gallery view →</a>

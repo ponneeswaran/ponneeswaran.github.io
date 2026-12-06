@@ -1,0 +1,448 @@
+---
+// EXPERIMENT: an intro for /sketches. A flurry of paper sweeps diagonally
+// across the screen; behind it the "camera" pans across an artist's desk,
+// zooms in on the sketchbook in the middle, and waits for a tap. Tapping
+// the book fades straight into the real sketchbook below.
+//
+// Plays every time the page opens, except with reduced motion or a ?p=
+// deep link to a page of the book. ?intro forces it.
+// Self-contained: delete this file and its one line in pages/sketches/index.astro
+// to drop it.
+import { getImage } from 'astro:assets';
+import { sketches } from '../data/sketches';
+
+const coverPiece = sketches.find((s) => s.slug === 'name-graffiti') ?? sketches[0];
+const coverPic = await getImage({ src: coverPiece.image, width: 520, format: 'webp', quality: 78 });
+// A few real sketches ride along in the paper flurry.
+const flying = await Promise.all(
+  sketches.filter((s) => s !== coverPiece && !s.spin).slice(0, 6)
+    .map((s) => getImage({ src: s.image, width: 260, format: 'webp', quality: 60 })),
+);
+
+// Deterministic "random" so the desk looks the same on every build.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// Wood grain: a few long wavy strokes per plank.
+const planks = [0, 1, 2, 3, 4];
+const grain = planks.flatMap((p) =>
+  Array.from({ length: 7 }, () => {
+    const y = p * 200 + 14 + rnd() * 172;
+    const a = 2 + rnd() * 5, k = 120 + rnd() * 200;
+    let d = `M -20 ${y.toFixed(1)}`;
+    for (let x = 0; x <= 1640; x += 80) d += ` Q ${x + 40} ${(y + Math.sin(x / k) * a + (rnd() - 0.5) * 3).toFixed(1)} ${x + 80} ${(y + Math.sin((x + 80) / k) * a).toFixed(1)}`;
+    return { d, w: (0.8 + rnd() * 2.2).toFixed(1), o: (0.08 + rnd() * 0.14).toFixed(2) };
+  }),
+);
+const knots = Array.from({ length: 4 }, () => ({ x: 120 + rnd() * 1360, y: 40 + rnd() * 920, r: 10 + rnd() * 14 }));
+
+// Paper flurry: 70 small sheets, every seventh carrying a sketch.
+const papers = Array.from({ length: 70 }, (_, i) => ({
+  kind: i % 7 === 0 && flying.length ? 'art' : (['lined', 'plain', 'grid', 'plain'] as const)[i % 4],
+  src: i % 7 === 0 ? flying[(i / 7) % flying.length]?.src : undefined,
+}));
+
+// Book in desk coordinates (the desk is 1600 x 1000).
+const BOOK = { x: 690, y: 355, w: 220, h: 290 };
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
+---
+<div class="desk-intro" data-desk-intro aria-hidden="true">
+  <div class="cam" data-cam>
+    <div class="world" data-world>
+      <svg class="desk-art" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="di-wood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b07a4c" />
+            <stop offset="0.5" stop-color="#c08b5a" />
+            <stop offset="1" stop-color="#a26f43" />
+          </linearGradient>
+          <radialGradient id="di-lamp" cx="0.48" cy="0.45" r="0.75">
+            <stop offset="0" stop-color="#fff4dc" stop-opacity="0.32" />
+            <stop offset="0.45" stop-color="#fff4dc" stop-opacity="0" />
+            <stop offset="1" stop-color="#1c0f05" stop-opacity="0.5" />
+          </radialGradient>
+          <linearGradient id="di-metal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e9ebee" /><stop offset="0.5" stop-color="#a9adb3" /><stop offset="1" stop-color="#d4d7db" />
+          </linearGradient>
+          <radialGradient id="di-glass" cx="0.4" cy="0.35" r="0.7">
+            <stop offset="0" stop-color="#f4fbff" stop-opacity="0.85" /><stop offset="1" stop-color="#9fb6c2" stop-opacity="0.75" />
+          </radialGradient>
+          <!-- A drawing pencil, pointing right, 360 long -->
+          <g id="di-pencil">
+            <polygon points="0,-11 300,-11 358,0 300,11 0,11" transform="translate(9 11)" fill="#000" opacity="0.25" />
+            <rect x="0" y="-11" width="300" height="22" style="fill: var(--pc)" />
+            <rect x="0" y="-11" width="300" height="7" fill="#fff" opacity="0.2" />
+            <rect x="0" y="4" width="300" height="7" fill="#000" opacity="0.18" />
+            <rect x="0" y="-11" width="7" height="22" fill="#000" opacity="0.3" />
+            <polygon points="300,-11 345,-3.8 345,3.8 300,11" fill="#e4bd8e" />
+            <path d="M300 -11 q6 5.5 0 11 q6 5.5 0 11" fill="none" stroke="#a8784a" stroke-width="1.5" />
+            <polygon points="345,-3.8 360,0 345,3.8" fill="#333" />
+            <text x="40" y="4" font-size="10" font-family="sans-serif" fill="#fff" opacity="0.55" letter-spacing="1">2B</text>
+          </g>
+          <g id="di-sheet">
+            <rect x="0" y="0" width="300" height="390" transform="translate(8 12)" fill="#000" opacity="0.18" />
+            <rect x="0" y="0" width="300" height="390" fill="#f8f4eb" />
+            <path d="M40 90 q60 -50 120 -5 t110 20 M60 160 q40 60 90 20 q50 -40 100 10 M50 250 l70 -40 l60 70 l50 -50" fill="none" stroke="#7a746c" stroke-width="2" opacity="0.35" />
+          </g>
+        </defs>
+
+        <!-- Desk -->
+        <rect width="1600" height="1000" fill="url(#di-wood)" />
+        {planks.map((p) => <rect y={p * 200} width="1600" height="200" fill={p % 2 ? '#000' : '#fff'} opacity={p % 2 ? 0.05 : 0.04} />)}
+        {grain.map((g) => <path d={g.d} fill="none" stroke="#5b3518" stroke-width={g.w} opacity={g.o} />)}
+        {knots.map((k) => <g opacity="0.22"><ellipse cx={k.x} cy={k.y} rx={k.r * 2.2} ry={k.r} fill="#6b3f1d" /><ellipse cx={k.x} cy={k.y} rx={k.r * 3.4} ry={k.r * 1.7} fill="none" stroke="#6b3f1d" stroke-width="2" /></g>)}
+        {planks.slice(1).map((p) => <rect y={p * 200 - 1.5} width="1600" height="3" fill="#3d220e" opacity="0.35" />)}
+
+        <!-- Loose sheets under the book -->
+        <use href="#di-sheet" transform="translate(600 300) rotate(-9)" />
+        <use href="#di-sheet" transform="translate(760 330) rotate(7)" />
+
+        <!-- Palette with paint, top left -->
+        <g transform="translate(330 300) rotate(-14)">
+          <path d="M-150 0 C-150 -105 -30 -125 60 -110 C150 -95 175 -20 150 40 C125 95 70 70 40 100 C5 135 -150 115 -150 0 Z" transform="translate(10 14)" fill="#000" opacity="0.22" />
+          <path d="M-150 0 C-150 -105 -30 -125 60 -110 C150 -95 175 -20 150 40 C125 95 70 70 40 100 C5 135 -150 115 -150 0 Z" fill="#e8d2ad" />
+          <path d="M-150 0 C-150 -105 -30 -125 60 -110 C150 -95 175 -20 150 40" fill="none" stroke="#fff" stroke-width="5" opacity="0.35" />
+          <ellipse cx="-80" cy="50" rx="24" ry="20" fill="#8a6440" />
+          <ellipse cx="-95" cy="-40" rx="26" ry="20" fill="#c0392b" />
+          <ellipse cx="-30" cy="-75" rx="24" ry="18" fill="#e5a823" />
+          <ellipse cx="40" cy="-70" rx="25" ry="19" fill="#2e7d4f" />
+          <ellipse cx="100" cy="-35" rx="22" ry="18" fill="#2a5aa0" />
+          <ellipse cx="110" cy="30" rx="20" ry="16" fill="#1f1f1f" />
+          <ellipse cx="10" cy="10" rx="40" ry="24" fill="#f4f1ea" />
+          <path d="M-10 0 q30 20 50 5" fill="none" stroke="#c0392b" stroke-width="6" opacity="0.6" />
+        </g>
+
+        <!-- Charcoal sticks -->
+        <g transform="translate(620 130) rotate(12)">
+          <rect x="6" y="8" width="150" height="16" rx="7" fill="#000" opacity="0.25" />
+          <rect x="0" y="0" width="150" height="16" rx="7" fill="#1d1c1b" />
+          <rect x="10" y="30" width="120" height="14" rx="6" fill="#2a2827" />
+          <rect x="-20" y="58" width="90" height="13" rx="6" fill="#222" />
+        </g>
+        <ellipse cx="760" cy="215" rx="40" ry="10" fill="#111" opacity="0.12" />
+
+        <!-- Kneaded eraser -->
+        <path d="M985 175 q30 -20 60 0 q25 20 0 40 q-30 18 -60 0 q-20 -20 0 -40z" fill="#8f9192" />
+        <path d="M990 182 q25 -14 50 -2" fill="none" stroke="#fff" stroke-width="4" opacity="0.3" />
+
+        <!-- Watercolour tin, top right -->
+        <g transform="translate(1180 250) rotate(6)">
+          <rect x="10" y="14" width="290" height="140" rx="10" fill="#000" opacity="0.25" />
+          <rect x="0" y="0" width="290" height="140" rx="10" fill="#26292d" />
+          <rect x="6" y="6" width="278" height="128" rx="7" fill="#f1efea" />
+          {['#d0312d', '#e86a1f', '#f2c12e', '#7cb342', '#2e7d4f', '#1e88a8', '#2a5aa0', '#5e35b1', '#ad1457', '#8d5524', '#4e342e', '#212121'].map((c, i) => (
+            <g><rect x={16 + (i % 6) * 44} y={16 + Math.floor(i / 6) * 58} width="36" height="48" rx="4" fill={c} /><rect x={20 + (i % 6) * 44} y={20 + Math.floor(i / 6) * 58} width="12" height="18" rx="3" fill="#fff" opacity="0.25" /></g>
+          ))}
+        </g>
+
+        <!-- Pencils -->
+        <use href="#di-pencil" style="--pc: #2f5d45" transform="translate(965 420) rotate(18)" />
+        <use href="#di-pencil" style="--pc: #1f2328" transform="translate(940 720) rotate(-14)" />
+        <use href="#di-pencil" style="--pc: #c9962c" transform="translate(470 620) rotate(112)" />
+        <use href="#di-pencil" style="--pc: #8b2e2e" transform="translate(1500 120) rotate(168)" />
+
+        <!-- Eraser and sharpener with shavings -->
+        <g transform="translate(1050 545) rotate(14)">
+          <rect x="7" y="9" width="96" height="42" rx="5" fill="#000" opacity="0.22" />
+          <rect x="0" y="0" width="96" height="42" rx="5" fill="#f6f4ef" />
+          <rect x="34" y="-2" width="62" height="46" rx="3" fill="#2a5aa0" />
+          <rect x="40" y="10" width="44" height="4" fill="#fff" opacity="0.6" />
+        </g>
+        <g transform="translate(1170 615) rotate(-20)">
+          <rect x="6" y="8" width="54" height="38" rx="5" fill="#000" opacity="0.25" />
+          <rect x="0" y="0" width="54" height="38" rx="5" fill="url(#di-metal)" />
+          <circle cx="16" cy="19" r="9" fill="#2b2b2b" />
+          <rect x="24" y="12" width="26" height="4" fill="#6c7076" />
+        </g>
+        {[[1120, 690, 0], [1150, 712, 40], [1095, 720, 110], [1132, 742, 200]].map(([x, y, r]) => (
+          <g transform={`translate(${x} ${y}) rotate(${r})`}>
+            <path d="M0 0 q12 -14 24 -2 q8 10 -2 16 q-12 6 -22 -14z" fill="#e2b98a" />
+            <path d="M0 0 q12 -14 24 -2" fill="none" stroke="#2f5d45" stroke-width="3" />
+          </g>
+        ))}
+
+        <!-- Brush jar, bottom right -->
+        <g transform="translate(1360 720)">
+          <circle cx="12" cy="16" r="88" fill="#000" opacity="0.22" />
+          <circle r="88" fill="url(#di-glass)" />
+          <circle r="76" fill="#b9c9cf" opacity="0.55" />
+          {[[-30, -20, '#c0392b'], [10, -40, '#e5a823'], [35, 5, '#1f2328'], [-5, 25, '#2a5aa0'], [-40, 30, '#8d5524'], [30, 45, '#2e7d4f']].map(([x, y, c]) => (
+            <g><circle cx={x} cy={y} r="13" fill={c as string} /><circle cx={(x as number) - 4} cy={(y as number) - 4} r="4" fill="#fff" opacity="0.35" /></g>
+          ))}
+          <path d="M-60 -50 a80 80 0 0 1 70 -30" fill="none" stroke="#fff" stroke-width="7" opacity="0.6" stroke-linecap="round" />
+        </g>
+        <!-- A brush lying down -->
+        <g transform="translate(1180 860) rotate(-8)">
+          <rect x="6" y="8" width="300" height="12" rx="6" fill="#000" opacity="0.2" />
+          <rect x="0" y="0" width="210" height="12" rx="6" fill="#7a2e1f" />
+          <rect x="205" y="-1" width="50" height="14" fill="url(#di-metal)" />
+          <path d="M255 -2 q30 2 52 8 q-22 6 -52 8z" fill="#3b2a1c" />
+        </g>
+
+        <!-- Coffee, bottom left -->
+        <g transform="translate(230 800)">
+          <rect x="62" y="-16" width="60" height="32" rx="16" transform="translate(10 14)" fill="#000" opacity="0.22" />
+          <circle cx="12" cy="16" r="80" fill="#000" opacity="0.25" />
+          <rect x="62" y="-16" width="60" height="32" rx="16" fill="#e9e3d8" />
+          <circle r="80" fill="#efe9de" />
+          <circle r="66" fill="#4a2c18" />
+          <ellipse cx="-18" cy="-20" rx="26" ry="12" fill="#c79a6b" opacity="0.35" />
+        </g>
+        <circle cx="390" cy="690" r="62" fill="none" stroke="#5a3418" stroke-width="5" opacity="0.18" />
+
+        <!-- Ruler -->
+        <g transform="translate(480 860) rotate(-4)">
+          <rect x="6" y="8" width="560" height="54" rx="3" fill="#000" opacity="0.18" />
+          <rect x="0" y="0" width="560" height="54" rx="3" fill="#eef3f2" opacity="0.88" />
+          {Array.from({ length: 56 }, (_, i) => <rect x={10 + i * 9.6} y="0" width="1.5" height={i % 10 === 0 ? 20 : i % 5 === 0 ? 14 : 9} fill="#333" />)}
+          {Array.from({ length: 6 }, (_, i) => <text x={6 + i * 96} y="36" font-size="13" font-family="sans-serif" fill="#333">{i * 10}</text>)}
+        </g>
+
+        <!-- Book shadow (the book itself is a button above this) -->
+        <rect x={BOOK.x + 10} y={BOOK.y + 14} width={BOOK.w} height={BOOK.h} rx="6" fill="#000" opacity="0.35" />
+
+        <!-- Lamp light and vignette -->
+        <rect width="1600" height="1000" fill="url(#di-lamp)" />
+      </svg>
+      <div class="night" aria-hidden="true"></div>
+
+      <button type="button" class="desk-book" data-desk-book tabindex="-1" aria-label="Open the sketchbook"
+        style={`left:${pct(BOOK.x, 1600)};top:${pct(BOOK.y, 1000)};width:${pct(BOOK.w, 1600)};height:${pct(BOOK.h, 1000)}`}>
+        <span class="db-label"><img src={coverPic.src} alt="" decoding="async" /></span>
+        <span class="db-rings">{Array.from({ length: 11 }).map(() => <i></i>)}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sweep" data-sweep>
+    <div class="cover-panel" data-panel></div>
+    {papers.map((p) => (
+      <div class={`paper ${p.kind}`} data-paper>{p.src && <img src={p.src} alt="" decoding="async" />}</div>
+    ))}
+  </div>
+
+  <p class="hint" data-hint>Tap the sketchbook to open it</p>
+  <button type="button" class="skip" data-skip>Skip ›</button>
+</div>
+
+<!-- Decide before first paint, so the page never flashes underneath. -->
+<script is:inline>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var force = q.has('intro');
+      var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (force || (!reduced && !q.has('p'))) {
+        document.documentElement.dataset.deskPlay = 'play';
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  const root = document.documentElement;
+  const el = document.querySelector<HTMLElement>('[data-desk-intro]')!;
+
+  if (root.dataset.deskPlay !== 'play') {
+    el.remove();
+  } else {
+    const cam = el.querySelector<HTMLElement>('[data-cam]')!;
+    const world = el.querySelector<HTMLElement>('[data-world]')!;
+    const sweep = el.querySelector<HTMLElement>('[data-sweep]')!;
+    const panel = el.querySelector<HTMLElement>('[data-panel]')!;
+    const papers = [...el.querySelectorAll<HTMLElement>('[data-paper]')];
+    const book = el.querySelector<HTMLButtonElement>('[data-desk-book]')!;
+    const hint = el.querySelector<HTMLElement>('[data-hint]')!;
+    const skip = el.querySelector<HTMLButtonElement>('[data-skip]')!;
+
+    const DW = 1600, DH = 1000;
+    const BOOK = { cx: 800, cy: 500, w: 220, h: 290 };
+    const vw = innerWidth, vh = innerHeight;
+
+    // Camera scales: s0 just covers the screen with the desk; sEnd frames the book.
+    const s0 = Math.max(vw / DW, vh / DH);
+    const sEnd = Math.max(s0 * 1.25, Math.min((0.78 * vw) / BOOK.w, (0.62 * vh) / BOOK.h));
+    // Draw the desk at the closest zoom we'll use, so it stays sharp when zoomed in.
+    const N = Math.min(sEnd, 2.2);
+    world.style.width = `${DW * N}px`;
+    world.style.height = `${DH * N}px`;
+
+    // A camera looking at desk point (x, y) at scale s, kept inside the desk.
+    const shot = (x: number, y: number, s: number) => {
+      const w = DW * s, h = DH * s;
+      let tx = vw / 2 - x * s, ty = vh / 2 - y * s;
+      tx = w > vw ? Math.min(0, Math.max(vw - w, tx)) : (vw - w) / 2;
+      ty = h > vh ? Math.min(0, Math.max(vh - h, ty)) : (vh - h) / 2;
+      return `translate3d(${tx}px, ${ty}px, 0) scale(${s / N})`;
+    };
+
+    const opening = shot(330, 300, s0 * 1.3);
+    const wide = shot(BOOK.cx, BOOK.cy, s0);
+    const closeUp = shot(BOOK.cx, BOOK.cy, sEnd);
+    world.style.transform = opening;
+
+    const anims: Animation[] = [];
+    const run = (target: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
+      const a = target.animate(frames, { fill: 'both', ...opts });
+      anims.push(a);
+      return a;
+    };
+
+    // 1. Paper flurry, from the top-left corner to the bottom-right one.
+    const D = Math.hypot(vw, vh);
+    const angle = (Math.atan2(vh, vw) * 180) / Math.PI;
+    const across = (vw * vh) / D; // half the screen's width measured across the sweep
+    sweep.style.width = sweep.style.height = '0px';
+    sweep.style.transform = `translate(${vw / 2}px, ${vh / 2}px) rotate(${angle}deg)`;
+
+    // The plain "page" is swept off along with the trailing papers.
+    panel.style.cssText = `left:${-D / 2}px; top:${-D}px; width:${D * 2}px; height:${D * 2}px;`;
+    const SWEEP_DELAY = 350, SWEEP_TIME = 1100;
+    run(panel, [{ transform: 'translateX(0)' }, { transform: `translateX(${D * 1.35}px)` }],
+      { duration: SWEEP_TIME, delay: SWEEP_DELAY, easing: 'cubic-bezier(.55,0,.35,1)' });
+
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+    const unit = Math.min(vw, vh);
+    papers.forEach((p, i) => {
+      const w = rand(0.12, 0.22) * unit * (vw > 900 ? 0.8 : 1);
+      p.style.width = `${w}px`;
+      p.style.height = `${w * 1.3}px`;
+      p.style.marginLeft = `${-w / 2}px`;
+      p.style.marginTop = `${-w * 0.65}px`;
+      const y = rand(-1.15, 1.15) * across;
+      const r0 = rand(-60, 60), spin = rand(-160, 160), tilt = rand(-55, 55);
+      // Two thirds ride the edge of the departing page; the rest fly ahead.
+      const rider = i % 3 !== 0;
+      const startX = rider ? -D / 2 - rand(0, D * 0.25) : -D / 2 - w - rand(0, D * 0.3);
+      const travel = rider ? D * 1.35 : D + 2 * w + rand(0, D * 0.4);
+      const delay = rider ? SWEEP_DELAY : rand(0, 500);
+      const duration = rider ? SWEEP_TIME + rand(-120, 200) : rand(900, 1300);
+      run(p, [
+        { transform: `translate3d(${startX}px, ${y}px, 0) rotate(${r0}deg) rotateX(0deg)` },
+        { transform: `translate3d(${startX + travel * 0.5}px, ${y + rand(-40, 40)}px, 0) rotate(${r0 + spin / 2}deg) rotateX(${tilt}deg)` },
+        { transform: `translate3d(${startX + travel}px, ${y + rand(-60, 60)}px, 0) rotate(${r0 + spin}deg) rotateX(0deg)` },
+      ], { duration, delay, easing: 'cubic-bezier(.45,.05,.4,1)' });
+    });
+
+    // 2. The camera drifts across the desk, then 3. zooms in on the book.
+    const PAN_AT = 900, PAN_TIME = 1900, ZOOM_TIME = 1300;
+    run(world, [
+      { transform: opening, easing: 'cubic-bezier(.4,0,.3,1)' },
+      { transform: wide, offset: PAN_TIME / (PAN_TIME + ZOOM_TIME), easing: 'cubic-bezier(.45,0,.2,1)' },
+      { transform: closeUp },
+    ], { duration: PAN_TIME + ZOOM_TIME, delay: PAN_AT });
+
+    const total = PAN_AT + PAN_TIME + ZOOM_TIME;
+    let finished = false;
+    const timer = setTimeout(() => ready(), total);
+
+    function ready() {
+      if (finished) return;
+      sweep.remove();
+      el.classList.add('is-ready');
+      book.tabIndex = 0;
+      book.focus({ preventScroll: true });
+    }
+
+    // Fade into the real page.
+    function finish(zoomIn: boolean) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (zoomIn) {
+        anims.forEach((a) => a.pause());
+        const from = getComputedStyle(world).transform;
+        anims.forEach((a) => a.cancel());
+        world.style.transform = from;
+        world.animate([{ transform: from }, { transform: shot(BOOK.cx, BOOK.cy, sEnd * 1.7) }],
+          { duration: 600, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+      }
+      const fade = el.animate([{ opacity: 1 }, { opacity: 0 }],
+        { duration: zoomIn ? 550 : 300, delay: zoomIn ? 120 : 0, easing: 'ease-out', fill: 'forwards' });
+      fade.onfinish = () => {
+        el.remove();
+        delete root.dataset.deskPlay;
+        document.querySelector<HTMLElement>('[data-book] .stf__parent, [data-book]')?.focus?.({ preventScroll: true });
+      };
+    }
+
+    book.addEventListener('click', () => finish(true));
+    skip.addEventListener('click', () => finish(false));
+    addEventListener('keydown', (e) => {
+      if (finished) return;
+      if (e.key === 'Escape') finish(false);
+      if ((e.key === 'Enter' || e.key === ' ') && el.classList.contains('is-ready')) { e.preventDefault(); finish(true); }
+    });
+    // Rotating the phone mid-intro would leave the shots misframed; just go to the book.
+    addEventListener('resize', () => { if (Math.abs(innerWidth - vw) > 40) finish(false); });
+  }
+</script>
+
+<style>
+  .desk-intro { display: none; }
+  :global(html[data-desk-play="play"]) { overflow: hidden; }
+  :global(html[data-desk-play="play"]) .desk-intro {
+    display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+    background: var(--bg); touch-action: none; -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+  }
+
+  /* Camera: one transformed layer, so the whole move stays on the GPU. */
+  .cam { position: absolute; inset: 0; overflow: hidden; }
+  .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .desk-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .night { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse 45% 50% at 50% 48%, transparent 30%, rgb(8 5 2 / 0.6)); }
+  :global([data-theme="dark"]) .night { opacity: 1; }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .night { opacity: 1; } }
+
+  /* The sketchbook on the desk, matching the real cover. */
+  .desk-book {
+    all: unset; position: absolute; box-sizing: border-box; cursor: pointer; border-radius: 2.5% / 2%;
+    background:
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.02) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, #3a3734, #2c2a28);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset -3px 0 0 rgb(0 0 0 / 0.25);
+    display: grid; place-items: center;
+  }
+  .desk-book:focus-visible { outline: 3px solid #e8a368; outline-offset: 4px; }
+  .db-label {
+    width: 78%; padding: 4% 4% 6%; background: #efe6d2; border-radius: 2px; transform: rotate(-2deg);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  }
+  .db-label img { width: 100%; height: auto; mix-blend-mode: multiply; }
+  .db-rings { position: absolute; left: -4%; top: 3%; bottom: 3%; width: 10%; display: flex; flex-direction: column; justify-content: space-around; }
+  .db-rings i { display: block; height: 2.2%; min-height: 3px; border-radius: 4px; background: linear-gradient(to bottom, #8a8782, #1e1d1b 55%, #3b3936); box-shadow: 0 1px 1px rgb(0 0 0 / 0.4); }
+  .is-ready .desk-book { animation: di-breathe 2.4s ease-in-out infinite; }
+  @keyframes di-breathe {
+    0%, 100% { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 0 0 0 rgb(232 163 104 / 0); }
+    50% { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 0 0 6px rgb(232 163 104 / 0.45); }
+  }
+
+  /* Paper flurry */
+  .sweep { position: absolute; left: 0; top: 0; pointer-events: none; perspective: 900px; }
+  .cover-panel { position: absolute; background: var(--bg); will-change: transform; box-shadow: -30px 0 60px rgb(0 0 0 / 0.18); }
+  .paper {
+    position: absolute; left: 0; top: 0; will-change: transform; backface-visibility: visible;
+    background: #fbf8f1; border-radius: 2px; box-shadow: 0 3px 8px rgb(0 0 0 / 0.22);
+    overflow: hidden;
+  }
+  .paper.lined { background: linear-gradient(to right, transparent 14%, rgb(214 90 90 / 0.4) 14% 15%, transparent 15%), repeating-linear-gradient(to bottom, #fbf8f1 0 7px, rgb(90 130 190 / 0.3) 7px 8px); }
+  .paper.grid { background: radial-gradient(circle, rgb(80 80 80 / 0.28) 1px, transparent 1.5px) 0 0 / 7px 7px, #fbf8f1; }
+  .paper.art img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; }
+
+  .hint {
+    position: absolute; left: 50%; bottom: max(var(--space-6), env(safe-area-inset-bottom)); transform: translate(-50%, 8px);
+    margin: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+    background: rgb(20 14 8 / 0.72); color: #f6efe4; font-size: var(--text-sm); white-space: nowrap;
+    opacity: 0; transition: opacity 400ms var(--ease), transform 400ms var(--ease); pointer-events: none;
+  }
+  .is-ready .hint { opacity: 1; transform: translate(-50%, 0); }
+
+  .skip {
+    all: unset; position: absolute; top: max(var(--space-3), env(safe-area-inset-top)); right: max(var(--space-3), env(safe-area-inset-right));
+    min-height: var(--tap); padding: 0 var(--space-4); display: inline-flex; align-items: center; cursor: pointer;
+    border-radius: var(--radius-full); background: rgb(20 14 8 / 0.55); color: #f6efe4;
+    font-size: var(--text-sm); font-weight: var(--weight-medium); z-index: 2;
+  }
+  .skip:focus-visible { outline: 2px solid #e8a368; outline-offset: 2px; }
+</style>
