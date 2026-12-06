@@ -8,9 +8,6 @@ import { buildMap, displayName } from '../../lib/worldmap';
 
 const { coins } = coinData;
 const map = buildMap(coins);
-const sorted = [...coins].sort(
-  (a, b) => a.issuer.localeCompare(b.issuer) || String(a.year ?? '').localeCompare(String(b.year ?? '')),
-);
 const regionLabels = Object.fromEntries(map.countries.filter((c) => c.count).map((c) => [c.name, displayName(c.name)]));
 ---
 <Base title="All coins · Coin collection" description="Every coin in Ponneeswaran's collection, searchable by country and collection.">
@@ -19,7 +16,7 @@ const regionLabels = Object.fromEntries(map.countries.filter((c) => c.count).map
   {coins.length === 0 ? (
     <EmptyState title="The collection is loading from Numista">It updates once a day. Check back soon.</EmptyState>
   ) : (
-    <DisplayCase coins={sorted} filters regionOf={map.regionOf} regionLabels={regionLabels} />
+    <DisplayCase coins={coins} filters regionOf={map.regionOf} regionLabels={regionLabels} />
   )}
 </Base>
 

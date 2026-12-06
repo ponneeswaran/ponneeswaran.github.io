@@ -13,6 +13,8 @@ export interface Coin {
   grade?: string;
   collection?: string;
   value?: string;
+  valueNumeric?: number;
+  currency?: string;
   composition?: string;
   obverse?: string;
   reverse?: string;
@@ -124,4 +126,65 @@ export function preview(list: Coin[], n = 5) {
   if (withPhotos.length <= n) return withPhotos;
   const step = withPhotos.length / n;
   return Array.from({ length: n }, (_, i) => withPhotos[Math.floor(i * step)]);
+}
+
+// Face values. Numista gives a numeric value in the currency's main unit (10 Paise = 0.1);
+// until that is in the data, a rough reading of the value text stands in.
+const SUBUNITS: [RegExp, number][] = [
+  [/\b(annas?)\b/i, 1 / 16],
+  [/\b(jiao|dimes?)\b/i, 0.1],
+  [/\b(fils|millimes?|mils?)\b/i, 0.001],
+  [/\b(cents?|centimes?|centavos?|centesimi|centesimos?|céntimos?|paise|pice|pence|penny|pfennigs?|rappen|kopecks?|kopeks?|groszy?s?|sen|fen|agorot|öre|ore|penni[aä]?|satang|piastres?|halers?|haleru|stotinki|bani|lipa|kuruş|santims?|senti|sentimo|ban|qəpik|tyiyn|tiyin|chon|jun|kobo|thebe|ngwee|lisente|cents)\b/i, 0.01],
+];
+const FRACTIONS: Record<string, number> = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3, '⅛': 0.125 };
+
+export function faceValue(c: Coin): number {
+  if (typeof c.valueNumeric === 'number') return c.valueNumeric;
+  const text = (c.value ?? '').trim();
+  const m = text.match(/^(\d[\d,.]*)?\s*([½¼¾⅓⅔⅛])?/);
+  let n = (m?.[1] ? parseFloat(m[1].replace(/,/g, '')) : 0) + (m?.[2] ? FRACTIONS[m[2]] : 0);
+  if (!m?.[1] && !m?.[2]) return Number.POSITIVE_INFINITY;
+  for (const [re, f] of SUBUNITS) if (re.test(text)) { n *= f; break; }
+  return n;
+}
+
+/** What a face-value group is called: the value text, e.g. "10 Paise". */
+export const valueLabel = (c: Coin) => (c.value ?? '').trim() || 'Unknown value';
+const yearNum = (c: Coin) => parseInt(String(c.year ?? ''), 10) || 9999;
+const currencyOf = (c: Coin) => c.currency || c.issuer;
+
+export interface ValueGroup {
+  key: string;
+  label: string;
+  currency: string;
+  coins: Coin[];
+}
+
+/**
+ * Coins grouped by face value, smallest first. Different currencies are kept apart and
+ * ordered by the first country (alphabetically) that uses them; within a group, by year.
+ */
+export function byFaceValue(coins: Coin[]): ValueGroup[] {
+  const firstIssuer = new Map<string, string>();
+  for (const c of coins) {
+    const cur = currencyOf(c);
+    const prev = firstIssuer.get(cur);
+    if (!prev || c.issuer.localeCompare(prev) < 0) firstIssuer.set(cur, c.issuer);
+  }
+  const sorted = [...coins].sort((a, b) => {
+    const ca = currencyOf(a), cb = currencyOf(b);
+    return (
+      firstIssuer.get(ca)!.localeCompare(firstIssuer.get(cb)!) || ca.localeCompare(cb) ||
+      faceValue(a) - faceValue(b) || valueLabel(a).localeCompare(valueLabel(b)) ||
+      yearNum(a) - yearNum(b) || (a.title ?? '').localeCompare(b.title ?? '')
+    );
+  });
+  const groups: ValueGroup[] = [];
+  for (const c of sorted) {
+    const key = `${currencyOf(c)}|${valueLabel(c)}`;
+    const last = groups[groups.length - 1];
+    if (last?.key === key) last.coins.push(c);
+    else groups.push({ key, label: valueLabel(c), currency: currencyOf(c), coins: [c] });
+  }
+  return groups;
 }

@@ -2,9 +2,10 @@
 // A museum display case: coins on velvet with brass label plaques, 24 per page.
 // Tapping a coin opens it large; tapping the large coin shows the reverse
 // (where the design usually is) and flips to the obverse.
+// Coins are ordered and grouped by face value (each currency kept apart).
 // With `filters`, adds search plus country and collection dropdowns (and honours
 // ?country=, ?collection= and ?region= in the URL).
-import { gradeLabels, details, face, countries, collections, type Coin } from '../lib/coins';
+import { gradeLabels, details, face, countries, collections, byFaceValue, type Coin } from '../lib/coins';
 
 interface Props {
   coins: Coin[];
@@ -16,6 +17,8 @@ const { coins, filters = false, regionOf, regionLabels = {} } = Astro.props;
 const fmt = (n: number) => n.toLocaleString('en-IN');
 const countryList = filters ? countries(coins) : [];
 const collectionList = filters ? collections(coins) : [];
+const groups = byFaceValue(coins);
+const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
 ---
 <div class="case-wrap" data-case>
   <div class="controls" class:list={[{ 'has-filters': filters }]}>
@@ -40,10 +43,16 @@ const collectionList = filters ? collections(coins) : [];
 
   <div class="velvet">
     <ul class="coins" data-list>
-      {coins.map((c) => {
+      {groups.map((g, gi) => [
+        <li class="group" data-head={gi}>
+          <span class="group-name">{g.label}{manyCurrencies && <span class="group-cur"> · {g.currency}</span>}</span>
+          <span class="group-count">{g.coins.length}</span>
+        </li>,
+        ...g.coins.map((c) => {
         const d = details(c);
         return (
           <li
+            data-group={gi}
             data-country={c.issuer}
             data-collection={c.collection ?? ''}
             data-region={regionOf?.get(c.issuer) ?? ''}
@@ -74,7 +83,7 @@ const collectionList = filters ? collections(coins) : [];
             </button>
           </li>
         );
-      })}
+      })])}
     </ul>
   </div>
 
@@ -114,7 +123,8 @@ const collectionList = filters ? collections(coins) : [];
     const next = $<HTMLButtonElement>('[data-next]')!;
     const pageInfo = $<HTMLElement>('[data-page-info]')!;
     const labels: Record<string, string> = JSON.parse($('[data-region-labels]')?.textContent || '{}');
-    const items = [...list.children] as HTMLElement[];
+    const items = [...list.querySelectorAll<HTMLElement>(':scope > li[data-group]')];
+    const heads = [...list.querySelectorAll<HTMLElement>(':scope > li[data-head]')];
     let region = '';
     let page = 0;
 
@@ -131,7 +141,12 @@ const collectionList = filters ? collections(coins) : [];
       const pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
       page = Math.min(page, pages - 1);
       const visible = new Set(matched.slice(page * PER_PAGE, (page + 1) * PER_PAGE));
-      for (const li of items) li.hidden = !visible.has(li);
+      const shown = new Map<string, number>();
+      for (const li of items) {
+        li.hidden = !visible.has(li);
+        if (!li.hidden) shown.set(li.dataset.group!, (shown.get(li.dataset.group!) ?? 0) + 1);
+      }
+      for (const h of heads) h.hidden = !shown.has(h.dataset.head!);
       count.textContent = `${matched.length.toLocaleString('en-IN')} coin${matched.length === 1 ? '' : 's'}`;
       pager.hidden = pages <= 1;
       prev.disabled = page === 0;
@@ -225,6 +240,13 @@ const collectionList = filters ? collections(coins) : [];
   }
   .coins { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5) var(--space-3); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
   .coins li[hidden] { display: none; }
+  .group {
+    grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3);
+    padding-bottom: var(--space-2); margin-top: var(--space-3); border-bottom: 1px solid rgba(233, 210, 154, 0.35);
+    color: #e9d29a; font-size: var(--text-sm); font-weight: var(--weight-bold); letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .group-cur { font-weight: var(--weight-regular); opacity: 0.7; text-transform: none; letter-spacing: 0; }
+  .group-count { font-weight: var(--weight-regular); opacity: 0.7; font-variant-numeric: tabular-nums; }
   .coin { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; text-align: center; }
   .coin:focus-visible .mount { outline: 2px solid #e8c77a; outline-offset: 4px; }
   .mount {

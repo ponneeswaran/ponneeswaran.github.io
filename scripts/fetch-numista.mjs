@@ -9,7 +9,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const API = 'https://api.numista.com/v3';
 const KEY = process.env.NUMISTA_API_KEY;
-const MAX_NEW_TYPES = Number(process.env.NUMISTA_MAX_NEW_TYPES ?? 300);
+const MAX_NEW_TYPES = Number(process.env.NUMISTA_MAX_NEW_TYPES ?? 800);
 const COINS_FILE = new URL('../data/coins.json', import.meta.url);
 const TYPES_FILE = new URL('../data/numista-types.json', import.meta.url);
 
@@ -64,7 +64,8 @@ if (items[0]) {
 
 // 3. Catalogue details for types we haven't cached yet.
 const types = await readJson(TYPES_FILE, {});
-const missing = [...new Set(items.map((i) => i.type?.id).filter(Boolean))].filter((id) => !types[id]);
+// Types cached before face values were stored (no `currency` key) are fetched once more.
+const missing = [...new Set(items.map((i) => i.type?.id).filter(Boolean))].filter((id) => !types[id] || !('currency' in types[id]));
 const batch = missing.slice(0, MAX_NEW_TYPES);
 console.log(`Types: ${missing.length} not cached, fetching ${batch.length} this run.`);
 
@@ -74,6 +75,7 @@ for (const id of batch) {
     const t = await api(`/types/${id}?lang=en`);
     if (!logged) {
       console.log('Type detail keys:', describe(t));
+      console.log('Value keys:', describe(t.value), 'Currency keys:', describe(t.value?.currency));
       logged = true;
     }
     types[id] = {
@@ -84,7 +86,9 @@ for (const id of batch) {
       issuerCode: t.issuer?.code,
       minYear: t.min_year,
       maxYear: t.max_year,
-      value: t.value?.text,
+      value: t.value?.text?.trim(),
+      valueNumeric: t.value?.numeric_value ?? null,
+      currency: t.value?.currency?.full_name ?? t.value?.currency?.name ?? null,
       composition: t.composition?.text,
       weight: t.weight,
       size: t.size,
@@ -121,7 +125,9 @@ const coins = items.map((i) => {
     quantity: i.quantity ?? 1,
     grade: i.grade,
     collection: i.collection?.name?.trim(),
-    value: t.value,
+    value: t.value?.trim(),
+    valueNumeric: t.valueNumeric ?? undefined,
+    currency: t.currency ?? undefined,
     composition: t.composition,
     obverse: t.obverse,
     reverse: t.reverse,
