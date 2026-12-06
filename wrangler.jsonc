@@ -1,0 +1,10 @@
+// Cloudflare Workers config, used only for branch/PR preview links.
+// The live site is still deployed from master by GitHub Pages (.github/workflows/deploy.yml).
+{
+  "name": "ponneeswaran-github-io",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site"
+  },
+  "preview_urls": true
+}
