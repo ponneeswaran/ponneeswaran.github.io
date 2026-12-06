@@ -77,7 +77,7 @@ export const timeline: TimelineEntry[] = [
   {
     id: 'asu',
     kind: 'study',
-    period: 'Master’s degree',
+    period: 'Jan 2015 – Dec 2016',
     title: 'Master of Computer Science',
     org: 'Arizona State University',
     place: 'Tempe, Arizona',
@@ -93,7 +93,7 @@ export const timeline: TimelineEntry[] = [
   {
     id: 'amrita',
     kind: 'study',
-    period: 'Bachelor’s degree',
+    period: 'Jul 2007 – Jun 2011',
     title: 'B.Tech in Computer Science and Engineering',
     org: 'Amrita School of Engineering',
     place: 'Coimbatore, India',
