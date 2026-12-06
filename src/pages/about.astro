@@ -1,9 +1,179 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import EmptyState from '../components/EmptyState.astro';
+import BackToTop from '../components/BackToTop.astro';
+import { timeline } from '../data/timeline';
+
+const posters = Object.fromEntries(
+  await Promise.all(
+    timeline
+      .filter((e) => e.video)
+      .map(async (e) => [e.id, (await getImage({ src: e.video!.poster, width: 960, format: 'webp', quality: 70 })).src]),
+  ),
+);
 ---
-<Base title="About">
-  <PageHeader eyebrow="Me" title="About" lede="Technical lead and architect." />
-  <EmptyState title="More about my work and background is coming soon">Until then, my code is on <a href="https://github.com/ponneeswaran">GitHub</a>.</EmptyState>
+<Base title="About" description="Ponneeswaran Natarajan's work and study, newest first.">
+  <PageHeader
+    eyebrow="Me"
+    title="About"
+    lede="Software architect and technical lead. Here's the road so far, newest first."
+  />
+
+  <ol class="timeline" aria-label="Career timeline, newest first">
+    {timeline.map((e, i) => (
+      <li class:list={['entry', { current: e.current }]} data-reveal>
+        <span class="dot" aria-hidden="true"></span>
+        <article class="entry-body">
+          <p class="period">
+            {e.current && <span class="now">Now</span>}
+            {e.kind === 'study' && <span class="tag">Education</span>}
+            <span>{e.period}</span>
+          </p>
+          <h2>{e.title}</h2>
+          <p class="org"><strong>{e.org}</strong> · {e.place}</p>
+          {e.body?.map((p) => <p class="text">{p}</p>)}
+
+          {e.video && (
+            <figure class="frame video">
+              <video
+                src={e.video.src}
+                poster={posters[e.id]}
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label={e.video.alt}
+                data-autoplay
+              ></video>
+            </figure>
+          )}
+
+          {e.photos && (
+            <ul class="photos" role="list">
+              {e.photos.map((ph) => (
+                <li>
+                  <figure>
+                    <div class="frame">
+                      <Image
+                        src={ph.src}
+                        alt={ph.alt}
+                        widths={[320, 480, 720]}
+                        sizes="(min-width: 48rem) 15rem, 70vw"
+                        format="webp"
+                        quality={75}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                    {ph.caption && <figcaption>{ph.caption}</figcaption>}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      </li>
+    ))}
+  </ol>
+
+  <BackToTop />
 </Base>
+
+<script>
+  // Fade entries in as they scroll into view, and play the looping clip only while visible.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-ready');
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach((el) => io.observe(el));
+  }
+
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+    if (reduce) { v.controls = true; return; }
+    const vo = new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) v.play().catch(() => { v.controls = true; });
+      else v.pause();
+    }, { threshold: 0.25 });
+    vo.observe(v);
+  });
+</script>
+
+<style>
+  .timeline {
+    --rail: 6px;
+    --rail-x: 0.6rem;
+    list-style: none; margin: 0; padding: 0 0 var(--space-8);
+    position: relative;
+    max-width: 52rem;
+  }
+  /* Mahogany rail running down the left */
+  .timeline::before {
+    content: ""; position: absolute; top: 0.5rem; bottom: var(--space-8);
+    left: calc(var(--rail-x) - var(--rail) / 2); width: var(--rail);
+    border-radius: var(--radius-full);
+    background: var(--mahogany); box-shadow: var(--mahogany-edge);
+  }
+
+  .entry { position: relative; padding-left: calc(var(--rail-x) * 2 + var(--space-5)); padding-bottom: var(--space-8); }
+  .entry:last-child { padding-bottom: 0; }
+
+  .dot {
+    position: absolute; left: calc(var(--rail-x) - 0.6rem); top: 0.2rem;
+    width: 1.2rem; height: 1.2rem; border-radius: var(--radius-full);
+    background: var(--bg); border: 3px solid var(--accent);
+  }
+  .current .dot { background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+  .entry-body { display: grid; gap: var(--space-3); }
+  .period {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+    font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .now, .tag {
+    font-size: var(--text-xs); font-weight: var(--weight-bold); text-transform: uppercase; letter-spacing: var(--tracking-wide);
+    padding: 0.1rem 0.55rem; border-radius: var(--radius-full);
+  }
+  .now { background: var(--accent); color: var(--surface); }
+  .tag { border: 1px solid var(--border); }
+  h2 { font-size: var(--text-lg); }
+  .entry:not(.current) h2 { font-size: var(--text-md); }
+  .org { color: var(--text-muted); }
+  .org strong { color: var(--text); font-weight: var(--weight-medium); }
+  .text { max-width: var(--measure); }
+
+  /* Mahogany picture frames for photos and the clip */
+  figure { margin: 0; }
+  .frame {
+    padding: 6px; border-radius: 10px;
+    background: var(--mahogany); box-shadow: var(--mahogany-edge), var(--shadow);
+  }
+  .frame img, .frame video { display: block; width: 100%; border-radius: 5px; background: var(--surface-sunken); }
+  .video { margin-top: var(--space-3); }
+  .video video { aspect-ratio: 16 / 9; object-fit: cover; }
+
+  /* Photos: a swipeable strip on phones, a row of three on larger screens */
+  .photos {
+    list-style: none; margin: 0; padding: var(--space-2) 0 var(--space-3);
+    display: grid; grid-auto-flow: column; grid-auto-columns: 70%;
+    gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin-right: calc(var(--page-pad) * -1); padding-right: var(--page-pad);
+  }
+  .photos::-webkit-scrollbar { display: none; }
+  .photos li { scroll-snap-align: start; }
+  .photos img { aspect-ratio: 3 / 4; object-fit: cover; height: auto; }
+  figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--text-muted); }
+
+  @media (min-width: 48rem) {
+    .timeline { --rail-x: 0.75rem; }
+    .photos { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-right: 0; padding-right: 0; }
+  }
+
+  /* Reveal on scroll (only when JS and motion are on) */
+  :global(.reveal-ready) .entry { opacity: 0; transform: translateY(1.25rem); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
+  :global(.reveal-ready) .entry.is-in { opacity: 1; transform: none; }
+</style>
