@@ -89,6 +89,9 @@ export const timeline: TimelineEntry[] = [
     title: 'Senior Systems Engineer',
     org: 'Infosys Technologies Ltd.',
     place: 'Chennai, India',
+    body: [
+      'Java full-stack developer for Infosys’s client Apple Inc. (Sunnyvale, California), working on iTunes’ internal data aggregation and royalties approval software.',
+    ],
   },
   {
     id: 'amrita',
