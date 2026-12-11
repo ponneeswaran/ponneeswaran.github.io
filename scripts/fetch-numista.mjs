@@ -44,7 +44,18 @@ const describe = (obj) =>
     : typeof obj;
 
 // 1. Token for our own account. The response also tells us our user id.
-const auth = await api('/oauth_token?grant_type=client_credentials&scope=view_collection');
+// When the month's free API quota is spent, Numista answers 429 even here.
+// Keep the current snapshot and finish quietly instead of failing every day.
+let auth;
+try {
+  auth = await api('/oauth_token?grant_type=client_credentials&scope=view_collection');
+} catch (err) {
+  if (String(err.message).startsWith('429')) {
+    console.log(`::warning::Numista API quota is used up for this month; keeping the current data. (${err.message})`);
+    process.exit(0);
+  }
+  throw err;
+}
 const userId = auth.user_id;
 console.log(`Authenticated as Numista user ${userId}.`);
 
