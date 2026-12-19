@@ -1,0 +1,48 @@
+name: Measure coin photos (temporary)
+on:
+  push:
+    branches: [tmp/measure-coin-photos]
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Measure
+        shell: python
+        run: |
+          import json, urllib.request, io, random, statistics
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image
+          d = json.load(open('data/coins.json')); t = json.load(open('data/numista-types.json'))
+          small, large = set(), set()
+          for c in d['coins']:
+              for k in ('obverse', 'reverse'):
+                  if c.get(k): small.add(c[k])
+              ty = t.get(str(c.get('typeId')), {})
+              for k in ('obverseLarge', 'reverseLarge'):
+                  if ty.get(k): large.add(ty[k])
+          UA = {'User-Agent': 'Mozilla/5.0 (size check)'}
+          def size(u):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, method='HEAD', headers=UA), timeout=30)
+                  n = r.headers.get('Content-Length')
+                  if n: return int(n)
+                  return len(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
+              except Exception as e:
+                  print('FAIL', u, e); return None
+          for name, urls in (('small (-180)', small), ('large (-original)', large)):
+              with ThreadPoolExecutor(8) as ex: sizes = [s for s in ex.map(size, sorted(urls)) if s]
+              print(f'{name}: {len(urls)} urls, {len(sizes)} measured, total {sum(sizes)/1e6:.1f} MB, avg {statistics.mean(sizes)/1e3:.0f} KB, max {max(sizes)/1e6:.2f} MB')
+          random.seed(1)
+          def conv(u, px):
+              b = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+              im = Image.open(io.BytesIO(b)); dims = im.size
+              im = im.convert('RGB'); im.thumbnail((px, px), Image.LANCZOS)
+              out = io.BytesIO(); im.save(out, 'WEBP', quality=80)
+              return len(b), dims, len(out.getvalue())
+          for name, urls, px in (('small', small, 240), ('large', large, 512), ('large@800', large, 800)):
+              s = random.sample(sorted(urls), 40)
+              res = [conv(u, px) for u in s]
+              ratio = sum(r[2] for r in res) / sum(r[0] for r in res)
+              print(f'{name} sample 40 -> webp {px}px q80: avg orig {statistics.mean(r[0] for r in res)/1e3:.0f} KB, avg webp {statistics.mean(r[2] for r in res)/1e3:.1f} KB, ratio {ratio:.3f}, orig dims median {sorted(r[1] for r in res)[20]}')
