@@ -20,8 +20,13 @@ function fold(line: string) {
 
 async function photoBase64() {
   if (!existsSync(photoFile)) return undefined;
-  // Small square JPEG: contact apps show it small, and it keeps the .vcf around 30 KB.
-  const buf = await sharp(photoFile).rotate().resize(400, 400, { fit: 'cover', position: 'centre' }).jpeg({ quality: 80, mozjpeg: true }).toBuffer();
+  // Contact apps crop photos to a square/circle. To keep the WHOLE photo visible (owner's ask),
+  // fit it inside a square and fill the sides with a blurred copy of itself.
+  // Small JPEG keeps the .vcf around 40 KB.
+  const size = 480;
+  const bg = await sharp(photoFile).rotate().resize(size, size, { fit: 'cover' }).blur(18).modulate({ brightness: 0.85 }).toBuffer();
+  const fg = await sharp(photoFile).rotate().resize(size, size, { fit: 'inside' }).toBuffer();
+  const buf = await sharp(bg).composite([{ input: fg, gravity: 'centre' }]).jpeg({ quality: 78, mozjpeg: true }).toBuffer();
   return buf.toString('base64');
 }
 

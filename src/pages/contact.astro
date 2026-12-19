@@ -26,7 +26,7 @@ const qr = await QRCode.toString(vcfUrl, { type: 'svg', errorCorrectionLevel: 'M
   <section class="contact" aria-label="Contact card">
     <div class="card">
       {photo
-        ? <Image class="photo" src={photo} alt={fullName} width={240} height={240} />
+        ? <Image class="photo" src={photo} alt={fullName} width={480} densities={[1, 2]} />
         : <span class="photo photo--empty" aria-hidden="true">{contact.firstName[0]}{contact.lastName[0]}</span>}
       <h2 class="name">{fullName}</h2>
       <ul class="links">
@@ -56,8 +56,9 @@ const qr = await QRCode.toString(vcfUrl, { type: 'svg', errorCorrectionLevel: 'M
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
     text-align: center;
   }
-  .photo { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+  .photo { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
   .photo--empty {
+    width: 7.5rem; height: 7.5rem; border-radius: 50%;
     display: grid; place-items: center; background: var(--surface-sunken); color: var(--text-muted);
     font-size: var(--text-lg); font-weight: var(--weight-medium); letter-spacing: var(--tracking-wide);
   }
