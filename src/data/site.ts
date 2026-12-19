@@ -15,5 +15,6 @@ export const nav = [
 
 export const social = [
   { href: 'https://www.twitch.tv/kongucholan', label: 'Twitch' },
+  { href: 'https://www.youtube.com/@thewindpacer', label: 'YouTube' },
   { href: 'https://github.com/ponneeswaran', label: 'GitHub' },
 ] as const;

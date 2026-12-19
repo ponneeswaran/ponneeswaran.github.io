@@ -1,0 +1,32 @@
+---
+// The channel's latest videos as a grid of thumbnails. Each opens on YouTube.
+import type { Video } from '../lib/youtube';
+interface Props { videos: Video[] }
+const { videos } = Astro.props;
+const date = (iso: string) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+---
+<ul class="videos" role="list">
+  {videos.map((v) => (
+    <li>
+      <a class="video" href={v.url} rel="noopener">
+        <span class="thumb"><img src={v.thumb} alt="" width="320" height="180" loading="lazy" decoding="async" /></span>
+        <span class="title">{v.title}</span>
+        {v.published && <time class="date" datetime={v.published}>{date(v.published)}</time>}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  @media (min-width: 48rem) { .videos { grid-template-columns: repeat(3, 1fr) !important; } }
+  .videos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5) var(--gutter); grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); }
+  .video { display: grid; gap: var(--space-2); color: var(--text); text-decoration: none; }
+  .thumb {
+    display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-sm);
+    background: var(--surface-sunken); border: 1px solid var(--border);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--duration) var(--ease); }
+  .video:hover .thumb img { transform: scale(1.03); }
+  .title { font-weight: var(--weight-medium); line-height: var(--leading-tight); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .date { color: var(--text-muted); font-size: var(--text-sm); }
+</style>
