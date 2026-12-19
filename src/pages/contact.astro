@@ -1,0 +1,80 @@
+---
+// Contact card: "Add to contacts" for visitors on their phone, and a QR code for someone
+// standing next to you. Both open /contact.vcf, which iPhone and Android import as a contact.
+import QRCode from 'qrcode';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { contact, vcfPath } from '../data/contact';
+import { fullName } from '../lib/contact';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/contact/photo.jpg', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+
+// The QR holds only a short link (not the whole card), so it stays easy to scan.
+// Branch previews on Cloudflare point the QR at their own copy, so it can be tested before merge.
+const branch = process.env.WORKERS_CI_BRANCH;
+const origin = branch && branch !== 'master'
+  ? `https://${branch.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-ponneeswaran-github-io.pnatara8.workers.dev`
+  : new URL('/', Astro.site).origin;
+const vcfUrl = `${origin}${vcfPath}`;
+const qr = await QRCode.toString(vcfUrl, { type: 'svg', errorCorrectionLevel: 'M', margin: 2, color: { dark: '#1a1918', light: '#ffffff' } });
+---
+<Base title="Contact" description={`Save ${fullName}'s contact to your phone.`}>
+  <PageHeader eyebrow="Say hello" title="Contact" lede="Save my details to your phone in one go." />
+
+  <section class="contact" aria-label="Contact card">
+    <div class="card">
+      {photo
+        ? <Image class="photo" src={photo} alt={fullName} width={240} height={240} />
+        : <span class="photo photo--empty" aria-hidden="true">{contact.firstName[0]}{contact.lastName[0]}</span>}
+      <h2 class="name">{fullName}</h2>
+      <ul class="links">
+        {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+        {contact.links.map((l) => <li><a href={l.url} rel="me">{l.label}</a></li>)}
+      </ul>
+      <a class="add" href={vcfPath} type="text/vcard">Add to contacts</a>
+    </div>
+
+    <figure class="qr">
+      <div class="qr-tile" set:html={qr} role="img" aria-label="QR code that opens my contact card" />
+      <figcaption>Scan with your phone camera to save my contact.</figcaption>
+    </figure>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    display: grid; gap: var(--space-6); align-items: center; justify-items: center;
+    max-width: 48rem; margin-inline: auto; padding-bottom: var(--space-7);
+  }
+  @media (min-width: 46rem) { .contact { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    display: grid; justify-items: center; gap: var(--space-4); width: 100%; max-width: 22rem;
+    padding: var(--space-6) var(--space-5);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .photo { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+  .photo--empty {
+    display: grid; place-items: center; background: var(--surface-sunken); color: var(--text-muted);
+    font-size: var(--text-lg); font-weight: var(--weight-medium); letter-spacing: var(--tracking-wide);
+  }
+  .name { font-size: var(--text-lg); margin: 0; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-2); }
+  .links a { display: inline-flex; align-items: center; min-height: var(--tap); padding-inline: var(--space-2); text-underline-offset: 0.2em; }
+  .add {
+    display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); width: 100%;
+    padding: var(--space-3) var(--space-5); border-radius: var(--radius-full);
+    background: var(--ink); color: var(--ink-inverse); font-weight: var(--weight-medium); text-decoration: none;
+    transition: opacity var(--duration) var(--ease);
+  }
+  .add:hover { opacity: 0.88; }
+
+  .qr { display: grid; justify-items: center; gap: var(--space-3); margin: 0; }
+  /* Always dark-on-white, even in dark mode: phone cameras read that most reliably. */
+  .qr-tile { width: 14rem; padding: var(--space-2); background: #fff; border-radius: var(--radius); border: 1px solid var(--border); }
+  .qr-tile :global(svg) { display: block; width: 100%; height: auto; }
+  .qr figcaption { color: var(--text-muted); font-size: var(--text-sm); max-width: 16rem; text-align: center; }
+</style>
