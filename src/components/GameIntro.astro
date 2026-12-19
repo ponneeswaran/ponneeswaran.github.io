@@ -114,6 +114,31 @@
         <path d="M-30 15h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="#111" />
         <rect x="-6" y="19" width="8" height="3" rx="1.5" fill="#777" /><rect x="5" y="19" width="8" height="3" rx="1.5" fill="#777" />
         <circle cx="22" cy="21" r="4.6" fill="#d4351c" /><circle cx="34" cy="21" r="4.6" fill="#d4351c" />
+        <!-- Two hands holding the controller at the end: the right one grabs it, the left one joins -->
+        <g data-grip-r visibility="hidden">
+          <g transform="translate(50 44) rotate(-32)">
+            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
+            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
+          </g>
+          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M22 32 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M23 39 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M26 46 h10 a3.6 3.6 0 0 1 0 7.2 h-10 a3.6 3.6 0 0 1 0 -7.2 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M50 24 C 44 16 38 14 33 16 a4.6 4.6 0 0 0 1 9 C 40 25 44 28 48 30 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <ellipse cx="34.5" cy="20.2" rx="2.6" ry="3.2" fill="#e9c3a6" />
+        </g>
+        <g data-grip-l visibility="hidden"><g transform="scale(-1 1)"><g data-grip-l-inner >
+          <g transform="translate(50 44) rotate(-32)">
+            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
+            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
+          </g>
+          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M22 32 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M23 39 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M26 46 h10 a3.6 3.6 0 0 1 0 7.2 h-10 a3.6 3.6 0 0 1 0 -7.2 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <path d="M50 24 C 44 16 38 14 33 16 a4.6 4.6 0 0 0 1 9 C 40 25 44 28 48 30 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <ellipse cx="34.5" cy="20.2" rx="2.6" ry="3.2" fill="#e9c3a6" />
+        </g></g></g>
       </g>
 
       <!-- Plug at the far end of the cord (origin = its tip) -->
@@ -134,16 +159,19 @@
         </g>
       </g>
 
-      <!-- Hand and sleeve (origin = where the thumb and index finger meet) -->
+      <!-- Pointing hand and sleeve (origin = the index fingertip). Seen from the back, fingers up. -->
       <g data-hand>
-        <rect x="-16" y="46" width="44" height="700" rx="14" fill="url(#gi-sleeve)" />
-        <rect x="-18" y="44" width="48" height="16" rx="7" fill="#e8a368" />
-        <ellipse cx="7" cy="32" rx="19" ry="21" fill="#b9805a" />
-        <rect x="-3" y="-2" width="10" height="30" rx="5" fill="#c58c64" />
-        <rect x="8" y="6" width="9" height="22" rx="4.5" fill="#b0774f" />
-        <rect x="17" y="12" width="8.5" height="20" rx="4.2" fill="#a96f48" />
-        <path d="M-12 40 C -18 28, -10 8, -2 2" fill="none" stroke="#c58c64" stroke-width="9" stroke-linecap="round" />
-        <ellipse cx="1" cy="0" rx="3" ry="2" fill="#e9c3a6" opacity="0.8" />
+        <rect x="-13" y="76" width="46" height="700" rx="14" fill="url(#gi-sleeve)" />
+        <rect x="-15" y="72" width="50" height="14" rx="7" fill="#e8a368" />
+        <path d="M-9 80 C -12 64 -12 46 -8 32 Q 4 24 30 30 Q 33 48 29 62 Q 27 72 25 80 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M23.5 30 a3.8 3.8 0 0 1 7.6 0 v8 a3.8 3.8 0 0 1 -7.6 0 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M15 27 a4.3 4.3 0 0 1 8.6 0 v10 a4.3 4.3 0 0 1 -8.6 0 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M5.8 25 a4.6 4.6 0 0 1 9.2 0 v11 a4.6 4.6 0 0 1 -9.2 0 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M-5 32 V5 a5 5 0 0 1 10 0 V32 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <rect x="-3.2" y="1.6" width="6.4" height="7.5" rx="3.2" fill="#e9c3a6" />
+        <path d="M-3 15 q3 1.4 6 0 M-3 23 q3 1.4 6 0" fill="none" stroke="#6e4228" stroke-width="0.8" opacity="0.6" />
+        <path d="M-2 66 C -17 60 -19 44 -13 32 Q -10 27 -6 30 Q -4 34 -7 40 C -9 48 -6 54 2 58" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M2 44 q8 -3 18 0 M4 52 q8 -2 16 1" fill="none" stroke="#6e4228" stroke-width="0.8" opacity="0.35" />
       </g>
     </svg>
   </div>
@@ -180,6 +208,8 @@
     const plug = $<SVGGElement>('[data-plug]');
     const cart = $<SVGGElement>('[data-cart]');
     const pad = $<SVGGElement>('[data-pad]');
+    const gripR = $<SVGGElement>('[data-grip-r]');
+    const gripL = $<SVGGElement>('[data-grip-l]');
     const cord = $<SVGPathElement>('[data-cord]');
     const screen = $<SVGGElement>('[data-screen]');
     const flash = $<SVGRectElement>('[data-flash]');
@@ -196,7 +226,7 @@
     // Keyframes: [time ms, x, y, rotate deg, scale]. Between keys the motion eases in and out.
     type Key = [number, number, number, number?, number?];
     const PORT: [number, number] = [251, 489];
-    const TRACKS: Record<'hand' | 'plug' | 'cart' | 'pad', Key[]> = {
+    const TRACKS: Record<'hand' | 'plug' | 'cart' | 'pad' | 'left', Key[]> = {
       hand: [
         [0, 440, 760, -22], [900, 304, 532, -22], [1050, 304, 532, -22],      // reach for the plug
         [1800, 251, 489, -14], [1950, 251, 493, -14], [2100, 254, 496, -14],  // push it into port 1
@@ -205,15 +235,16 @@
         [3850, 200, 402, -8], [4000, 202, 396, -8],                           // push it into the slot
         [4500, 147, 482, -16], [4620, 147, 486, -16], [4750, 147, 480, -16],  // console power
         [5350, 298, 324, -10], [5470, 298, 329, -10], [5600, 298, 322, -10],  // TV power
-        [6350, 330, 552, -18], [6500, 330, 552, -18],                         // grab the controller
-        [7250, 200, 520, -4],                                                 // lift it, ready to play
+        [6350, 362, 560, -18],                                                // reach the controller's right end
       ],
       plug: [[0, 306, 534], [1050, 304, 532], [1800, 251, 489], [1950, 251, 493]],
       cart: [[0, 820, 520, -20], [2550, 820, 520, -20], [3250, 200, 366, -8], [3400, 200, 366, 0], [3850, 200, 402, 0]],
-      pad: [[0, 330, 552, 0, 1], [6500, 330, 552, 0, 1], [7250, 200, 520, -4, 1.35]],
+      pad: [[0, 330, 552, 0, 1], [6500, 330, 552, 0, 1], [7250, 200, 520, 0, 1.35]],
+      // The left hand, in the controller's own units, rising from below to grip its left end
+      left: [[0, -110, 260], [6550, -110, 260], [7250, 0, 0]],
     };
     // While the hand carries something, that thing follows the hand exactly.
-    const T_PLUGGED = 1950, T_CART_ON = 3850, T_CONSOLE = 4620, T_TV = 5470, T_READY = 7250;
+    const T_GRAB = 6350, T_PLUGGED = 1950, T_CART_ON = 3850, T_CONSOLE = 4620, T_TV = 5470, T_READY = 7250;
     const ZOOM_AT = 7700, ZOOM = 1150, FADE = 380;
     const END = ZOOM_AT + ZOOM;
 
@@ -237,8 +268,13 @@
       if (!start) start = now;
       const t = now - start;
 
-      const h = sample(TRACKS.hand, t);
-      place(hand, h);
+      // One pointing hand does the setup; at the controller it becomes two hands holding it
+      const holding = t >= T_GRAB;
+      hand.setAttribute('visibility', holding ? 'hidden' : 'visible');
+      gripR.setAttribute('visibility', holding ? 'visible' : 'hidden');
+      gripL.setAttribute('visibility', t >= 6550 ? 'visible' : 'hidden');
+      place(gripL, sample(TRACKS.left, t));
+      place(hand, sample(TRACKS.hand, t));
       const p = sample(TRACKS.plug, t);
       place(plug, t > T_PLUGGED ? { x: PORT[0], y: PORT[1], r: 0, s: 1 } : p);
       place(cart, sample(TRACKS.cart, t));
