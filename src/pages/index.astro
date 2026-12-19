@@ -36,19 +36,7 @@ const sketchTiles = await Promise.all(
 
   <section class="hub grid-12" aria-label="Sections">
     <Card
-      class="md:span-8"
-      variant="feature"
-      href="/streams/"
-      eyebrow="Twitch and YouTube"
-      icon="play"
-      title="Streams and videos"
-      cta="Watch"
-    >
-      Catch me live on Twitch, or watch my latest YouTube videos.
-    </Card>
-
-    <Card
-      class="md:span-4"
+      class="md:span-6"
       href="/coins/"
       eyebrow="Numismatics"
       icon="coin"
@@ -60,9 +48,21 @@ const sketchTiles = await Promise.all(
       From countries around the world, catalogued on Numista.
     </Card>
 
-    <Card class="md:span-4" href="/sketches/" eyebrow="Art" icon="pencil" title="Pencil sketches" cta="Open the sketchbook">
+    <Card class="md:span-6" href="/sketches/" eyebrow="Art" icon="pencil" title="Pencil sketches" cta="Open the sketchbook">
       {sketchTiles.length > 0 && <LiveTiles slot="bg" images={sketchTiles} columns={3} count={14} />}
       Pencil, ink and charcoal from my sketchbooks.
+    </Card>
+
+    <Card
+      class="md:span-4 streams-card"
+      href="/streams/"
+      eyebrow="Twitch and YouTube"
+      icon="play"
+      title="Streams and videos"
+      cta="Watch"
+    >
+      <span class="live-pill" hidden><span class="live-dot" aria-hidden="true"></span>Live now on Twitch</span>
+      Catch me live on Twitch, or watch my latest YouTube videos.
     </Card>
 
     <Card class="md:span-4" href="/blog/" eyebrow="Writing" icon="pen" title="Blog" cta="Read">
@@ -75,9 +75,78 @@ const sketchTiles = await Promise.all(
   </section>
 
   <VisitorGlobe />
+  <div class="twitch-probe" id="twitch-probe" aria-hidden="true"></div>
 </Base>
 
+<script>
+  // When the Twitch channel is live, move the Streams card to the top of the hub and show a red "Live now" pill.
+  // Same free approach as the Streams page: the official Twitch embed reports ONLINE / OFFLINE, no API key.
+  // The probe player is off-screen and never autoplays, so it doesn't stream video or count as a view.
+  // Without JS, or if Twitch can't be reached, the cards keep their normal order.
+  type TwitchPlayer = { addEventListener(event: string, fn: () => void): void };
+  type TwitchGlobal = { Player: (new (el: string, opts: object) => TwitchPlayer) & Record<string, string> };
+
+  const CHANNEL = 'kongucholan';
+  const card = document.querySelector<HTMLElement>('.streams-card');
+  const hub = card?.parentElement;
+
+  const goLive = () => {
+    if (!card || !hub || card.classList.contains('is-live')) return;
+    card.classList.add('is-live');
+    card.querySelector<HTMLElement>('.live-pill')?.removeAttribute('hidden');
+    hub.classList.add('has-live');
+    hub.prepend(card);
+  };
+
+  const probe = () => {
+    const s = document.createElement('script');
+    s.src = 'https://player.twitch.tv/js/embed/v1.js';
+    s.async = true;
+    s.onload = () => {
+      const Twitch = (window as unknown as { Twitch?: TwitchGlobal }).Twitch;
+      if (!Twitch) return;
+      const player = new Twitch.Player('twitch-probe', {
+        channel: CHANNEL,
+        parent: [location.hostname],
+        width: 400,
+        height: 300,
+        autoplay: false,
+        muted: true,
+      });
+      player.addEventListener(Twitch.Player.ONLINE, goLive);
+    };
+    document.head.append(s);
+  };
+
+  if (card && hub) {
+    // Wait until the page has settled so the check never slows the first paint.
+    const start = () => ('requestIdleCallback' in window ? requestIdleCallback(probe, { timeout: 3000 }) : setTimeout(probe, 1500));
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start, { once: true });
+  }
+</script>
+
 <style>
+  .twitch-probe { position: fixed; left: -10000px; top: 0; width: 400px; height: 300px; pointer-events: none; }
+
+  /* Live: Streams card goes full width at the top with the site's one red accent */
+  .hub :global(.streams-card.is-live) { grid-column: span 12 !important; border-color: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
+  /* With Streams full width, Blog and About split the last row in half so it has no gap */
+  @media (min-width: 48rem) { .hub.has-live > :global(.md\:span-4:not(.streams-card)) { grid-column: span 6 !important; } }
+  .live-pill {
+    display: flex; width: fit-content; align-items: center; gap: var(--space-2);
+    margin-bottom: var(--space-2); padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--live); border-radius: var(--radius-full);
+    color: var(--live); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  }
+  .live-pill[hidden] { display: none; }
+  .live-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--live); animation: pulse 1.6s var(--ease) infinite; }
+  @keyframes pulse {
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); }
+    to { box-shadow: 0 0 0 7px color-mix(in srgb, var(--live) 0%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
   .hero { padding-block: var(--space-7) var(--space-6); }
   @media (min-width: 48rem) { .hero { padding-block: var(--space-9) var(--space-7); } }
 </style>
