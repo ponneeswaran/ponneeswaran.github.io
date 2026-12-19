@@ -23,7 +23,7 @@ const url = `https://www.twitch.tv/${channel}`;
     <noscript><p class="fallback">Watch at <a href={url}>twitch.tv/{channel}</a>.</p></noscript>
   </div>
   <p class="note" data-for="offline">
-    Not streaming at the moment. The player shows my latest broadcast, and everything else is on <a href={`${url}/videos`}>my Twitch videos page</a>.
+    Not streaming at the moment. Catch my past broadcasts on <a href={`${url}/videos`}>my Twitch videos page</a>.
   </p>
 </section>
 
@@ -81,16 +81,18 @@ const url = `https://www.twitch.tv/${channel}`;
   if (box) {
     const channel = box.dataset.channel!;
     const set = (state: string) => { box.dataset.state = state; };
-    // If the embed script is blocked or slow, say so rather than spin forever
-    const giveUp = window.setTimeout(() => { if (box.dataset.state === 'checking') set('unknown'); }, 12000);
+    // A live answer from the player always wins, even if it arrives after we gave up waiting.
+    // Only a failed script load, or no answer within 45s (slow mobile data), shows "couldn't check".
+    const giveUp = window.setTimeout(() => { if (box.dataset.state === 'checking') set('unknown'); }, 45000);
+    const answer = (state: string) => { window.clearTimeout(giveUp); set(state); };
 
     const s = document.createElement('script');
     s.src = 'https://player.twitch.tv/js/embed/v1.js';
     s.async = true;
-    s.onerror = () => set('unknown');
+    s.onerror = () => answer('unknown');
     s.onload = () => {
       const Twitch = (window as unknown as { Twitch?: TwitchGlobal }).Twitch;
-      if (!Twitch) { set('unknown'); return; }
+      if (!Twitch) { answer('unknown'); return; }
       const player = new Twitch.Player(`twitch-${channel}`, {
         channel,
         parent: [location.hostname],
@@ -99,8 +101,10 @@ const url = `https://www.twitch.tv/${channel}`;
         autoplay: true,
         muted: true,
       });
-      player.addEventListener(Twitch.Player.ONLINE, () => { window.clearTimeout(giveUp); set('live'); });
-      player.addEventListener(Twitch.Player.OFFLINE, () => { window.clearTimeout(giveUp); set('offline'); });
+      player.addEventListener(Twitch.Player.ONLINE, () => answer('live'));
+      // In channel mode the player only plays when the channel is live
+      player.addEventListener(Twitch.Player.PLAYING, () => answer('live'));
+      player.addEventListener(Twitch.Player.OFFLINE, () => answer('offline'));
     };
     document.head.append(s);
   }
