@@ -5,7 +5,7 @@ export const youtube = {
   handle: 'thewindpacer',
   url: 'https://www.youtube.com/@thewindpacer',
   // Filled in once known; otherwise looked up from the channel page at build time.
-  channelId: '' as string,
+  channelId: 'UCjk5Y9DWmKg8G9C0kxpMpaA' as string,
 };
 
 export interface Video { id: string; title: string; published: string; thumb: string; url: string }
