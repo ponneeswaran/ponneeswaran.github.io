@@ -109,33 +109,32 @@
 
       <!-- Controller (its origin is the middle of its top edge) -->
       <g data-pad>
+        <!-- Back of the two holding hands (sleeves and palms), hidden behind the controller -->
+        <g data-grip-r-back visibility="hidden">
+          <g transform="translate(50 44) rotate(-32)">
+            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
+            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
+          </g>
+          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        </g>
+        <g data-grip-l-back visibility="hidden"><g transform="scale(-1 1)">
+          <g transform="translate(50 44) rotate(-32)">
+            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
+            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
+          </g>
+          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        </g></g>
         <rect x="-44" y="0" width="88" height="38" rx="7" fill="#d4d1cb" />
         <rect x="-40" y="4" width="80" height="30" rx="5" fill="#2b2a28" />
         <path d="M-30 15h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="#111" />
         <rect x="-6" y="19" width="8" height="3" rx="1.5" fill="#777" /><rect x="5" y="19" width="8" height="3" rx="1.5" fill="#777" />
         <circle cx="22" cy="21" r="4.6" fill="#d4351c" /><circle cx="34" cy="21" r="4.6" fill="#d4351c" />
-        <!-- Two hands holding the controller at the end: the right one grabs it, the left one joins -->
+        <!-- Thumbs of the two holding hands, on the D-pad and the buttons -->
         <g data-grip-r visibility="hidden">
-          <g transform="translate(50 44) rotate(-32)">
-            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
-            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
-          </g>
-          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M22 32 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M23 39 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M26 46 h10 a3.6 3.6 0 0 1 0 7.2 h-10 a3.6 3.6 0 0 1 0 -7.2 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
           <path d="M50 24 C 44 16 38 14 33 16 a4.6 4.6 0 0 0 1 9 C 40 25 44 28 48 30 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
           <ellipse cx="34.5" cy="20.2" rx="2.6" ry="3.2" fill="#e9c3a6" />
         </g>
         <g data-grip-l visibility="hidden"><g transform="scale(-1 1)"><g data-grip-l-inner >
-          <g transform="translate(50 44) rotate(-32)">
-            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
-            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
-          </g>
-          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M22 32 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M23 39 h12 a4 4 0 0 1 0 8 h-12 a4 4 0 0 1 0 -8 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
-          <path d="M26 46 h10 a3.6 3.6 0 0 1 0 7.2 h-10 a3.6 3.6 0 0 1 0 -7.2 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
           <path d="M50 24 C 44 16 38 14 33 16 a4.6 4.6 0 0 0 1 9 C 40 25 44 28 48 30 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
           <ellipse cx="34.5" cy="20.2" rx="2.6" ry="3.2" fill="#e9c3a6" />
         </g></g></g>
@@ -210,6 +209,8 @@
     const pad = $<SVGGElement>('[data-pad]');
     const gripR = $<SVGGElement>('[data-grip-r]');
     const gripL = $<SVGGElement>('[data-grip-l]');
+    const gripRBack = $<SVGGElement>('[data-grip-r-back]');
+    const gripLBack = $<SVGGElement>('[data-grip-l-back]');
     const cord = $<SVGPathElement>('[data-cord]');
     const screen = $<SVGGElement>('[data-screen]');
     const flash = $<SVGRectElement>('[data-flash]');
@@ -271,9 +272,9 @@
       // One pointing hand does the setup; at the controller it becomes two hands holding it
       const holding = t >= T_GRAB;
       hand.setAttribute('visibility', holding ? 'hidden' : 'visible');
-      gripR.setAttribute('visibility', holding ? 'visible' : 'hidden');
-      gripL.setAttribute('visibility', t >= 6550 ? 'visible' : 'hidden');
-      place(gripL, sample(TRACKS.left, t));
+      for (const g of [gripR, gripRBack]) g.setAttribute('visibility', holding ? 'visible' : 'hidden');
+      const left = sample(TRACKS.left, t);
+      for (const g of [gripL, gripLBack]) { g.setAttribute('visibility', t >= 6550 ? 'visible' : 'hidden'); place(g, left); }
       place(hand, sample(TRACKS.hand, t));
       const p = sample(TRACKS.plug, t);
       place(plug, t > T_PLUGGED ? { x: PORT[0], y: PORT[1], r: 0, s: 1 } : p);
