@@ -1,8 +1,8 @@
 ---
 // EXPERIMENT: an intro for /coins. Gold, silver, copper and iron coins rain
 // down in the dark, the lights come up on a round bank-vault door, and
-// tapping the door spins its wheel, pulls the locking bolts, swings the door
-// open and flies through the doorway into the coin hall.
+// then, with no tap needed, the wheel spins, the locking bolts pull, the door
+// swings open and the camera flies through the doorway into the coin hall.
 //
 // Plays every time the page opens, except with reduced motion. ?intro forces it.
 // Self-contained: delete this file and its one line in pages/coins/index.astro
@@ -140,7 +140,6 @@ const spokes = [0, 72, 144, 216, 288];
     </div>
   </div>
 
-  <p class="hint" data-hint>Tap the vault door to open it</p>
   <button type="button" class="skip" data-skip>Skip ›</button>
 </div>
 
@@ -172,7 +171,6 @@ const spokes = [0, 72, 144, 216, 288];
     const wheel = el.querySelector<SVGElement>('[data-wheel]')!;
     const bolts = el.querySelector<SVGElement>('[data-bolts]')!;
     const coinEls = [...el.querySelectorAll<HTMLElement>('[data-coin]')];
-    const hint = el.querySelector<HTMLElement>('[data-hint]')!;
     const skip = el.querySelector<HTMLButtonElement>('[data-skip]')!;
 
     const vw = innerWidth, vh = innerHeight;
@@ -208,14 +206,10 @@ const spokes = [0, 72, 144, 216, 288];
 
     let opening = false, finished = false;
     const READY_AT = LIGHTS_AT + LIGHTS_TIME;
-    const timer = setTimeout(() => {
-      if (opening || finished) return;
-      el.classList.add('is-ready');
-      door.tabIndex = 0;
-      door.focus({ preventScroll: true });
-    }, READY_AT);
+    // A short beat with the door lit, then it opens on its own.
+    const timer = setTimeout(open, READY_AT + 350);
 
-    // 3. Tap: spin the wheel, pull the bolts, swing the door, fly through.
+    // 3. Spin the wheel, pull the bolts, swing the door, fly through.
     function open() {
       if (opening || finished) return;
       opening = true;
@@ -270,7 +264,6 @@ const spokes = [0, 72, 144, 216, 288];
     addEventListener('keydown', (e) => {
       if (finished) return;
       if (e.key === 'Escape') skipIntro();
-      if ((e.key === 'Enter' || e.key === ' ') && !opening && document.activeElement !== door) { e.preventDefault(); open(); }
     });
     // Rotating the phone mid-intro would leave the coins misplaced; just show the hall.
     addEventListener('resize', () => { if (!opening && Math.abs(innerWidth - vw) > 40) skipIntro(); });
@@ -368,13 +361,6 @@ const spokes = [0, 72, 144, 216, 288];
     color: #34373a; text-shadow: 0 1px 0 #a9adb0;
   }
 
-  .hint {
-    position: absolute; left: 50%; bottom: max(var(--space-6), env(safe-area-inset-bottom)); transform: translate(-50%, 8px);
-    margin: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
-    background: rgb(10 12 14 / 0.75); color: #f3ead2; font-size: var(--text-sm); white-space: nowrap;
-    opacity: 0; transition: opacity 400ms var(--ease), transform 400ms var(--ease); pointer-events: none;
-  }
-  .is-ready .hint { opacity: 1; transform: translate(-50%, 0); }
 
   .skip {
     all: unset; position: absolute; top: max(var(--space-3), env(safe-area-inset-top)); right: max(var(--space-3), env(safe-area-inset-right));

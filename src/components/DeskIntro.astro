@@ -1,8 +1,8 @@
 ---
 // EXPERIMENT: an intro for /sketches. A flurry of paper sweeps diagonally
 // across the screen; behind it the "camera" pans across an artist's desk,
-// zooms in on the sketchbook in the middle, and waits for a tap. Tapping
-// the book fades straight into the real sketchbook below.
+// zooms in on the sketchbook in the middle, holds for a beat, then (no tap
+// needed) pushes in and fades straight into the real sketchbook below.
 //
 // Plays every time the page opens, except with reduced motion or a ?p=
 // deep link to a page of the book. ?intro forces it.
@@ -221,7 +221,6 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
     ))}
   </div>
 
-  <p class="hint" data-hint>Tap the sketchbook to open it</p>
   <button type="button" class="skip" data-skip>Skip ›</button>
 </div>
 
@@ -252,7 +251,6 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
     const panel = el.querySelector<HTMLElement>('[data-panel]')!;
     const papers = [...el.querySelectorAll<HTMLElement>('[data-paper]')];
     const book = el.querySelector<HTMLButtonElement>('[data-desk-book]')!;
-    const hint = el.querySelector<HTMLElement>('[data-hint]')!;
     const skip = el.querySelector<HTMLButtonElement>('[data-skip]')!;
 
     const DW = 1600, DH = 1000;
@@ -339,9 +337,8 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
     function ready() {
       if (finished) return;
       sweep.remove();
-      el.classList.add('is-ready');
-      book.tabIndex = 0;
-      book.focus({ preventScroll: true });
+      // Hold on the book for a beat, then open it on its own.
+      setTimeout(() => finish(true), 350);
     }
 
     // Fade into the real page.
@@ -371,7 +368,6 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
     addEventListener('keydown', (e) => {
       if (finished) return;
       if (e.key === 'Escape') finish(false);
-      if ((e.key === 'Enter' || e.key === ' ') && el.classList.contains('is-ready')) { e.preventDefault(); finish(true); }
     });
     // Rotating the phone mid-intro would leave the shots misframed; just go to the book.
     addEventListener('resize', () => { if (Math.abs(innerWidth - vw) > 40) finish(false); });
@@ -430,13 +426,6 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
   .paper.grid { background: radial-gradient(circle, rgb(80 80 80 / 0.28) 1px, transparent 1.5px) 0 0 / 7px 7px, #fbf8f1; }
   .paper.art img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; }
 
-  .hint {
-    position: absolute; left: 50%; bottom: max(var(--space-6), env(safe-area-inset-bottom)); transform: translate(-50%, 8px);
-    margin: 0; padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
-    background: rgb(20 14 8 / 0.72); color: #f6efe4; font-size: var(--text-sm); white-space: nowrap;
-    opacity: 0; transition: opacity 400ms var(--ease), transform 400ms var(--ease); pointer-events: none;
-  }
-  .is-ready .hint { opacity: 1; transform: translate(-50%, 0); }
 
   .skip {
     all: unset; position: absolute; top: max(var(--space-3), env(safe-area-inset-top)); right: max(var(--space-3), env(safe-area-inset-right));
