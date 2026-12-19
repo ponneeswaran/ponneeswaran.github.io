@@ -13,8 +13,8 @@ export const nav = [
   { href: '/about/', label: 'About' },
 ] as const;
 
-// YouTube and Numista are added once their profile links are confirmed.
 export const social = [
   { href: 'https://www.twitch.tv/kongucholan', label: 'Twitch' },
+  { href: 'https://www.youtube.com/@thewindpacer', label: 'YouTube' },
   { href: 'https://github.com/ponneeswaran', label: 'GitHub' },
 ] as const;

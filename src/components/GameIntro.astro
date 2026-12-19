@@ -1,0 +1,381 @@
+---
+// An intro for /streams. A hand plugs a controller into a retro games
+// console, pushes in a cartridge, switches on the console and the TV, picks
+// the controller up, and the camera dives into the glowing TV screen, which
+// opens onto the Streams page. It plays on its own: no tap is needed.
+//
+// Plays every time the page opens, except with reduced motion. ?intro forces it.
+// Self-contained: delete this file and its one line in pages/streams.astro to drop it.
+//
+// The art is one SVG; the wall and table run past its box so it fills any screen. Everything moves from one
+// requestAnimationFrame timeline (see TRACKS in the script), so the hand, the
+// plug, the cartridge, the controller and its cord always stay together.
+---
+<div class="game-intro" data-game-intro aria-hidden="true">
+  <div class="stage" data-stage>
+    <svg class="art" viewBox="48 118 330 480" preserveAspectRatio="xMidYMid meet" data-art>
+      <defs>
+        <linearGradient id="gi-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1d1b2e" /><stop offset="1" stop-color="#2b2638" />
+        </linearGradient>
+        <linearGradient id="gi-table" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6b4227" /><stop offset="0.25" stop-color="#3d2414" /><stop offset="1" stop-color="#24150b" />
+        </linearGradient>
+        <linearGradient id="gi-tv" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d9d1c3" /><stop offset="1" stop-color="#9c9384" />
+        </linearGradient>
+        <linearGradient id="gi-console" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d4d1cb" /><stop offset="1" stop-color="#a9a59e" />
+        </linearGradient>
+        <radialGradient id="gi-glass" cx="0.4" cy="0.35" r="0.8">
+          <stop offset="0" stop-color="#2f3a3c" /><stop offset="1" stop-color="#0c1012" />
+        </radialGradient>
+        <radialGradient id="gi-glow" cx="0.5" cy="0.4" r="0.6">
+          <stop offset="0" stop-color="#7fb8ff" stop-opacity="0.35" /><stop offset="1" stop-color="#7fb8ff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="gi-sleeve" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7a3d16" /><stop offset="0.5" stop-color="#9a4f12" /><stop offset="1" stop-color="#6a3410" />
+        </linearGradient>
+        <pattern id="gi-scan" width="4" height="3" patternUnits="userSpaceOnUse">
+          <rect width="4" height="1" fill="#000" opacity="0.28" />
+        </pattern>
+        <!-- Everywhere except the inside of the slot: hides the part of the cartridge pushed into it -->
+        <clipPath id="gi-slot"><path d="M-200 -200 H600 V800 H-200 Z M150 433 H250 V560 H150 Z" clip-rule="evenodd" /></clipPath>
+        <clipPath id="gi-screen"><rect x="100" y="172" width="170" height="182" rx="22" /></clipPath>
+      </defs>
+
+      <!-- Room -->
+      <rect x="-800" y="-900" width="2000" height="1300" fill="url(#gi-wall)" />
+      <rect x="-200" y="0" width="800" height="600" fill="url(#gi-glow)" opacity="0" data-glow />
+      <rect x="-800" y="378" width="2000" height="1000" fill="url(#gi-table)" />
+      <rect x="-800" y="378" width="2000" height="5" fill="#8a5a38" />
+
+      <!-- TV cable down to the back of the console -->
+      <path d="M200 375 C 200 400, 230 410, 236 430" fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round" />
+
+      <!-- CRT TV -->
+      <g>
+        <rect x="140" y="368" width="120" height="12" rx="3" fill="#6f685c" />
+        <rect x="80" y="150" width="240" height="225" rx="18" fill="url(#gi-tv)" />
+        <rect x="80" y="150" width="240" height="225" rx="18" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5" />
+        <rect x="94" y="164" width="182" height="198" rx="26" fill="#3b3833" />
+        <rect x="100" y="172" width="170" height="182" rx="22" fill="url(#gi-glass)" data-glass />
+        <g clip-path="url(#gi-screen)">
+          <!-- Screen content, shown once the TV is on -->
+          <g data-screen opacity="0">
+            <rect x="100" y="172" width="170" height="182" fill="#14123a" />
+            <!-- Pixel hills and a little pixel hero -->
+            <path d="M100 330 L130 300 L150 318 L182 284 L214 316 L236 296 L270 326 L270 354 L100 354 Z" fill="#2f7a4a" />
+            <rect x="100" y="334" width="170" height="20" fill="#6b4a2a" />
+            <g fill="#e8a368" data-hero>
+              <rect x="178" y="314" width="12" height="4" /><rect x="176" y="318" width="16" height="10" fill="#d4351c" />
+              <rect x="180" y="310" width="8" height="5" fill="#f2c9a0" /><rect x="176" y="328" width="5" height="6" fill="#2b2a6b" /><rect x="187" y="328" width="5" height="6" fill="#2b2a6b" />
+            </g>
+            <text x="185" y="214" text-anchor="middle" class="px px-title">KONGUCHOLAN</text>
+            <text x="185" y="234" text-anchor="middle" class="px px-sub">GAME STREAMS</text>
+            <text x="185" y="268" text-anchor="middle" class="px px-cta" data-press>PRESS START</text>
+            <text x="185" y="268" text-anchor="middle" class="px px-cta" data-ready opacity="0">PLAYER 1 READY</text>
+            <rect x="100" y="172" width="170" height="182" fill="url(#gi-scan)" />
+          </g>
+          <!-- The bright line a CRT draws as it warms up -->
+          <rect x="100" y="262" width="170" height="2" fill="#f4fbff" opacity="0" data-flash />
+          <path d="M112 186 Q 150 176 200 182" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <!-- Side panel: knobs, power light and button -->
+        <circle cx="298" cy="200" r="9" fill="#6f685c" /><circle cx="298" cy="200" r="6" fill="#8b8477" />
+        <circle cx="298" cy="236" r="9" fill="#6f685c" /><circle cx="298" cy="236" r="6" fill="#8b8477" />
+        <rect x="290" y="262" width="16" height="2" fill="#6f685c" /><rect x="290" y="268" width="16" height="2" fill="#6f685c" /><rect x="290" y="274" width="16" height="2" fill="#6f685c" />
+        <circle cx="298" cy="306" r="3" fill="#3a1410" data-tv-led />
+        <rect x="287" y="322" width="22" height="12" rx="3" fill="#5a544a" data-tv-btn />
+      </g>
+
+      <!-- Console -->
+      <g>
+        <path d="M128 425 L272 425 L282 440 L118 440 Z" fill="#e4e1db" />
+        <rect x="158" y="428" width="84" height="7" rx="2" fill="#151515" />
+        <rect x="118" y="440" width="164" height="62" rx="4" fill="url(#gi-console)" />
+        <rect x="118" y="478" width="164" height="24" rx="3" fill="#3c3a38" />
+        <rect x="134" y="452" width="30" height="8" rx="2" fill="#8c8780" />
+        <rect x="136" y="482" width="22" height="12" rx="3" fill="#a9a59e" data-power />
+        <circle cx="172" cy="488" r="2.6" fill="#3a1410" data-led />
+        <rect x="240" y="483" width="22" height="11" rx="2" fill="#151515" />
+        <rect x="244" y="486" width="14" height="5" rx="1" fill="#2b2b2b" />
+        <text x="250" y="474" text-anchor="middle" class="tiny">1</text>
+        <rect x="118" y="502" width="164" height="5" rx="2" fill="#000" opacity="0.3" />
+      </g>
+
+      <!-- Controller cord: redrawn every frame from the controller to the plug -->
+      <path fill="none" stroke="#1b1b1b" stroke-width="3.2" stroke-linecap="round" data-cord />
+
+      <!-- Controller (its origin is the middle of its top edge) -->
+      <g data-pad>
+        <!-- Back of the two holding hands (sleeves and palms), hidden behind the controller -->
+        <g data-grip-r-back visibility="hidden">
+          <g transform="translate(50 44) rotate(-32)">
+            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
+            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
+          </g>
+          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        </g>
+        <g data-grip-l-back visibility="hidden"><g transform="scale(-1 1)">
+          <g transform="translate(50 44) rotate(-32)">
+            <rect x="-18" y="6" width="38" height="700" rx="12" fill="url(#gi-sleeve)" />
+            <rect x="-20" y="2" width="42" height="12" rx="6" fill="#e8a368" />
+          </g>
+          <path d="M33 12 Q 46 4 56 14 Q 62 30 56 46 Q 48 56 36 52 Q 30 40 33 12 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        </g></g>
+        <rect x="-44" y="0" width="88" height="38" rx="7" fill="#d4d1cb" />
+        <rect x="-40" y="4" width="80" height="30" rx="5" fill="#2b2a28" />
+        <path d="M-30 15h6v-6h6v6h6v6h-6v6h-6v-6h-6z" fill="#111" />
+        <rect x="-6" y="19" width="8" height="3" rx="1.5" fill="#777" /><rect x="5" y="19" width="8" height="3" rx="1.5" fill="#777" />
+        <circle cx="22" cy="21" r="4.6" fill="#d4351c" /><circle cx="34" cy="21" r="4.6" fill="#d4351c" />
+        <!-- Thumbs of the two holding hands, on the D-pad and the buttons -->
+        <g data-grip-r visibility="hidden">
+          <path d="M50 24 C 44 16 38 14 33 16 a4.6 4.6 0 0 0 1 9 C 40 25 44 28 48 30 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <ellipse cx="34.5" cy="20.2" rx="2.6" ry="3.2" fill="#e9c3a6" />
+        </g>
+        <g data-grip-l visibility="hidden"><g transform="scale(-1 1)"><g data-grip-l-inner >
+          <path d="M50 24 C 44 16 38 14 33 16 a4.6 4.6 0 0 0 1 9 C 40 25 44 28 48 30 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+          <ellipse cx="34.5" cy="20.2" rx="2.6" ry="3.2" fill="#e9c3a6" />
+        </g></g></g>
+      </g>
+
+      <!-- Plug at the far end of the cord (origin = its tip) -->
+      <g data-plug>
+        <rect x="-6" y="-2" width="12" height="10" rx="2" fill="#2b2b2b" />
+        <rect x="-4" y="-5" width="8" height="4" fill="#8c8780" />
+      </g>
+
+      <!-- Cartridge (origin = middle of its top edge), clipped where it enters the slot -->
+      <g clip-path="url(#gi-slot)">
+        <g data-cart>
+          <rect x="-40" y="0" width="80" height="66" rx="3" fill="#8c8780" />
+          <rect x="-40" y="0" width="80" height="8" rx="3" fill="#6f6b65" />
+          <rect x="-30" y="14" width="60" height="38" rx="2" fill="#e8a368" />
+          <rect x="-30" y="14" width="60" height="12" rx="2" fill="#9a4f12" />
+          <text x="0" y="23.5" text-anchor="middle" class="tiny tiny-light">GAME</text>
+          <path d="M-18 46 L-8 34 L0 42 L10 30 L20 46 Z" fill="#2f7a4a" />
+        </g>
+      </g>
+
+      <!-- Pointing hand and sleeve (origin = the index fingertip). Seen from the back, fingers up. -->
+      <g data-hand>
+        <rect x="-13" y="76" width="46" height="700" rx="14" fill="url(#gi-sleeve)" />
+        <rect x="-15" y="72" width="50" height="14" rx="7" fill="#e8a368" />
+        <path d="M-9 80 C -12 64 -12 46 -8 32 Q 4 24 30 30 Q 33 48 29 62 Q 27 72 25 80 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M23.5 30 a3.8 3.8 0 0 1 7.6 0 v8 a3.8 3.8 0 0 1 -7.6 0 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M15 27 a4.3 4.3 0 0 1 8.6 0 v10 a4.3 4.3 0 0 1 -8.6 0 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M5.8 25 a4.6 4.6 0 0 1 9.2 0 v11 a4.6 4.6 0 0 1 -9.2 0 Z" fill="#b57a52" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M-5 32 V5 a5 5 0 0 1 10 0 V32 Z" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <rect x="-3.2" y="1.6" width="6.4" height="7.5" rx="3.2" fill="#e9c3a6" />
+        <path d="M-3 15 q3 1.4 6 0 M-3 23 q3 1.4 6 0" fill="none" stroke="#6e4228" stroke-width="0.8" opacity="0.6" />
+        <path d="M-2 66 C -17 60 -19 44 -13 32 Q -10 27 -6 30 Q -4 34 -7 40 C -9 48 -6 54 2 58" fill="#c68a62" stroke="#6e4228" stroke-width="1.3" stroke-linejoin="round" />
+        <path d="M2 44 q8 -3 18 0 M4 52 q8 -2 16 1" fill="none" stroke="#6e4228" stroke-width="0.8" opacity="0.35" />
+      </g>
+    </svg>
+  </div>
+  <div class="dark" data-dark></div>
+  <button type="button" class="skip" data-skip>Skip ›</button>
+</div>
+
+<!-- Decide before first paint, so the page never flashes underneath. -->
+<script is:inline>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has('intro') || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.dataset.gamePlay = 'play';
+        if (history.scrollRestoration) history.scrollRestoration = 'manual';
+        scrollTo(0, 0);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  const root = document.documentElement;
+  const el = document.querySelector<HTMLElement>('[data-game-intro]')!;
+
+  if (root.dataset.gamePlay !== 'play') {
+    el.remove();
+  } else {
+    const $ = <T extends Element>(s: string) => el.querySelector<T>(s)!;
+    const stage = $<HTMLElement>('[data-stage]');
+    const glass = $<SVGRectElement>('[data-glass]');
+    const dark = $<HTMLElement>('[data-dark]');
+    const hand = $<SVGGElement>('[data-hand]');
+    const plug = $<SVGGElement>('[data-plug]');
+    const cart = $<SVGGElement>('[data-cart]');
+    const pad = $<SVGGElement>('[data-pad]');
+    const gripR = $<SVGGElement>('[data-grip-r]');
+    const gripL = $<SVGGElement>('[data-grip-l]');
+    const gripRBack = $<SVGGElement>('[data-grip-r-back]');
+    const gripLBack = $<SVGGElement>('[data-grip-l-back]');
+    const cord = $<SVGPathElement>('[data-cord]');
+    const screen = $<SVGGElement>('[data-screen]');
+    const flash = $<SVGRectElement>('[data-flash]');
+    const glow = $<SVGRectElement>('[data-glow]');
+    const press = $<SVGTextElement>('[data-press]');
+    const ready = $<SVGTextElement>('[data-ready]');
+    const hero = $<SVGGElement>('[data-hero]');
+    const led = $<SVGCircleElement>('[data-led]');
+    const tvLed = $<SVGCircleElement>('[data-tv-led]');
+    const power = $<SVGRectElement>('[data-power]');
+    const tvBtn = $<SVGRectElement>('[data-tv-btn]');
+    const skip = $<HTMLButtonElement>('[data-skip]');
+
+    // Keyframes: [time ms, x, y, rotate deg, scale]. Between keys the motion eases in and out.
+    type Key = [number, number, number, number?, number?];
+    const PORT: [number, number] = [251, 489];
+    const TRACKS: Record<'hand' | 'plug' | 'cart' | 'pad' | 'left', Key[]> = {
+      hand: [
+        [0, 440, 760, -22], [900, 304, 532, -22], [1050, 304, 532, -22],      // reach for the plug
+        [1800, 251, 489, -14], [1950, 251, 493, -14], [2100, 254, 496, -14],  // push it into port 1
+        [2550, 820, 520, -20],                                                // away, off the right (wide screens too)
+        [3250, 200, 366, -8], [3400, 200, 366, -8],                           // back with the cartridge
+        [3850, 200, 402, -8], [4000, 202, 396, -8],                           // push it into the slot
+        [4500, 147, 482, -16], [4620, 147, 486, -16], [4750, 147, 480, -16],  // console power
+        [5350, 298, 324, -10], [5470, 298, 329, -10], [5600, 298, 322, -10],  // TV power
+        [6350, 362, 560, -18],                                                // reach the controller's right end
+      ],
+      plug: [[0, 306, 534], [1050, 304, 532], [1800, 251, 489], [1950, 251, 493]],
+      cart: [[0, 820, 520, -20], [2550, 820, 520, -20], [3250, 200, 366, -8], [3400, 200, 366, 0], [3850, 200, 402, 0]],
+      pad: [[0, 330, 552, 0, 1], [6500, 330, 552, 0, 1], [7250, 200, 520, 0, 1.35]],
+      // The left hand, in the controller's own units, rising from below to grip its left end
+      left: [[0, -110, 260], [6550, -110, 260], [7250, 0, 0]],
+    };
+    // While the hand carries something, that thing follows the hand exactly.
+    const T_GRAB = 6350, T_PLUGGED = 1950, T_CART_ON = 3850, T_CONSOLE = 4620, T_TV = 5470, T_READY = 7250;
+    const ZOOM_AT = 7700, ZOOM = 1150, FADE = 380;
+    const END = ZOOM_AT + ZOOM;
+
+    const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+    const sample = (keys: Key[], t: number) => {
+      let a = keys[0], b = keys[keys.length - 1];
+      if (t <= a[0]) b = a;
+      else for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) { a = keys[i - 1]; b = keys[i]; break; }
+      const p = b[0] === a[0] ? 1 : ease(Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0]))));
+      const l = (i: number, d: number) => (a[i] ?? d) + ((b[i] ?? d) - (a[i] ?? d)) * (t >= keys[keys.length - 1][0] ? 1 : p);
+      return { x: l(1, 0), y: l(2, 0), r: l(3, 0), s: l(4, 1) };
+    };
+    const place = (g: SVGGElement, v: { x: number; y: number; r: number; s: number }) =>
+      g.setAttribute('transform', `translate(${v.x.toFixed(2)} ${v.y.toFixed(2)}) rotate(${v.r.toFixed(2)}) scale(${v.s.toFixed(3)})`);
+    const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
+    let start = 0, raf = 0, finished = false, zoomFrom: { cx: number; cy: number; k: number } | null = null;
+
+    function frame(now: number) {
+      if (finished) return;
+      if (!start) start = now;
+      const t = now - start;
+
+      // One pointing hand does the setup; at the controller it becomes two hands holding it
+      const holding = t >= T_GRAB;
+      hand.setAttribute('visibility', holding ? 'hidden' : 'visible');
+      for (const g of [gripR, gripRBack]) g.setAttribute('visibility', holding ? 'visible' : 'hidden');
+      const left = sample(TRACKS.left, t);
+      for (const g of [gripL, gripLBack]) { g.setAttribute('visibility', t >= 6550 ? 'visible' : 'hidden'); place(g, left); }
+      place(hand, sample(TRACKS.hand, t));
+      const p = sample(TRACKS.plug, t);
+      place(plug, t > T_PLUGGED ? { x: PORT[0], y: PORT[1], r: 0, s: 1 } : p);
+      place(cart, sample(TRACKS.cart, t));
+      const c = sample(TRACKS.pad, t);
+      place(pad, c);
+
+      // Cord: from the left of the controller's top edge to the plug, sagging between
+      const rad = (c.r * Math.PI) / 180;
+      const sx = c.x + Math.cos(rad) * -30 * c.s, sy = c.y + Math.sin(rad) * -30 * c.s;
+      const px = t > T_PLUGGED ? PORT[0] : p.x, py = (t > T_PLUGGED ? PORT[1] : p.y) + 8;
+      const sag = Math.max(18, Math.hypot(px - sx, py - sy) * 0.45);
+      cord.setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx - 10).toFixed(1)} ${(sy + sag).toFixed(1)}, ${px.toFixed(1)} ${(py + sag).toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)}`);
+
+      // Power lights and buttons
+      led.setAttribute('fill', t > T_CONSOLE ? '#ff4b3a' : '#3a1410');
+      power.setAttribute('fill', t > T_CONSOLE - 60 && t < T_CONSOLE + 120 ? '#8c8780' : '#a9a59e');
+      tvLed.setAttribute('fill', t > T_TV ? '#7dff9a' : '#3a1410');
+      tvBtn.setAttribute('fill', t > T_TV - 60 && t < T_TV + 120 ? '#3e3a33' : '#5a544a');
+
+      // CRT warm-up: a bright line opens into the picture
+      const on = t - T_TV;
+      if (on > 0) {
+        const open = clamp01(on / 260);
+        const hgt = 2 + open * 180;
+        flash.setAttribute('y', String(263 - hgt / 2));
+        flash.setAttribute('height', String(hgt));
+        flash.setAttribute('opacity', String(on < 260 ? 1 : 1 - clamp01((on - 260) / 300)));
+        screen.setAttribute('opacity', String(clamp01((on - 180) / 300)));
+        glow.setAttribute('opacity', String(clamp01(on / 500)));
+      }
+      // "PRESS START" blinks until the controller is in hand
+      const isReady = t > T_READY;
+      press.setAttribute('opacity', !isReady && Math.floor(t / 420) % 2 === 0 ? '1' : '0');
+      ready.setAttribute('opacity', isReady ? '1' : '0');
+      hero.setAttribute('transform', isReady ? `translate(0 ${-Math.abs(Math.sin((t - T_READY) / 140)) * 10})` : '');
+
+      // Fade in from black at the start
+      dark.style.opacity = String(1 - clamp01(t / 500));
+
+      // Camera dives into the TV screen until it fills the view, then the page shows through
+      if (t > ZOOM_AT) {
+        if (!zoomFrom) {
+          const g = glass.getBoundingClientRect();
+          const cx = g.left + g.width / 2, cy = g.top + g.height / 2;
+          const k = Math.max(innerWidth / g.width, innerHeight / g.height) * 1.25;
+          zoomFrom = { cx, cy, k };
+          stage.style.transformOrigin = `${cx}px ${cy}px`;
+        }
+        const z = clamp01((t - ZOOM_AT) / ZOOM);
+        const zz = z * z * z;
+        stage.style.transform = `scale(${1 + (zoomFrom.k - 1) * zz})`;
+        el.style.opacity = String(1 - clamp01((t - (END - FADE)) / FADE));
+      }
+
+      if (t >= END) { done(); return; }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function done() {
+      finished = true;
+      cancelAnimationFrame(raf);
+      el.remove();
+      delete root.dataset.gamePlay;
+    }
+    function skipIntro() {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(raf);
+      el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }).onfinish = done;
+    }
+
+    skip.addEventListener('click', skipIntro);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') skipIntro(); });
+    raf = requestAnimationFrame(frame);
+  }
+</script>
+
+<style>
+  .game-intro { display: none; }
+  :global(html[data-game-play="play"]) { overflow: hidden; }
+  :global(html[data-game-play="play"]) .game-intro {
+    display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+    background: #1d1b2e; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .stage { position: absolute; inset: 0; will-change: transform; }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .dark { position: absolute; inset: 0; background: #07070c; pointer-events: none; }
+
+  .px { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.06em; }
+  .px-title { font-size: 15px; fill: #e8a368; }
+  .px-sub { font-size: 8px; fill: #b9b4ff; letter-spacing: 0.2em; }
+  .px-cta { font-size: 10px; fill: #fff; }
+  .tiny { font-family: var(--font-sans); font-size: 7px; font-weight: 700; fill: #d4d1cb; }
+  .tiny-light { fill: #fff3e6; font-size: 7.5px; letter-spacing: 0.12em; }
+
+  .skip {
+    all: unset; position: absolute; top: max(var(--space-3), env(safe-area-inset-top)); right: max(var(--space-3), env(safe-area-inset-right));
+    min-height: var(--tap); padding: 0 var(--space-4); display: inline-flex; align-items: center; cursor: pointer;
+    border-radius: var(--radius-full); background: rgb(10 10 20 / 0.6); color: #f3ead2;
+    font-size: var(--text-sm); font-weight: var(--weight-medium); z-index: 2;
+  }
+  .skip:focus-visible { outline: 2px solid #e8a368; outline-offset: 2px; }
+</style>

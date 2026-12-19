@@ -1,0 +1,111 @@
+---
+// The Twitch player for one channel, with a status pill above it that turns red when the channel is live.
+// Live status comes from the embed's own ONLINE / OFFLINE events, so no API key is needed.
+// The embed's "parent" is the page's own host name, which covers ponneeswaran.github.io,
+// the Cloudflare preview hosts (*-ponneeswaran-github-io.pnatara8.workers.dev) and localhost.
+interface Props { channel: string }
+const { channel } = Astro.props;
+const url = `https://www.twitch.tv/${channel}`;
+---
+<section class="twitch" data-channel={channel} data-state="checking" aria-label="Twitch stream">
+  <div class="bar">
+    <p class="status" role="status" aria-live="polite">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="label" data-for="checking">Checking if I'm live…</span>
+      <span class="label" data-for="live">Live now</span>
+      <span class="label" data-for="offline">Offline right now</span>
+      <span class="label" data-for="unknown">Couldn't check live status</span>
+    </p>
+    <a class="follow" href={url} rel="me">Open on Twitch</a>
+  </div>
+  <div class="frame">
+    <div class="player" id={`twitch-${channel}`}></div>
+    <noscript><p class="fallback">Watch at <a href={url}>twitch.tv/{channel}</a>.</p></noscript>
+  </div>
+  <p class="note" data-for="offline">
+    Not streaming at the moment. Catch my past broadcasts on <a href={`${url}/videos`}>my Twitch videos page</a>.
+  </p>
+</section>
+
+<style>
+  .twitch { display: grid; gap: var(--space-4); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .status {
+    display: inline-flex; align-items: center; gap: var(--space-2); margin: 0;
+    min-height: var(--tap); padding: 0 var(--space-4);
+    border: 1px solid var(--border); border-radius: var(--radius-full);
+    background: var(--surface); font-weight: var(--weight-medium); font-size: var(--text-sm);
+  }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--text-muted); }
+  .label, .note { display: none; }
+  [data-state="checking"] [data-for="checking"],
+  [data-state="live"] [data-for="live"],
+  [data-state="offline"] [data-for="offline"],
+  [data-state="unknown"] [data-for="unknown"] { display: inline; }
+  [data-state="offline"] .note { display: block; }
+
+  /* Live: the one red thing on the page */
+  [data-state="live"] .status { border-color: var(--live); color: var(--live); }
+  [data-state="live"] .dot { background: var(--live); animation: pulse 1.6s var(--ease) infinite; }
+  [data-state="live"] .frame { border-color: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent), var(--shadow); }
+  @keyframes pulse {
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); }
+    to { box-shadow: 0 0 0 7px color-mix(in srgb, var(--live) 0%, transparent); }
+  }
+
+  .follow {
+    display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4);
+    border-radius: var(--radius-full); background: var(--ink); color: var(--ink-inverse);
+    font-weight: var(--weight-medium); font-size: var(--text-sm); text-decoration: none;
+  }
+  .follow:hover { opacity: 0.88; }
+
+  .frame {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--feature-bg); box-shadow: var(--shadow);
+    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  }
+  .player, .player :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--feature-text); }
+  .fallback a, .note a { color: var(--accent); text-underline-offset: 0.2em; }
+  .note { color: var(--text-muted); max-width: var(--measure); margin: 0; }
+  @media (prefers-reduced-motion: reduce) { [data-state="live"] .dot { animation: none; } }
+</style>
+
+<script>
+  type TwitchPlayer = { addEventListener(event: string, fn: () => void): void };
+  type TwitchGlobal = { Player: (new (el: string, opts: object) => TwitchPlayer) & Record<string, string> };
+
+  const box = document.querySelector<HTMLElement>('.twitch');
+  if (box) {
+    const channel = box.dataset.channel!;
+    const set = (state: string) => { box.dataset.state = state; };
+    // A live answer from the player always wins, even if it arrives after we gave up waiting.
+    // Only a failed script load, or no answer within 45s (slow mobile data), shows "couldn't check".
+    const giveUp = window.setTimeout(() => { if (box.dataset.state === 'checking') set('unknown'); }, 45000);
+    const answer = (state: string) => { window.clearTimeout(giveUp); set(state); };
+
+    const s = document.createElement('script');
+    s.src = 'https://player.twitch.tv/js/embed/v1.js';
+    s.async = true;
+    s.onerror = () => answer('unknown');
+    s.onload = () => {
+      const Twitch = (window as unknown as { Twitch?: TwitchGlobal }).Twitch;
+      if (!Twitch) { answer('unknown'); return; }
+      const player = new Twitch.Player(`twitch-${channel}`, {
+        channel,
+        parent: [location.hostname],
+        width: '100%',
+        height: '100%',
+        autoplay: true,
+        muted: true,
+      });
+      player.addEventListener(Twitch.Player.ONLINE, () => answer('live'));
+      // In channel mode the player only plays when the channel is live
+      player.addEventListener(Twitch.Player.PLAYING, () => answer('live'));
+      player.addEventListener(Twitch.Player.OFFLINE, () => answer('offline'));
+    };
+    document.head.append(s);
+  }
+</script>
