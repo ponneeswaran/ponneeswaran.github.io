@@ -5,12 +5,13 @@ import EmptyState from '../../components/EmptyState.astro';
 import Cabinet from '../../components/Cabinet.astro';
 import WorldMap from '../../components/WorldMap.astro';
 import VaultIntro from '../../components/VaultIntro.astro'; // experiment: vault door intro
-import { coinData, cabinets } from '../../lib/coins';
+import { coinData, cabinets, photoPool, PHOTO_PREFIX } from '../../lib/coins';
 import { buildMap } from '../../lib/worldmap';
 
 const { stats, coins, updated } = coinData;
 const fmt = (n: number) => n.toLocaleString('en-IN');
 const map = buildMap(coins);
+const { pool, index: poolIndex } = photoPool(coins);
 const halls = cabinets(coins);
 const everything = { name: 'All coins', slug: 'all', coins, pieces: stats.pieces, countries: stats.countries };
 const updatedText = updated
@@ -41,9 +42,10 @@ const updatedText = updated
 
       <h2 class="section-title">Cabinets</h2>
       <div class="hall grid-12">
-        {halls.map((c) => <Cabinet class="md:span-6" cabinet={c} href={`/coins/${c.slug}/`} />)}
-        <Cabinet class="md:span-6" cabinet={everything} href="/coins/all/" label="The whole collection" />
+        {halls.map((c) => <Cabinet class="md:span-6" cabinet={c} href={`/coins/${c.slug}/`} pool={poolIndex} />)}
+        <Cabinet class="md:span-6" cabinet={everything} href="/coins/all/" label="The whole collection" pool={poolIndex} />
       </div>
+      <script is:inline type="application/json" id="coin-pool" set:html={JSON.stringify({ prefix: PHOTO_PREFIX, pool })} />
 
       <p class="note">
         Coin photos and details from <a href="https://en.numista.com/">Numista</a>.
@@ -59,6 +61,45 @@ const updatedText = updated
     const region = (e as CustomEvent<string>).detail;
     location.href = `/coins/all/?region=${encodeURIComponent(region)}`;
   });
+
+  // Each cabinet front shows 5 coins picked at random from that cabinet on every visit.
+  // (Only here in the hall: the display cases inside keep their fixed order.)
+  type Entry = [string, string, 'x' | 'y', number];
+  const poolEl = document.getElementById('coin-pool');
+  if (poolEl) {
+    const { prefix, pool } = JSON.parse(poolEl.textContent || '{}') as { prefix: string; pool: Entry[] };
+    const url = (u: string) => (/^https?:/.test(u) ? u : prefix + u);
+    const img = (src: string, cls = '') => {
+      const el = document.createElement('img');
+      if (cls) el.className = cls;
+      el.src = url(src); el.alt = ''; el.loading = 'lazy'; el.decoding = 'async';
+      return el;
+    };
+    document.querySelectorAll<HTMLElement>('.cabinet[data-pool]').forEach((cab) => {
+      const ids = (cab.dataset.pool || '').split(',').filter(Boolean).map(Number);
+      const slots = cab.querySelectorAll('.slot');
+      if (ids.length <= slots.length) return;
+      // Partial Fisher-Yates: a random 5 with no repeats.
+      for (let i = 0; i < slots.length; i++) {
+        const j = i + Math.floor(Math.random() * (ids.length - i));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      slots.forEach((slot, i) => {
+        const e = pool[ids[i]];
+        if (!e) return;
+        const [rev, obv, axis, delay] = e;
+        if (obv) {
+          const flip = document.createElement('span');
+          flip.className = `coin-flip coin-flip--${axis}`;
+          flip.style.setProperty('--cf-delay', `${delay}s`);
+          flip.append(img(rev, 'cf-face cf-rev'), img(obv, 'cf-face cf-obv'));
+          slot.replaceChildren(flip);
+        } else {
+          slot.replaceChildren(img(rev));
+        }
+      });
+    });
+  }
 </script>
 
 <style>

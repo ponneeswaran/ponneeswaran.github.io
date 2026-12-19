@@ -1,14 +1,17 @@
 ---
 // A cabinet in the coin hall: a wooden frame with a few coins visible through
 // the glass and a brass plaque. The whole cabinet links to its display case.
+// Given `pool` (coin id -> place in the hall's photo pool), the 5 coins are re-picked at
+// random on every visit by the hall's script; without JS the fixed spread-out 5 stay.
 import { preview, type Cabinet } from '../lib/coins';
 import CoinFlip from './CoinFlip.astro';
-interface Props { cabinet: Cabinet; href: string; label?: string; class?: string }
-const { cabinet, href, label, class: cls } = Astro.props;
+interface Props { cabinet: Cabinet; href: string; label?: string; class?: string; pool?: Map<number, number> }
+const { cabinet, href, label, class: cls, pool } = Astro.props;
 const shown = preview(cabinet.coins, 5);
+const poolIds = pool ? cabinet.coins.map((c) => pool.get(c.id)).filter((i) => i !== undefined).join(',') : undefined;
 const fmt = (n: number) => n.toLocaleString('en-IN');
 ---
-<a class:list={['cabinet', cls]} href={href}>
+<a class:list={['cabinet', cls]} href={href} data-pool={poolIds}>
   <span class="glass">
     <span class="shelf">
       {shown.map((c) => <span class="slot"><CoinFlip coin={c} /></span>)}

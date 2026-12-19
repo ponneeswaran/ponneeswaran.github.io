@@ -135,6 +135,25 @@ export function preview(list: Coin[], n = 5) {
   return Array.from({ length: n }, (_, i) => withPhotos[Math.floor(i * step)]);
 }
 
+/**
+ * The hall's shared pool of coin photos, so cabinets can pick a fresh 5 on every visit.
+ * Each entry is [reverse, obverse or '', flip axis, delay], with the common Numista photo prefix
+ * stripped to keep the page small. `index` maps a coin id to its place in the pool.
+ */
+export const PHOTO_PREFIX = 'https://en.numista.com/catalogue/photos/';
+export function photoPool(coins: Coin[]) {
+  const trim = (u?: string) => (u && u.startsWith(PHOTO_PREFIX) ? u.slice(PHOTO_PREFIX.length) : u ?? '');
+  const index = new Map<number, number>();
+  const pool: [string, string, 'x' | 'y', number][] = [];
+  for (const c of coins) {
+    const rev = c.reverse || c.obverse;
+    if (!rev || index.has(c.id)) continue;
+    index.set(c.id, pool.length);
+    pool.push([trim(rev), c.reverse && c.obverse ? trim(c.obverse) : '', flipAxis(c), -((c.id * 7) % 16) * 0.5]);
+  }
+  return { pool, index };
+}
+
 // Face values. Numista gives a numeric value in the currency's main unit (10 Paise = 0.1);
 // until that is in the data, a rough reading of the value text stands in.
 const SUBUNITS: [RegExp, number][] = [
