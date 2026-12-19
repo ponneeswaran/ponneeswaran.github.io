@@ -22,7 +22,15 @@ My [collection](/coins/) is now close to 800 coins from 155 countries, and I sti
 
 ## Why it is so much fun
 
-**It is history you can hold.** The oldest coin in my collection is a *massa* of Raja Raja Chola I, struck during his reign (985–1014 CE). He is the king who built the Brihadeeswarar Temple at Thanjavur, and this coin is more than a thousand years old. Holding it, I think about how many hands it passed through, and what it could buy at the time. A coin is a primary source that fits in your palm.
+**It is history you can hold.** The oldest coin in my collection is a copper *massa* of Raja Raja Chola I, struck during his reign (985–1014 CE). He is the king who built the Brihadeeswarar Temple at Thanjavur, and this coin is more than a thousand years old. Holding it, I think about how many hands it passed through, and what it could buy at the time. A coin is a primary source that fits in your palm.
+
+<a class="coin-figure" href="/coins/india-kingdoms/?coin=53867952">
+  <span class="coin-faces">
+    <img src="https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-original.jpg" alt="Reverse of the Raja Raja Chola I massa" loading="lazy" />
+    <img src="https://en.numista.com/catalogue/photos/chola_dynasty/67b596628695a2.33043394-original.jpg" alt="Obverse of the Raja Raja Chola I massa" loading="lazy" />
+  </span>
+  <span class="coin-caption">Massa of Raja Raja Chola I, copper, 985–1014 CE. Tap to see it in my coin museum →</span>
+</a>
 
 **It is a world tour from your desk.** Every country tells you who it is through its coins: its rulers, animals, heroes, festivals and the slogans it chose. I have learned more geography from my coin cabinets than I ever did in school. Some of the countries in my collection no longer exist, like the Soviet Union, Yugoslavia and Zaire.
 

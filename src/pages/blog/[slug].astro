@@ -44,5 +44,20 @@ const { Content } = await render(post);
   .body :global(h2) { margin: var(--space-7) 0 var(--space-4); }
   .body :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
   .body :global(strong) { color: var(--text); font-weight: var(--weight-bold); }
+  /* A coin from the collection, inline in a post, linking to it in the museum. */
+  .body :global(.coin-figure) {
+    display: grid; gap: var(--space-3); justify-items: center; margin: 0 0 var(--space-6);
+    padding: var(--space-5); border-radius: var(--radius); text-decoration: none; color: var(--text-muted);
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface-sunken) 75%);
+    border: 1px solid var(--border);
+    transition: border-color var(--duration) var(--ease);
+  }
+  .body :global(.coin-figure:hover) { border-color: var(--accent); }
+  .body :global(.coin-faces) { display: flex; gap: var(--space-4); }
+  .body :global(.coin-faces img) {
+    width: clamp(7rem, 30vw, 10rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+    background: #fff; box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+  }
+  .body :global(.coin-caption) { font-size: var(--text-sm); text-align: center; }
   .foot { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border); }
 </style>
