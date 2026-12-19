@@ -21,7 +21,7 @@ My [collection](/coins/) is now close to 800 coins from 155 countries, and I sti
 
 ## Why it is so much fun
 
-**It is history you can hold.** The oldest coin in my collection is a *massa* of Raja Raja Chola I, from around 986 CE. It was struck in the reign of the king who built the Brihadeeswarar Temple at Thanjavur, more than a thousand years ago. Holding it, I think about how many hands it passed through, and what it could buy at the time. A coin is a primary source that fits in your palm.
+**It is history you can hold.** The oldest coin in my collection is a *massa* of Raja Raja Chola I, from 985 CE. It was struck in the reign of the king who built the Brihadeeswarar Temple at Thanjavur, more than a thousand years ago. Holding it, I think about how many hands it passed through, and what it could buy at the time. A coin is a primary source that fits in your palm.
 
 **It is a world tour from your desk.** Every country tells you who it is through its coins: its rulers, animals, heroes, festivals and the slogans it chose. I have learned more geography from my coin cabinets than I ever did in school. Some of the countries in my collection no longer exist, like the Soviet Union, Yugoslavia and Zaire.
 
