@@ -1,12 +1,15 @@
 ---
 // EXPERIMENT: an intro for /coins. Gold, silver, copper and iron coins rain
 // down in the dark, the lights come up on a round bank-vault door, and
-// tapping the door spins its wheel, pulls the locking bolts, swings the door
-// open and flies through the doorway into the coin hall.
+// tapping the door (or, with INTROS_AUTOPLAY in src/data/intros.ts, a short
+// beat) spins its wheel, pulls the locking bolts, swings the door open and
+// flies through the doorway into the coin hall.
 //
 // Plays every time the page opens, except with reduced motion. ?intro forces it.
 // Self-contained: delete this file and its one line in pages/coins/index.astro
 // to drop it.
+
+import { INTROS_AUTOPLAY } from '../data/intros';
 
 // Deterministic "random" so the art is the same on every build.
 let seed = 11;
@@ -28,7 +31,7 @@ const doorBolts = ring(16, 96);
 const lockBolts = Array.from({ length: 10 }, (_, i) => (360 / 10) * i + 18);
 const spokes = [0, 72, 144, 216, 288];
 ---
-<div class="vault-intro" data-vault-intro aria-hidden="true">
+<div class="vault-intro" data-vault-intro data-autoplay={INTROS_AUTOPLAY ? '' : undefined} aria-hidden="true">
   <div class="scene" data-scene>
     <div class="wall"></div>
     <div class="throat"></div>
@@ -210,6 +213,8 @@ const spokes = [0, 72, 144, 216, 288];
     const READY_AT = LIGHTS_AT + LIGHTS_TIME;
     const timer = setTimeout(() => {
       if (opening || finished) return;
+      // Auto-play: a short beat with the door lit, then it opens on its own.
+      if (el.hasAttribute('data-autoplay')) { setTimeout(open, 350); return; }
       el.classList.add('is-ready');
       door.tabIndex = 0;
       door.focus({ preventScroll: true });
