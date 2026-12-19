@@ -67,10 +67,16 @@ const land = landDots();
     let size = 0, dpr = 1, colors = { land: '#888', marker: '#9a4f12', disc: '#f2f0ec', edge: '#e6e2dc', text: '#1a1918' };
     let selected: Place | null = null;
 
+    // Colours come from the theme tokens. On some loads (seen on iPhone when coming back from
+    // another page) the stylesheet isn't applied yet when this runs and the tokens read as empty,
+    // which drew a black globe. So keep the last good value, and read again until they arrive.
+    let colorsReady = false;
     const readColors = () => {
       const s = getComputedStyle(section);
-      const v = (n: string) => s.getPropertyValue(n).trim();
-      colors = { land: v('--text-muted'), marker: v('--accent'), disc: v('--surface-sunken'), edge: v('--border'), text: v('--text') };
+      const v = (n: string, old: string) => s.getPropertyValue(n).trim() || old;
+      const d = s.getPropertyValue('--surface-sunken').trim();
+      colorsReady = Boolean(d);
+      colors = { land: v('--text-muted', colors.land), marker: v('--accent', colors.marker), disc: v('--surface-sunken', colors.disc), edge: v('--border', colors.edge), text: v('--text', colors.text) };
     };
     const resize = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
@@ -86,6 +92,7 @@ const land = landDots();
     };
 
     function draw(t: number) {
+      if (!colorsReady) readColors();
       const r = (size / 2 - 6) * dpr, c = (size / 2) * dpr;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.beginPath(); ctx.arc(c, c, r, 0, 2 * Math.PI);
@@ -140,6 +147,9 @@ const land = landDots();
     const onTheme = () => { readColors(); redraw(); };
     new MutationObserver(onTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onTheme);
+    // Read again when the page has fully loaded or is shown again from the back/forward cache.
+    addEventListener('load', onTheme);
+    addEventListener('pageshow', onTheme);
     readColors(); resize();
 
     // Drag to spin (touch or mouse), tap a dot to name it.
