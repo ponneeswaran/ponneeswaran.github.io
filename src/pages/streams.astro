@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import TwitchLive from '../components/TwitchLive.astro';
+import GameIntro from '../components/GameIntro.astro'; // intro: plug in, power on, dive into the TV
 ---
 <Base title="Streams" description="Ponneeswaran's game streams on Twitch, live here when the channel is on air.">
+  <GameIntro />
   <PageHeader eyebrow="Twitch" title="Streams" lede="I stream games on Twitch as kongucholan. When I'm live, it plays right here." />
   <TwitchLive channel="kongucholan" />
 </Base>
