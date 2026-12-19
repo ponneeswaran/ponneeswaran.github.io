@@ -1,0 +1,127 @@
+// Cloudflare Worker for the site. It serves the built site (./dist) as before, plus a tiny
+// visitor counter for the globe on the home page:
+//
+//   POST /api/visit     count one visit at the visitor's rough location (city level)
+//   GET  /api/visitors  the counts per place, for drawing the globe
+//
+// Privacy: the location comes from Cloudflare's own geo lookup (request.cf). The Worker never
+// stores IP addresses, user agents, cookies or one row per visit. Coordinates are rounded to
+// 0.1° (about 10 km) and only a running count per rounded place is kept, in D1.
+//
+// The live site is on GitHub Pages, so it calls this Worker cross-origin on workers.dev.
+// Branch previews call their own copy on the same origin and write to a separate preview DB.
+
+// Just the bits of the Workers types this file uses, so it needs no extra packages.
+interface D1Stmt {
+  bind(...values: unknown[]): D1Stmt;
+  run(): Promise<unknown>;
+  all<T>(): Promise<{ results: T[] }>;
+  first<T>(column: string): Promise<T | null>;
+}
+interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  DB: { prepare(sql: string): D1Stmt };
+}
+type CfGeo = { latitude?: string; longitude?: string; city?: string; country?: string };
+
+// Sites allowed to count visits. Anything else (curl, other sites) gets a 403.
+const ALLOWED = [
+  /^https:\/\/ponneeswaran\.github\.io$/,
+  /^https:\/\/([a-z0-9-]+\.)?pnatara8\.workers\.dev$/,
+];
+const BOT = /bot|crawl|spider|slurp|preview|fetch|monitor|headless|lighthouse|python|curl|wget|httpclient/i;
+
+const allowedOrigin = (req: Request) => {
+  const o = req.headers.get('Origin');
+  return o && ALLOWED.some((r) => r.test(o)) ? o : null;
+};
+
+const json = (body: unknown, init: ResponseInit & { origin?: string | null; maxAge?: number } = {}) => {
+  const headers = new Headers(init.headers);
+  headers.set('Content-Type', 'application/json; charset=utf-8');
+  headers.set('Cache-Control', init.maxAge ? `public, max-age=${init.maxAge}` : 'no-store');
+  headers.set('Access-Control-Allow-Origin', init.origin ?? '*');
+  headers.set('Vary', 'Origin');
+  return new Response(JSON.stringify(body), { status: init.status ?? 200, headers });
+};
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
+// Short in-memory cache so a busy home page doesn't read the whole table on every view.
+// (The Cache API does nothing on workers.dev, so this is per isolate.)
+let cached: { at: number; body: unknown } | null = null;
+const CACHE_MS = 60_000;
+
+async function visit(req: Request, env: Env) {
+  const origin = allowedOrigin(req);
+  if (!origin) return json({ error: 'forbidden' }, { status: 403 });
+  const ua = req.headers.get('User-Agent') ?? '';
+  const cf = (req as Request & { cf?: CfGeo }).cf;
+  const lat = Number(cf?.latitude);
+  const lon = Number(cf?.longitude);
+  if (!ua || BOT.test(ua) || !Number.isFinite(lat) || !Number.isFinite(lon)) {
+    return json({ counted: false }, { origin });
+  }
+  const place = {
+    lat: round1(lat),
+    lon: round1(lon),
+    city: cf?.city?.slice(0, 80) ?? null,
+    country: cf?.country?.slice(0, 2) ?? null,
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare(
+    `INSERT INTO places (lat, lon, city, country, visits, first_seen, last_seen)
+     VALUES (?1, ?2, ?3, ?4, 1, ?5, ?5)
+     ON CONFLICT (lat, lon) DO UPDATE SET
+       visits = visits + 1, last_seen = ?5,
+       city = COALESCE(places.city, excluded.city), country = COALESCE(places.country, excluded.country)`,
+  ).bind(place.lat, place.lon, place.city, place.country, today).run();
+  cached = null;
+  // Tell the page where "you" are (the same rounded place that was stored), so it can mark it.
+  return json({ counted: true, you: place }, { origin });
+}
+
+async function visitors(env: Env) {
+  if (!cached || Date.now() - cached.at > CACHE_MS) {
+    const { results } = await env.DB.prepare(
+      'SELECT lat, lon, city, country, visits FROM places ORDER BY visits DESC LIMIT 2000',
+    ).all<{ lat: number; lon: number; city: string | null; country: string | null; visits: number }>();
+    const since = await env.DB.prepare('SELECT MIN(first_seen) AS since FROM places').first<string>('since');
+    cached = {
+      at: Date.now(),
+      body: {
+        since,
+        // Compact rows: [lat, lon, visits, city, country]
+        places: results.map((r) => [r.lat, r.lon, r.visits, r.city ?? '', r.country ?? '']),
+      },
+    };
+  }
+  return json(cached.body, { maxAge: 300 });
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    if (url.pathname.startsWith('/api/')) {
+      try {
+        if (req.method === 'OPTIONS') {
+          return new Response(null, {
+            status: 204,
+            headers: {
+              'Access-Control-Allow-Origin': allowedOrigin(req) ?? 'null',
+              'Access-Control-Allow-Methods': 'GET, POST',
+              'Access-Control-Max-Age': '86400',
+            },
+          });
+        }
+        if (url.pathname === '/api/visit' && req.method === 'POST') return await visit(req, env);
+        if (url.pathname === '/api/visitors' && req.method === 'GET') return await visitors(env);
+        return json({ error: 'not found' }, { status: 404 });
+      } catch (err) {
+        console.error(err);
+        return json({ error: 'unavailable' }, { status: 503, origin: allowedOrigin(req) });
+      }
+    }
+    return env.ASSETS.fetch(req);
+  },
+};

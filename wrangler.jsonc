@@ -1,15 +1,29 @@
-// Cloudflare Workers config, used only for branch/PR preview links.
-// The live site is still deployed from master by GitHub Pages (.github/workflows/deploy.yml).
+// Cloudflare Worker config. The live site is deployed from master by GitHub Pages
+// (.github/workflows/deploy.yml); this Worker serves branch/PR preview links, and its
+// production copy on workers.dev also hosts the visitor counter API for the home page globe.
 // The Worker's build settings in the Cloudflare dashboard must run `npm run build` first,
 // because Workers Builds ignores a `build` section here. That produces ./dist.
 {
   "name": "ponneeswaran-github-io",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only /api/* runs the Worker code; every other path is served straight from ./dist.
+    "run_worker_first": ["/api/*"]
   },
   "preview_urls": true,
-  // Required by `wrangler preview`, which builds the branch previews. Can stay empty.
-  "previews": {}
+  // Visitor counts (rounded places + counts only, no IPs). Schema: migrations/0001_places.sql
+  "d1_databases": [
+    { "binding": "DB", "database_name": "site-visitors", "database_id": "d80d5b2d-fcb2-416e-ab28-5545edfb5937" }
+  ],
+  // Required by `wrangler preview`, which builds the branch previews.
+  // Previews count into a separate database so testing doesn't add to the real numbers.
+  "previews": {
+    "d1_databases": [
+      { "binding": "DB", "database_name": "site-visitors-preview", "database_id": "f1122459-3c2f-4259-9d81-d89677f21d10" }
+    ]
+  }
 }

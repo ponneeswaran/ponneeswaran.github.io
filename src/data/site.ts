@@ -18,3 +18,7 @@ export const social = [
   { href: 'https://www.youtube.com/@thewindpacer', label: 'YouTube' },
   { href: 'https://github.com/ponneeswaran', label: 'GitHub' },
 ] as const;
+
+// Visitor counter for the home page globe (worker/index.ts). The live site on GitHub Pages
+// calls the Worker's production copy; preview links call their own copy on the same origin.
+export const visitorApi = 'https://ponneeswaran-github-io.pnatara8.workers.dev/api';

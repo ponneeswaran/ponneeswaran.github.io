@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
 import { getImage } from 'astro:assets';
 import LiveTiles from '../components/LiveTiles.astro';
+import VisitorGlobe from '../components/VisitorGlobe.astro';
 import { coinData, featured, face } from '../lib/coins';
 import { sketches } from '../data/sketches';
 
@@ -72,6 +73,8 @@ const sketchTiles = await Promise.all(
       Work, education and the things I build.
     </Card>
   </section>
+
+  <VisitorGlobe />
 </Base>
 
 <style>
