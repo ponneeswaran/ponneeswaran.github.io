@@ -1,0 +1,286 @@
+---
+// "Where visitors come from": a dotted globe with a copper dot for every place someone has
+// visited from, like the old ClustrMaps widgets. The land dots are worked out at build time
+// (src/lib/globe.ts); visits come from the tiny counter in worker/index.ts.
+// Each browser is counted at most once a day. Only the nearest city is kept, never an IP.
+import { landDots } from '../lib/globe';
+import { visitorApi } from '../data/site';
+const land = landDots();
+---
+<section class="visitors" aria-labelledby="visitors-title">
+  <div class="text stack">
+    <p class="eyebrow">Visitors</p>
+    <h2 id="visitors-title">Say hello from wherever you are</h2>
+    <p class="stat" data-stat hidden>
+      <span class="stat-value" data-visits>0</span>
+      <span class="stat-label" data-where></span>
+    </p>
+    <ol class="places" data-places aria-label="Top places"></ol>
+    <p class="note" data-note>Every visit lights up a dot on the globe.</p>
+    <p class="fine">Counted once a day per browser. Only your nearest city is kept, never your IP address.</p>
+  </div>
+  <figure class="globe-wrap">
+    <canvas
+      class="globe"
+      data-globe
+      data-api={visitorApi}
+      data-land={land.join(',')}
+      role="img"
+      aria-label="Globe showing where visitors come from"
+      tabindex="0"
+    ></canvas>
+    <figcaption class="label" data-label aria-live="polite">Drag to spin. Tap a dot.</figcaption>
+  </figure>
+</section>
+
+<script>
+  type Place = { lat: number; lon: number; visits: number; city: string; country: string; you?: boolean };
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-globe]');
+  const section = canvas?.closest('section');
+  if (canvas && section) init(canvas, section);
+
+  function init(canvas: HTMLCanvasElement, section: HTMLElement) {
+    const ctx = canvas.getContext('2d')!;
+    const $ = <T extends HTMLElement>(s: string) => section.querySelector<T>(s)!;
+    const label = $('[data-label]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const rad = Math.PI / 180;
+    const regionName = (() => {
+      try { return new Intl.DisplayNames(undefined, { type: 'region' }); } catch { return null; }
+    })();
+    const countryName = (c: string) => (c && regionName?.of(c)) || c;
+    const placeName = (p: Place) => [p.city, countryName(p.country)].filter(Boolean).join(', ') || 'Somewhere';
+
+    // Land dots: rows of [lat, columns, count, ...column indexes]
+    const raw = (canvas.dataset.land ?? '').split(',').map(Number);
+    const land: { sp: number; cp: number; lon: number }[] = [];
+    for (let i = 0; i < raw.length; ) {
+      const lat = raw[i] * rad, n = raw[i + 1], k = raw[i + 2];
+      for (let j = 0; j < k; j++) land.push({ sp: Math.sin(lat), cp: Math.cos(lat), lon: (-180 + (raw[i + 3 + j] + 0.5) * (360 / n)) * rad });
+      i += 3 + k;
+    }
+
+    let places: Place[] = [];
+    // View: the longitude and latitude at the centre of the globe. Starts over India.
+    let lon0 = 78 * rad, lat0 = 18 * rad;
+    let size = 0, dpr = 1, colors = { land: '#888', marker: '#9a4f12', disc: '#f2f0ec', edge: '#e6e2dc', text: '#1a1918' };
+    let selected: Place | null = null;
+
+    const readColors = () => {
+      const s = getComputedStyle(section);
+      const v = (n: string) => s.getPropertyValue(n).trim();
+      colors = { land: v('--text-muted'), marker: v('--accent'), disc: v('--surface-sunken'), edge: v('--border'), text: v('--text') };
+    };
+    const resize = () => {
+      dpr = Math.min(2, devicePixelRatio || 1);
+      size = canvas.clientWidth;
+      canvas.width = canvas.height = Math.round(size * dpr);
+    };
+
+    // Orthographic projection around (lon0, lat0). Returns screen x, y and depth (> 0 = facing us).
+    const project = (sp: number, cp: number, lon: number) => {
+      const d = lon - lon0, cd = Math.cos(d);
+      const sl0 = Math.sin(lat0), cl0 = Math.cos(lat0);
+      return { x: cp * Math.sin(d), y: cl0 * sp - sl0 * cp * cd, z: sl0 * sp + cl0 * cp * cd };
+    };
+
+    function draw(t: number) {
+      const r = (size / 2 - 6) * dpr, c = (size / 2) * dpr;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath(); ctx.arc(c, c, r, 0, 2 * Math.PI);
+      ctx.fillStyle = colors.disc; ctx.fill();
+      ctx.lineWidth = dpr; ctx.strokeStyle = colors.edge; ctx.stroke();
+
+      ctx.fillStyle = colors.land;
+      const dot = 1.15 * dpr;
+      for (const p of land) {
+        const q = project(p.sp, p.cp, p.lon);
+        if (q.z <= 0) continue;
+        ctx.globalAlpha = 0.2 + 0.6 * q.z;
+        ctx.fillRect(c + q.x * r - dot, c - q.y * r - dot, dot * 2, dot * 2);
+      }
+
+      ctx.fillStyle = colors.marker; ctx.strokeStyle = colors.marker;
+      for (const p of places) {
+        const q = project(Math.sin(p.lat * rad), Math.cos(p.lat * rad), p.lon * rad);
+        if (q.z <= 0.02) continue;
+        const x = c + q.x * r, y = c - q.y * r;
+        const m = Math.min(8, 2.5 + 1.4 * Math.log2(p.visits)) * dpr;
+        ctx.globalAlpha = 0.35 + 0.65 * q.z;
+        ctx.beginPath(); ctx.arc(x, y, m, 0, 2 * Math.PI); ctx.fill();
+        if (p.you || p === selected) {
+          // A slow ripple marks "you" and the dot that was tapped.
+          const k = reduce.matches ? 0.5 : (t / 1600) % 1;
+          ctx.globalAlpha = (1 - k) * q.z;
+          ctx.lineWidth = 1.5 * dpr;
+          ctx.beginPath(); ctx.arc(x, y, m + (4 + 12 * k) * dpr, 0, 2 * Math.PI); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // Animation: a slow spin, paused while dragging, off screen, in a hidden tab or for reduced motion.
+    let visible = false, dragging = false, idleUntil = 0, last = 0, raf = 0;
+    const SPIN = 6 * rad; // per second
+    const frame = (t: number) => {
+      raf = 0;
+      const dt = last ? Math.min(0.1, (t - last) / 1000) : 0;
+      last = t;
+      if (!reduce.matches && !dragging && t > idleUntil) lon0 += SPIN * dt;
+      draw(t);
+      if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    };
+    const start = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+    const redraw = () => (raf ? null : requestAnimationFrame((t) => draw(t)));
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(canvas);
+    document.addEventListener('visibilitychange', start);
+    new ResizeObserver(() => { resize(); redraw(); }).observe(canvas);
+    const onTheme = () => { readColors(); redraw(); };
+    new MutationObserver(onTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', onTheme);
+    readColors(); resize();
+
+    // Drag to spin (touch or mouse), tap a dot to name it.
+    let px = 0, py = 0, moved = 0;
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true; moved = 0; px = e.clientX; py = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const k = 2 / size; // a full drag across the globe turns it about 115°
+      lon0 -= (e.clientX - px) * k;
+      lat0 = Math.max(-1.2, Math.min(1.2, lat0 + (e.clientY - py) * k));
+      moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
+      px = e.clientX; py = e.clientY;
+      redraw();
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false; idleUntil = performance.now() + 2500;
+      if (moved < 6) pick(e);
+    };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('keydown', (e) => {
+      const step = 10 * rad;
+      const keys: Record<string, () => void> = {
+        ArrowLeft: () => (lon0 -= step), ArrowRight: () => (lon0 += step),
+        ArrowUp: () => (lat0 = Math.min(1.2, lat0 + step)), ArrowDown: () => (lat0 = Math.max(-1.2, lat0 - step)),
+      };
+      if (keys[e.key]) { e.preventDefault(); keys[e.key](); idleUntil = performance.now() + 4000; redraw(); }
+    });
+
+    function pick(e: PointerEvent) {
+      const box = canvas.getBoundingClientRect();
+      const r = size / 2 - 6, c = size / 2;
+      let best: Place | null = null, bestD = 22;
+      for (const p of places) {
+        const q = project(Math.sin(p.lat * rad), Math.cos(p.lat * rad), p.lon * rad);
+        if (q.z <= 0.02) continue;
+        const d = Math.hypot(c + q.x * r - (e.clientX - box.left), c - q.y * r - (e.clientY - box.top));
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      selected = best;
+      label.textContent = best ? describe(best) : 'Drag to spin. Tap a dot.';
+      redraw();
+    }
+    const plural = (n: number, w: string) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+    const describe = (p: Place) => `${placeName(p)}: ${plural(p.visits, 'visit')}${p.you ? ' (you are here)' : ''}`;
+
+    function show(list: Place[], since: string | null) {
+      places = list;
+      const total = list.reduce((s, p) => s + p.visits, 0);
+      const countries = new Set(list.map((p) => p.country).filter(Boolean)).size;
+      if (total > 0) {
+        $('[data-stat]').hidden = false;
+        $('[data-visits]').textContent = total.toLocaleString();
+        $('[data-where]').textContent = `${total === 1 ? 'visit' : 'visits'} from ${plural(countries, 'country').replace(/ys$/, 'ies')}`;
+      }
+      const top = [...list].sort((a, b) => b.visits - a.visits).slice(0, 5);
+      $('[data-places]').replaceChildren(...top.map((p) => {
+        const li = document.createElement('li');
+        li.textContent = `${placeName(p)} · ${p.visits.toLocaleString()}`;
+        return li;
+      }));
+      if (since) {
+        const d = new Date(since + 'T00:00:00Z').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+        $('[data-note]').textContent = `Counting since ${d}.`;
+      }
+      canvas.setAttribute('aria-label', `Globe showing visitors from ${plural(list.length, 'place')} in ${plural(countries, 'country').replace(/ys$/, 'ies')}`);
+      const you = list.find((p) => p.you);
+      if (you) {
+        lon0 = you.lon * rad; lat0 = Math.max(-1.2, Math.min(1.2, you.lat * rad * 0.8));
+        label.textContent = `You are here: ${placeName(you)}`;
+      }
+      redraw();
+    }
+
+    // Count this visit (once a day per browser), then load everyone's places.
+    const base = location.hostname.endsWith('.workers.dev') ? '/api' : canvas.dataset.api!;
+    const today = new Date().toISOString().slice(0, 10);
+    const store = (() => { try { return localStorage; } catch { return null; } })();
+    let you: Place | null = null;
+    try { you = JSON.parse(store?.getItem('visit-you') ?? 'null'); } catch {}
+
+    (async () => {
+      let fresh = false;
+      if (store?.getItem('visit-day') !== today) {
+        try {
+          const res = await fetch(`${base}/visit`, { method: 'POST', keepalive: true });
+          const body = await res.json();
+          if (res.ok) {
+            store?.setItem('visit-day', today);
+            if (body.you) { you = body.you; store?.setItem('visit-you', JSON.stringify(you)); }
+            fresh = body.counted;
+          }
+        } catch {}
+      }
+      try {
+        const res = await fetch(`${base}/visitors`, fresh ? { cache: 'reload' } : {});
+        if (!res.ok) throw new Error(String(res.status));
+        const data: { since: string | null; places: [number, number, number, string, string][] } = await res.json();
+        const list: Place[] = data.places.map(([lat, lon, visits, city, country]) => ({ lat, lon, visits, city, country }));
+        if (you) {
+          const mine = list.find((p) => p.lat === you!.lat && p.lon === you!.lon);
+          if (mine) mine.you = true;
+          else list.push({ ...you, visits: 1, you: true });
+        }
+        show(list, data.since);
+      } catch {
+        $('[data-note]').textContent = 'The visitor counter is taking a break. The globe still spins.';
+      }
+    })();
+  }
+</script>
+
+<style>
+  .visitors {
+    display: grid; gap: var(--space-5); align-items: center;
+    margin-top: var(--gutter); padding: var(--space-5);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  @media (min-width: 48rem) {
+    .visitors { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); padding: var(--space-6); }
+  }
+  .text { max-width: var(--measure); }
+  .stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); margin-bottom: 0; }
+  .stat[hidden] { display: none; }
+  .stat-value { font-size: var(--text-xl); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat-label { color: var(--text-muted); font-size: var(--text-sm); }
+  .places { margin-bottom: 0; padding-left: 1.25rem; color: var(--text-muted); font-size: var(--text-sm); }
+  .places:empty { display: none; }
+  .places li { padding-block: 2px; }
+  .note { margin-bottom: 0; color: var(--text-muted); }
+  .fine { margin-bottom: 0; color: var(--text-muted); font-size: var(--text-xs); }
+  .globe-wrap { margin: 0; display: grid; justify-items: center; gap: var(--space-2); }
+  .globe {
+    display: block; width: 100%; max-width: 22rem; aspect-ratio: 1;
+    cursor: grab; touch-action: pan-y; border-radius: 50%;
+  }
+  .globe:active { cursor: grabbing; }
+  .globe:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .label { min-height: 1.5em; color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
+</style>
