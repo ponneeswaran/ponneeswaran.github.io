@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CoinCover from '../../components/CoinCover.astro';
 import { render } from 'astro:content';
 import { posts, formatDate, readingTime, type Post } from '../../lib/blog';
 
@@ -11,9 +12,10 @@ const { post } = Astro.props as { post: Post };
 const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description}>
+  <a class="back text-link" href="/blog/">← All posts</a>
+  {post.data.cover === 'coins' && <CoinCover class="hero" fade="bottom" count={30} />}
   <article class="article">
     <header class="head">
-      <a class="back text-link" href="/blog/">← All posts</a>
       <h1>{post.data.title}</h1>
       <p class="meta">
         <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>{" "}
@@ -30,9 +32,12 @@ const { Content } = await render(post);
 </Base>
 
 <style>
+  /* Cover banner fades into the page background at the bottom; the article rises over it. */
+  :global(.hero) { --fade-to: var(--bg); height: clamp(10rem, 28vw, 18rem); margin-top: var(--space-3); border-radius: var(--radius); }
+  :global(.hero) + .article { margin-top: calc(-1 * var(--space-5)); position: relative; padding-top: 0; }
   .article { max-width: var(--measure); padding-block: var(--space-7) var(--space-8); }
   .head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
-  .back { font-size: var(--text-sm); justify-self: start; }
+  .back { display: inline-block; margin-top: var(--space-5); font-size: var(--text-sm); }
   .meta { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
   .body { font-size: 1.0625rem; line-height: 1.75; }
   .body :global(p), .body :global(ol), .body :global(ul) { margin: 0 0 var(--space-5); }

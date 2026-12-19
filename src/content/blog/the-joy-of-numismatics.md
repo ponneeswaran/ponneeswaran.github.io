@@ -3,6 +3,7 @@ title: History in your pocket
 description: Why I collect coins, and a short history of numismatics, from Lydian electrum to my own cabinet of nearly 800 coins.
 date: 2026-12-19
 tags: [coins, numismatics]
+cover: coins
 ---
 
 Numismatics is the study and collecting of coins, banknotes, tokens and medals. The word comes from the Greek *nomisma*, "coin", which itself comes from *nomos*, "custom" or "law". That origin fits well. A coin is a small promise made by whoever issued it, and every one carries a little of the story of the place that made it.
