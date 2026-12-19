@@ -1,0 +1,45 @@
+---
+// A decorative tray of coins for a blog post cover. Coin photos are clipped to circles
+// so their white photo backgrounds disappear, then a gradient fades the tray into the
+// surface behind it. `fade` says which edge melts into the page: left (beside text) or bottom.
+import { coinData, featured, face } from '../lib/coins';
+
+interface Props { fade?: 'left' | 'bottom'; count?: number; class?: string }
+const { fade = 'left', count = 24, class: cls } = Astro.props;
+const coins = featured(coinData.coins, count).map((c) => face(c)).filter(Boolean) as string[];
+---
+<div class:list={['cover', `fade-${fade}`, cls]} aria-hidden="true">
+  <div class="tray">
+    {coins.map((src, i) => <img src={src} alt="" loading="lazy" decoding="async" style={`--r:${((i * 47) % 30) - 15}deg`} />)}
+  </div>
+</div>
+
+<style>
+  .cover { position: relative; overflow: hidden; background: var(--surface-sunken); }
+  .tray {
+    position: absolute; inset: -12%;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 6%;
+    padding: 4%; align-content: center;
+    transform: rotate(-8deg);
+  }
+  .tray img {
+    width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+    border-radius: 50%; transform: rotate(var(--r)) scale(1.18);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 3px 8px rgb(0 0 0 / 0.3);
+  }
+  .tray img:nth-child(even) { translate: 0 40%; }
+  /* The gradient: page surface on one edge, clear coins on the other, a warm copper tint between. */
+  .cover::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+  }
+  .fade-left::after {
+    background:
+      linear-gradient(90deg, var(--fade-to, var(--surface)) 0%, color-mix(in srgb, var(--fade-to, var(--surface)) 70%, transparent) 30%, transparent 75%),
+      linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%);
+  }
+  .fade-bottom::after {
+    background:
+      linear-gradient(0deg, var(--fade-to, var(--surface)) 0%, color-mix(in srgb, var(--fade-to, var(--surface)) 60%, transparent) 35%, transparent 80%),
+      linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%);
+  }
+</style>

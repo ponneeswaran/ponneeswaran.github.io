@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import CoinCover from '../../components/CoinCover.astro';
+import { render } from 'astro:content';
+import { posts, formatDate, readingTime, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <a class="back text-link" href="/blog/">← All posts</a>
+  {post.data.cover === 'coins' && <CoinCover class="hero" fade="bottom" count={30} />}
+  <article class="article">
+    <header class="head">
+      <h1>{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>{" "}
+        <span aria-hidden="true">·</span> {readingTime(post)} min read
+      </p>
+    </header>
+    <div class="prose body">
+      <Content />
+    </div>
+    <footer class="foot">
+      <a class="text-link" href="/blog/">← Back to all posts</a>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  /* Cover banner fades into the page background at the bottom; the article rises over it. */
+  :global(.hero) { --fade-to: var(--bg); height: clamp(10rem, 28vw, 18rem); margin-top: var(--space-3); border-radius: var(--radius); }
+  :global(.hero) + .article { margin-top: calc(-1 * var(--space-5)); position: relative; padding-top: 0; }
+  .article { max-width: var(--measure); padding-block: var(--space-7) var(--space-8); }
+  .head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .back { display: inline-block; margin-top: var(--space-5); font-size: var(--text-sm); }
+  .meta { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+  .body { font-size: 1.0625rem; line-height: 1.75; }
+  .body :global(p), .body :global(ol), .body :global(ul) { margin: 0 0 var(--space-5); }
+  .body :global(h2) { margin: var(--space-7) 0 var(--space-4); }
+  .body :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+  .body :global(strong) { color: var(--text); font-weight: var(--weight-bold); }
+  /* A coin from the collection, inline in a post, linking to it in the museum. */
+  .body :global(.coin-figure) {
+    display: grid; gap: var(--space-3); justify-items: center; margin: 0 0 var(--space-6);
+    padding: var(--space-5); border-radius: var(--radius); text-decoration: none; color: var(--text-muted);
+    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface-sunken) 75%);
+    border: 1px solid var(--border);
+    transition: border-color var(--duration) var(--ease);
+  }
+  .body :global(.coin-figure:hover) { border-color: var(--accent); }
+  .body :global(.coin-faces) { display: flex; gap: var(--space-4); }
+  .body :global(.coin-faces img) {
+    width: clamp(7rem, 30vw, 10rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+    background: #fff; box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+  }
+  .body :global(.coin-caption) { font-size: var(--text-sm); text-align: center; }
+  .foot { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border); }
+</style>

@@ -3,6 +3,7 @@
 // Tapping a coin opens it large; tapping the large coin shows the reverse
 // (where the design usually is) and flips to the obverse.
 // Coins are ordered and grouped by face value (each currency kept apart).
+// ?coin=<Numista collection id> opens on that coin's page and shows it up close.
 // With `filters`, adds search plus country and collection dropdowns (and honours
 // ?country=, ?collection= and ?region= in the URL).
 import { gradeLabels, details, face, flipAxis, countries, collections, byFaceValue, groupOrigin, type Coin } from '../lib/coins';
@@ -54,6 +55,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
         return (
           <li
             data-group={gi}
+            data-id={c.id}
             data-country={c.issuer}
             data-collection={c.collection ?? ''}
             data-region={regionOf?.get(c.issuer) ?? ''}
@@ -211,6 +213,20 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       viewer.showModal();
       schedule();
     });
+
+    // Deep link: ?coin=<id> turns to the page holding that coin, spotlights it and opens it.
+    const wanted = params.get('coin');
+    const target = wanted ? items.find((li) => li.dataset.id === wanted) : undefined;
+    if (target) {
+      q.value = ''; region = '';
+      if (country) country.value = '';
+      if (collection) collection.value = '';
+      page = Math.floor(items.indexOf(target) / PER_PAGE);
+      apply(true);
+      target.classList.add('spotlight');
+      target.scrollIntoView({ block: 'center' });
+      target.querySelector<HTMLButtonElement>('.coin')?.click();
+    }
     // The large coin also turns on its own: reverse 5s, obverse 3s. A tap turns it now.
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let turn: number | undefined;
@@ -262,6 +278,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
   .group-cur { font-weight: var(--weight-regular); opacity: 0.7; text-transform: none; letter-spacing: 0; }
   .group-count { font-weight: var(--weight-regular); opacity: 0.7; font-variant-numeric: tabular-nums; }
   .coin { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; text-align: center; }
+  .spotlight .mount { outline: 3px solid #e8c77a; outline-offset: 6px; border-radius: 50%; }
   .coin:focus-visible .mount { outline: 2px solid #e8c77a; outline-offset: 4px; }
   .mount {
     width: min(100%, 7.5rem); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center;

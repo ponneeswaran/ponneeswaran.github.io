@@ -2,8 +2,68 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import EmptyState from '../../components/EmptyState.astro';
+import CoinCover from '../../components/CoinCover.astro';
+import { posts, formatDate, readingTime } from '../../lib/blog';
+
+const list = await posts();
 ---
-<Base title="Blog">
-  <PageHeader eyebrow="Writing" title="Blog" lede="Travel notes and other writing." />
-  <EmptyState title="The first posts are on their way">Check back soon.</EmptyState>
+<Base title="Blog" description="Writing by Ponneeswaran: coins, travel and whatever else is on my mind.">
+  <PageHeader eyebrow="Writing" title="Blog" lede="Coins, travel notes and whatever else is on my mind." />
+  {list.length === 0 ? (
+    <EmptyState title="The first posts are on their way">Check back soon.</EmptyState>
+  ) : (
+    <ol class="posts">
+      {list.map((p) => (
+        <li>
+          <a class:list={['post', p.data.cover && 'has-cover']} href={`/blog/${p.id}/`}>
+            {p.data.cover === 'coins' && <CoinCover class="post-cover" fade="left" />}
+            <div class="text">
+            <p class="meta">
+              <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>{" "}
+              <span aria-hidden="true">·</span> {readingTime(p)} min read
+            </p>
+            <h2>{p.data.title}</h2>
+            <p class="desc">{p.data.description}</p>
+            <span class="read">Read the post →</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )}
 </Base>
+
+<style>
+  .posts { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; gap: var(--space-5); }
+  .post {
+    position: relative; display: grid; overflow: hidden;
+    background: var(--surface); color: var(--text); text-decoration: none;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  }
+  .post:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .post:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .text { position: relative; z-index: 1; display: grid; gap: var(--space-2); align-content: center; padding: var(--space-5); max-width: var(--measure); }
+  .meta { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+  .desc { margin: 0; color: var(--text-muted); }
+  .read { margin-top: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--accent); }
+
+  /* Phone: the cover is a banner on top, fading down into the text. */
+  .post :global(.post-cover) { height: 9rem; }
+  .post :global(.post-cover.fade-left::after) {
+    background:
+      linear-gradient(0deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 50%, transparent) 35%, transparent 80%),
+      linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%);
+  }
+  /* Wider: the cover fills the right of the card and fades left into the text. */
+  @media (min-width: 48rem) {
+    .post.has-cover { min-height: 17rem; }
+    .post :global(.post-cover) { position: absolute; inset: 0 0 0 38%; height: auto; }
+    .post :global(.post-cover.fade-left::after) {
+      background:
+        linear-gradient(90deg, var(--surface) 0%, color-mix(in srgb, var(--surface) 70%, transparent) 30%, transparent 75%),
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent 60%);
+    }
+    .text { padding: var(--space-6); }
+  }
+</style>
