@@ -16,6 +16,7 @@ const land = landDots();
       <span class="stat-label" data-where></span>
     </p>
     <ol class="places" data-places aria-label="Top places"></ol>
+    <button type="button" class="see-all" data-see-all hidden aria-haspopup="dialog">See all places</button>
     <p class="note" data-note>Every visit lights up a dot on the globe.</p>
     <p class="fine">Counted once a day per browser. Only your nearest city is kept, never your IP address.</p>
   </div>
@@ -31,6 +32,14 @@ const land = landDots();
     ></canvas>
     <figcaption class="label" data-label aria-live="polite">Drag to spin. Tap a dot.</figcaption>
   </figure>
+  <dialog class="all" data-all aria-labelledby="all-title">
+    <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+    <h2 id="all-title">Every place so far</h2>
+    <p class="all-sum" data-all-sum></p>
+    <input class="all-filter" data-all-filter type="search" placeholder="Find a city or country" aria-label="Find a city or country" hidden />
+    <div class="all-list" data-all-list></div>
+    <p class="all-empty" data-all-empty hidden>No place matches that.</p>
+  </dialog>
 </section>
 
 <script>
@@ -209,12 +218,14 @@ const land = landDots();
         $('[data-visits]').textContent = total.toLocaleString();
         $('[data-where]').textContent = `${total === 1 ? 'visit' : 'visits'} from ${plural(countries, 'country').replace(/ys$/, 'ies')}`;
       }
-      const top = [...list].sort((a, b) => b.visits - a.visits).slice(0, 5);
+      const sorted = [...list].sort((a, b) => b.visits - a.visits || placeName(a).localeCompare(placeName(b)));
+      const top = sorted.slice(0, 5);
       $('[data-places]').replaceChildren(...top.map((p) => {
         const li = document.createElement('li');
         li.textContent = `${placeName(p)} · ${p.visits.toLocaleString()}`;
         return li;
       }));
+      fillAll(sorted, total, countries);
       if (since) {
         const d = new Date(since + 'T00:00:00Z').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
         $('[data-note]').textContent = `Counting since ${d}.`;
@@ -226,6 +237,72 @@ const land = landDots();
         label.textContent = `You are here: ${placeName(you)}`;
       }
       redraw();
+    }
+
+    // "See all places": a dialog listing every place, grouped by country (most visits first).
+    // Uses the same data the globe already loaded, so it costs no extra request.
+    const dialog = $<HTMLDialogElement>('[data-all]');
+    const seeAll = $<HTMLButtonElement>('[data-see-all]');
+    const filter = $<HTMLInputElement>('[data-all-filter]');
+    const allList = $('[data-all-list]');
+    seeAll.addEventListener('click', () => {
+      filter.value = ''; applyFilter();
+      dialog.showModal();
+      allList.scrollTop = 0;
+    });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => seeAll.focus());
+    filter.addEventListener('input', applyFilter);
+
+    function fillAll(sorted: Place[], total: number, countries: number) {
+      if (!sorted.length) return;
+      seeAll.hidden = false;
+      seeAll.textContent = `See all ${plural(sorted.length, 'place')}`;
+      $('[data-all-sum]').textContent = `${plural(total, 'visit')} from ${plural(sorted.length, 'place')} in ${plural(countries, 'country').replace(/ys$/, 'ies')}`;
+      filter.hidden = sorted.length < 12;
+      const groups = new Map<string, Place[]>();
+      for (const p of sorted) {
+        const k = countryName(p.country) || 'Somewhere';
+        groups.set(k, [...(groups.get(k) ?? []), p]);
+      }
+      const sum = (ps: Place[]) => ps.reduce((s, p) => s + p.visits, 0);
+      const order = [...groups].sort((a, b) => sum(b[1]) - sum(a[1]) || a[0].localeCompare(b[0]));
+      allList.replaceChildren(...order.map(([country, ps]) => {
+        const sec = document.createElement('section');
+        sec.className = 'all-group';
+        sec.dataset.text = `${country} ${ps[0].country}`.toLowerCase();
+        const h = document.createElement('h3');
+        h.innerHTML = '<span></span><span class="n"></span>';
+        h.children[0].textContent = country;
+        h.children[1].textContent = sum(ps).toLocaleString();
+        const ol = document.createElement('ol');
+        for (const p of ps) {
+          const li = document.createElement('li');
+          li.dataset.text = `${p.city} ${country} ${p.country}`.toLowerCase();
+          li.innerHTML = '<span></span><span class="n"></span>';
+          li.children[0].textContent = (p.city || 'Somewhere in ' + country) + (p.you ? ' (you)' : '');
+          li.children[1].textContent = p.visits.toLocaleString();
+          if (p.you) li.classList.add('you');
+          ol.append(li);
+        }
+        sec.append(h, ol);
+        return sec;
+      }));
+    }
+    function applyFilter() {
+      const q = filter.value.trim().toLowerCase();
+      let any = false;
+      for (const sec of allList.querySelectorAll<HTMLElement>('.all-group')) {
+        const countryHit = !q || sec.dataset.text!.includes(q);
+        let shown = 0;
+        for (const li of sec.querySelectorAll<HTMLElement>('li')) {
+          li.hidden = !(countryHit || li.dataset.text!.includes(q));
+          if (!li.hidden) shown++;
+        }
+        sec.hidden = shown === 0;
+        any ||= shown > 0;
+      }
+      $('[data-all-empty]').hidden = any;
     }
 
     // Count this visit (once a day per browser), then load everyone's places.
@@ -292,5 +369,48 @@ const land = landDots();
   }
   .globe:active { cursor: grabbing; }
   .globe:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  .see-all {
+    all: unset; cursor: pointer; justify-self: start; display: inline-flex; align-items: center;
+    min-height: var(--tap); color: var(--accent); font-size: var(--text-sm); font-weight: var(--weight-medium);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .see-all[hidden] { display: none; }
+  .see-all:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .all {
+    width: min(28rem, calc(100vw - 2rem)); max-height: min(40rem, calc(100dvh - 2rem));
+    padding: var(--space-5); border: 0; border-radius: var(--radius);
+    background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    overflow: hidden; flex-direction: column; gap: var(--space-3);
+  }
+  .all[open] { display: flex; }
+  .all::backdrop { background: rgba(10, 4, 8, 0.7); backdrop-filter: blur(3px); }
+  .all h2 { font-size: var(--text-lg); margin: 0; padding-right: var(--tap); }
+  .close {
+    all: unset; position: absolute; top: var(--space-3); right: var(--space-3); width: var(--tap); height: var(--tap);
+    display: grid; place-items: center; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; border-radius: 50%;
+  }
+  .close:focus-visible { outline: 2px solid var(--focus); }
+  .all-sum { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
+  .all-filter {
+    width: 100%; min-height: var(--tap); padding: 0 var(--space-3); font: inherit; font-size: 1rem;
+    color: var(--text); background: var(--surface-sunken); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .all-filter[hidden] { display: none; }
+  .all-filter:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .all-list { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin-inline: calc(-1 * var(--space-2)); padding-inline: var(--space-2); }
+  .all-list :global(.all-group[hidden]), .all-list :global(.all-group li[hidden]) { display: none; }
+  .all-list :global(.all-group + .all-group) { margin-top: var(--space-4); }
+  .all-list :global(.all-group h3), .all-list :global(.all-group li) { display: flex; justify-content: space-between; gap: var(--space-3); }
+  .all-list :global(.all-group h3) {
+    margin: 0; padding-bottom: var(--space-1); border-bottom: 1px solid var(--border);
+    font-size: var(--text-sm); font-weight: var(--weight-bold);
+  }
+  .all-list :global(.all-group ol) { list-style: none; margin: 0; padding: 0; }
+  .all-list :global(.all-group li) { padding: var(--space-2) 0; font-size: var(--text-sm); color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  .all-list :global(.all-group li:last-child) { border-bottom: 0; }
+  .all-list :global(.all-group li.you) { color: var(--accent); font-weight: var(--weight-medium); }
+  .all-list :global(.n) { font-variant-numeric: tabular-nums; flex: none; }
+  .all-empty[hidden] { display: none; }
+  .all-empty { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
   .label { min-height: 1.5em; color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
 </style>
