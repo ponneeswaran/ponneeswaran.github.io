@@ -1,6 +1,7 @@
 ---
 import { nav, site } from '../data/site';
 import ThemeToggle from './ThemeToggle.astro';
+import Icon from './Icon.astro';
 
 const path = Astro.url.pathname;
 ---
@@ -15,7 +16,13 @@ const path = Astro.url.pathname;
         <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
-    <ThemeToggle />
+    <div class="actions">
+      <a class="contact-btn" href="/contact/" aria-label="Contact card with QR code" title="Contact card"
+        aria-current={path.startsWith('/contact') ? 'page' : undefined}>
+        <Icon name="contact" size={22} />
+      </a>
+      <ThemeToggle />
+    </div>
   </div>
 </header>
 
@@ -48,7 +55,17 @@ const path = Astro.url.pathname;
   }
   .nav a:hover { color: var(--text); }
   .nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
-  .bar :global(.theme-toggle) { grid-area: toggle; }
+  .actions { grid-area: toggle; display: flex; align-items: center; gap: var(--space-2); }
+  /* Same round button as the theme toggle, so the pair reads as one group. */
+  .contact-btn {
+    display: inline-grid; place-items: center;
+    width: var(--tap); height: var(--tap);
+    border: 1px solid var(--border); border-radius: var(--radius-full);
+    color: var(--text); text-decoration: none;
+    transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  }
+  .contact-btn:hover { background: var(--surface); }
+  .contact-btn[aria-current="page"] { border-color: var(--accent); }
 
   @media (min-width: 48rem) {
     .bar { grid-template-columns: auto 1fr auto; grid-template-areas: "brand nav toggle"; padding-block: var(--space-3); }
