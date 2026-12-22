@@ -15,7 +15,7 @@
     "run_worker_first": ["/api/*"]
   },
   "preview_urls": true,
-  // Visitor counts (rounded places + counts only, no IPs). Schema: migrations/0001_places.sql
+  // Visitor counts (rounded places + counts only, no IPs) and one bot total. Schema: migrations/
   "d1_databases": [
     { "binding": "DB", "database_name": "site-visitors", "database_id": "d80d5b2d-fcb2-416e-ab28-5545edfb5937" }
   ],

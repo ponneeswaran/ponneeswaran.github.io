@@ -2,7 +2,10 @@
 // visitor counter for the globe on the home page:
 //
 //   POST /api/visit     count one visit at the visitor's rough location (city level)
-//   GET  /api/visitors  the counts per place, for drawing the globe
+//   GET  /api/visitors  the counts per place, for drawing the globe, plus the bot total
+//
+// Visits that look automated (worker/bots.ts) don't touch the places. They only add to one
+// overall bot total.
 //
 // Privacy: the location comes from Cloudflare's own geo lookup (request.cf). The Worker never
 // stores IP addresses, user agents, cookies or one row per visit. Coordinates are rounded to
@@ -11,6 +14,9 @@
 // The live site (ponni.fourntech.com) is on GitHub Pages, so it calls this Worker cross-origin
 // on workers.dev.
 // Branch previews call their own copy on the same origin and write to a separate preview DB.
+
+import { isBot } from './bots';
+import { samePlace } from '../src/lib/same-place';
 
 // Just the bits of the Workers types this file uses, so it needs no extra packages.
 interface D1Stmt {
@@ -23,7 +29,11 @@ interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: { prepare(sql: string): D1Stmt };
 }
-type CfGeo = { latitude?: string; longitude?: string; city?: string; country?: string };
+type CfInfo = {
+  latitude?: string; longitude?: string; city?: string; country?: string;
+  asn?: number; asOrganization?: string;
+};
+type Row = { lat: number; lon: number; city: string | null; country: string | null; visits: number };
 
 // Sites allowed to count visits. Anything else (curl, other sites) gets a 403.
 // ponneeswaran.github.io now redirects to ponni.fourntech.com, but stays listed in case a page
@@ -33,7 +43,6 @@ const ALLOWED = [
   /^https:\/\/ponneeswaran\.github\.io$/,
   /^https:\/\/([a-z0-9-]+\.)?pnatara8\.workers\.dev$/,
 ];
-const BOT = /bot|crawl|spider|slurp|preview|fetch|monitor|headless|lighthouse|python|curl|wget|httpclient/i;
 
 const allowedOrigin = (req: Request) => {
   const o = req.headers.get('Origin');
@@ -59,11 +68,16 @@ const CACHE_MS = 60_000;
 async function visit(req: Request, env: Env) {
   const origin = allowedOrigin(req);
   if (!origin) return json({ error: 'forbidden' }, { status: 403 });
-  const ua = req.headers.get('User-Agent') ?? '';
-  const cf = (req as Request & { cf?: CfGeo }).cf;
+  const cf = (req as Request & { cf?: CfInfo }).cf;
+  if (isBot(req.headers.get('User-Agent'), cf?.asn, cf?.asOrganization)) {
+    await env.DB.prepare(
+      'INSERT INTO bots (id, visits) VALUES (1, 1) ON CONFLICT (id) DO UPDATE SET visits = visits + 1',
+    ).run();
+    return json({ counted: false }, { origin });
+  }
   const lat = Number(cf?.latitude);
   const lon = Number(cf?.longitude);
-  if (!ua || BOT.test(ua) || !Number.isFinite(lat) || !Number.isFinite(lon)) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
     return json({ counted: false }, { origin });
   }
   const place = {
@@ -85,18 +99,31 @@ async function visit(req: Request, env: Env) {
   return json({ counted: true, you: place }, { origin });
 }
 
+// Adds up rows that are the same city. Rows come busiest first, so the busiest one sets the dot.
+function mergePlaces(rows: Row[]) {
+  const merged: Row[] = [];
+  for (const row of rows) {
+    const same = merged.find((m) => samePlace(m, row));
+    if (same) same.visits += row.visits;
+    else merged.push({ ...row });
+  }
+  return merged.sort((a, b) => b.visits - a.visits);
+}
+
 async function visitors(env: Env) {
   if (!cached || Date.now() - cached.at > CACHE_MS) {
     const { results } = await env.DB.prepare(
       'SELECT lat, lon, city, country, visits FROM places ORDER BY visits DESC LIMIT 2000',
-    ).all<{ lat: number; lon: number; city: string | null; country: string | null; visits: number }>();
+    ).all<Row>();
     const since = await env.DB.prepare('SELECT MIN(first_seen) AS since FROM places').first<string>('since');
+    const bots = await env.DB.prepare('SELECT visits FROM bots').first<number>('visits');
     cached = {
       at: Date.now(),
       body: {
         since,
+        bots: bots ?? 0,
         // Compact rows: [lat, lon, visits, city, country]
-        places: results.map((r) => [r.lat, r.lon, r.visits, r.city ?? '', r.country ?? '']),
+        places: mergePlaces(results).map((r) => [r.lat, r.lon, r.visits, r.city ?? '', r.country ?? '']),
       },
     };
   }
