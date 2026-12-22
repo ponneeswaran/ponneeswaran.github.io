@@ -18,6 +18,7 @@ const land = landDots();
     <ol class="places" data-places aria-label="Top places"></ol>
     <button type="button" class="see-all" data-see-all hidden aria-haspopup="dialog">See all places</button>
     <p class="note" data-note>Every visit lights up a dot on the globe.</p>
+    <p class="fine" data-bots hidden></p>
     <p class="fine">Counted once a day per browser. Only your nearest city is kept, never your IP address.</p>
   </div>
   <figure class="globe-wrap">
@@ -43,6 +44,8 @@ const land = landDots();
 </section>
 
 <script>
+  import { samePlace } from '../lib/same-place';
+
   type Place = { lat: number; lon: number; visits: number; city: string; country: string; you?: boolean };
 
   const canvas = document.querySelector<HTMLCanvasElement>('[data-globe]');
@@ -209,8 +212,13 @@ const land = landDots();
     const plural = (n: number, w: string) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
     const describe = (p: Place) => `${placeName(p)}: ${plural(p.visits, 'visit')}${p.you ? ' (you are here)' : ''}`;
 
-    function show(list: Place[], since: string | null) {
+    function show(list: Place[], since: string | null, bots: number) {
       places = list;
+      if (bots > 0) {
+        const line = $('[data-bots]');
+        line.hidden = false;
+        line.textContent = `Not included: ${plural(bots, 'visit')} from bots and data centers.`;
+      }
       const total = list.reduce((s, p) => s + p.visits, 0);
       const countries = new Set(list.map((p) => p.country).filter(Boolean)).size;
       if (total > 0) {
@@ -328,14 +336,14 @@ const land = landDots();
       try {
         const res = await fetch(`${base}/visitors`, fresh ? { cache: 'reload' } : {});
         if (!res.ok) throw new Error(String(res.status));
-        const data: { since: string | null; places: [number, number, number, string, string][] } = await res.json();
+        const data: { since: string | null; bots?: number; places: [number, number, number, string, string][] } = await res.json();
         const list: Place[] = data.places.map(([lat, lon, visits, city, country]) => ({ lat, lon, visits, city, country }));
         if (you) {
-          const mine = list.find((p) => p.lat === you!.lat && p.lon === you!.lon);
+          const mine = list.find((p) => samePlace(p, you!));
           if (mine) mine.you = true;
           else list.push({ ...you, visits: 1, you: true });
         }
-        show(list, data.since);
+        show(list, data.since, data.bots ?? 0);
       } catch {
         $('[data-note]').textContent = 'The visitor counter is taking a break. The globe still spins.';
       }
