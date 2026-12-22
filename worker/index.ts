@@ -8,7 +8,8 @@
 // stores IP addresses, user agents, cookies or one row per visit. Coordinates are rounded to
 // 0.1° (about 10 km) and only a running count per rounded place is kept, in D1.
 //
-// The live site is on GitHub Pages, so it calls this Worker cross-origin on workers.dev.
+// The live site (ponni.fourntech.com) is on GitHub Pages, so it calls this Worker cross-origin
+// on workers.dev.
 // Branch previews call their own copy on the same origin and write to a separate preview DB.
 
 // Just the bits of the Workers types this file uses, so it needs no extra packages.
@@ -25,7 +26,10 @@ interface Env {
 type CfGeo = { latitude?: string; longitude?: string; city?: string; country?: string };
 
 // Sites allowed to count visits. Anything else (curl, other sites) gets a 403.
+// ponneeswaran.github.io now redirects to ponni.fourntech.com, but stays listed in case a page
+// was already open there.
 const ALLOWED = [
+  /^https:\/\/ponni\.fourntech\.com$/,
   /^https:\/\/ponneeswaran\.github\.io$/,
   /^https:\/\/([a-z0-9-]+\.)?pnatara8\.workers\.dev$/,
 ];

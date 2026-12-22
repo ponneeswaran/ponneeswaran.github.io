@@ -1,4 +1,4 @@
-// Cloudflare Worker config. The live site is deployed from master by GitHub Pages
+// Cloudflare Worker config. The live site (ponni.fourntech.com) is deployed from master by GitHub Pages
 // (.github/workflows/deploy.yml); this Worker serves branch/PR preview links, and its
 // production copy on workers.dev also hosts the visitor counter API for the home page globe.
 // The Worker's build settings in the Cloudflare dashboard must run `npm run build` first,
