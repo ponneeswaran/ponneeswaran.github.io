@@ -11,7 +11,7 @@
 // stores IP addresses, user agents, cookies or one row per visit. Coordinates are rounded to
 // 0.1° (about 10 km) and only a running count per rounded place is kept, in D1.
 //
-// The live site (ponni.fourntech.com) is on GitHub Pages, so it calls this Worker cross-origin
+// The live site (ponnesh.fourntech.com) is on GitHub Pages, so it calls this Worker cross-origin
 // on workers.dev.
 // Branch previews call their own copy on the same origin and write to a separate preview DB.
 
@@ -36,9 +36,10 @@ type CfInfo = {
 type Row = { lat: number; lon: number; city: string | null; country: string | null; visits: number };
 
 // Sites allowed to count visits. Anything else (curl, other sites) gets a 403.
-// ponneeswaran.github.io now redirects to ponni.fourntech.com, but stays listed in case a page
-// was already open there.
+// ponneeswaran.github.io and ponni.fourntech.com (the first custom domain) now redirect to
+// ponnesh.fourntech.com, but stay listed in case a page was already open there.
 const ALLOWED = [
+  /^https:\/\/ponnesh\.fourntech\.com$/,
   /^https:\/\/ponni\.fourntech\.com$/,
   /^https:\/\/ponneeswaran\.github\.io$/,
   /^https:\/\/([a-z0-9-]+\.)?pnatara8\.workers\.dev$/,
