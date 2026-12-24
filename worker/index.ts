@@ -36,11 +36,10 @@ type CfInfo = {
 type Row = { lat: number; lon: number; city: string | null; country: string | null; visits: number };
 
 // Sites allowed to count visits. Anything else (curl, other sites) gets a 403.
-// ponnesh.fourntech.com (the previous address) and ponneeswaran.github.io redirect to
-// ponnesh.velagam.co.in, but stay listed in case a page was already open there.
+// ponneeswaran.github.io now redirects to ponnesh.velagam.co.in, but stays listed in case a page
+// was already open there.
 const ALLOWED = [
   /^https:\/\/ponnesh\.velagam\.co\.in$/,
-  /^https:\/\/ponnesh\.fourntech\.com$/,
   /^https:\/\/ponneeswaran\.github\.io$/,
   /^https:\/\/([a-z0-9-]+\.)?pnatara8\.workers\.dev$/,
 ];
