@@ -8,10 +8,15 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Picture shown when the link is shared: a file name in public/og/, made by scripts/og-images.mjs. */
+  image?: 'home' | 'coins' | 'sketches' | (string & {});
+  /** Set on blog posts, which are shared as articles. */
+  published?: Date;
 }
 
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, image = 'home', published } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -24,7 +29,18 @@ const fullTitle = title ? `${title} · ${site.name}` : site.name;
     <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={url} />
+    <!-- Link previews (WhatsApp, LinkedIn, X...) -->
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(`/og/${image}.jpg`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <!-- Apply a saved theme before first paint, so there's no flash -->
     <script is:inline>
