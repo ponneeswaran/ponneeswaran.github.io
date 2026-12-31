@@ -4,6 +4,7 @@ import { feature } from 'topojson-client';
 import { geoEqualEarth, geoPath, geoArea, geoCentroid } from 'd3-geo';
 import world from 'world-atlas/countries-110m.json';
 import worldDetailed from 'world-atlas/countries-50m.json';
+import indiaBorders from '../data/india-borders.json';
 import type { Coin } from './coins';
 
 // Numista issuer names (year ranges stripped) that differ from the map's country names.
@@ -63,11 +64,19 @@ export function regionFor(issuer: string, names: Set<string>): string | undefine
 
 export const displayName = (region: string) => DISPLAY[region] ?? region;
 
+// India and its neighbours use borders that follow India's official map (scripts/india-map.mjs).
+// Indian law requires that of any map of India, so don't go back to the world-atlas shapes for these.
+const withIndiaBorders = (f: any) => {
+  const coordinates = (indiaBorders as Record<string, number[][][][]>)[f.properties.name];
+  return coordinates ? { ...f, geometry: { type: 'MultiPolygon', coordinates } } : f;
+};
+
 export function buildMap(coins: Coin[]) {
   // Coarse shapes keep the page light; the detailed set only supplies names and
   // positions for small countries that the coarse set leaves out.
   const coarse = (feature(world as any, (world as any).objects.countries) as any).features
-    .filter((f: any) => f.properties.name !== 'Antarctica');
+    .filter((f: any) => f.properties.name !== 'Antarctica')
+    .map(withIndiaBorders);
   const detailed = (feature(worldDetailed as any, (worldDetailed as any).objects.countries) as any).features
     .filter((f: any) => f.properties.name !== 'Antarctica');
   const features = coarse;
@@ -93,11 +102,14 @@ export function buildMap(coins: Coin[]) {
   const projection = geoEqualEarth().fitExtent([[4, 4], [width - 4, height - 4]], { type: 'FeatureCollection', features } as any);
   const path = geoPath(projection).digits(0);
 
+  // Finer steps where the shape has to be right.
+  const finePath = geoPath(projection).digits(1);
+
   const level = (n: number) => (n >= 50 ? 4 : n >= 10 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0);
   const countries = features.map((f: any) => {
     const name: string = f.properties.name;
     const count = counts.get(name) ?? 0;
-    return { name, label: displayName(name), count, level: level(count), d: path(f) ?? '' };
+    return { name, label: displayName(name), count, level: level(count), d: (name in indiaBorders ? finePath : path)(f) ?? '' };
   });
 
   // Small countries vanish at this scale, so give the ones with coins a dot.
