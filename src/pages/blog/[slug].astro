@@ -44,10 +44,8 @@ const { Content } = await render(post);
   /* Larger type on desktop keeps the full-width lines easy to follow. */
   @media (min-width: 64rem) { .body { font-size: var(--text-md); line-height: 1.8; } }
   .body :global(p), .body :global(ol), .body :global(ul) { margin: 0 0 var(--space-5); }
-  /* Justified from tablet width up; phone lines are too short and would show wide gaps. */
-  @media (min-width: 48rem) {
-    .body :global(p), .body :global(li) { text-align: justify; hyphens: auto; }
-  }
+  /* Justified at every screen size; hyphenation keeps the word gaps small on phones. */
+  .body :global(p), .body :global(li) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
   .body :global(h2) { margin: var(--space-7) 0 var(--space-4); }
   .body :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
   .body :global(strong) { color: var(--text); font-weight: var(--weight-bold); }
