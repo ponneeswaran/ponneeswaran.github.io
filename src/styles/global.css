@@ -111,3 +111,7 @@ h3 { font-size: var(--text-md); }
     --mahogany-edge: inset 0 0 0 1px rgb(0 0 0 / 0.3), inset 1px 1px 0 1px rgb(255 215 185 / 0.22), 0 0 0 1px rgb(255 200 160 / 0.08);
   }
 }
+
+/* Shown only when a coin photo from Numista failed to load (see the script in Base.astro). */
+.photo-note { display: none; color: var(--text-muted); font-size: var(--text-sm); margin: 0 0 var(--space-4); }
+.coin-photos-missing .photo-note { display: block; }
