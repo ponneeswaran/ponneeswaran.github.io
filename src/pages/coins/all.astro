@@ -10,7 +10,7 @@ const { coins } = coinData;
 const map = buildMap(coins);
 const regionLabels = Object.fromEntries(map.countries.filter((c) => c.count).map((c) => [c.name, displayName(c.name)]));
 ---
-<Base title="All coins · Coin collection" description="Every coin in Ponneeswaran's collection, searchable by country and collection.">
+<Base image="coins" title="All coins · Coin collection" description="Every coin in Ponneeswaran's collection, searchable by country and collection.">
   <p class="crumb"><a href="/coins/">← The coin hall</a></p>
   <PageHeader eyebrow="Cabinet" title="The whole collection" lede="Every coin in one case. Search, or narrow it down by country and collection." />
   {coins.length === 0 ? (

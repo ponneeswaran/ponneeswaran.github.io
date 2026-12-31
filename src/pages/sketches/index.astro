@@ -12,7 +12,7 @@ const featured = sketches.find((s) => s.featured) ?? sketches[0];
 const coverPiece = sketches.find((s) => s.slug === 'name-graffiti');
 const ordered = [featured, ...sketches.filter((s) => s !== featured)].filter((s) => s !== coverPiece);
 ---
-<Base title="Pencil sketches" description="Flip through Ponneeswaran's sketchbook of pencil, ink and charcoal drawings.">
+<Base image="sketches" title="Pencil sketches" description="Flip through Ponneeswaran's sketchbook of pencil, ink and charcoal drawings.">
   <DeskIntro />
   <div class="top">
     <h1 class="title">Sketchbook</h1>

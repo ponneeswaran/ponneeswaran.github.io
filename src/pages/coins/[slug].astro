@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { cabinet } = Astro.props as { cabinet: Cabinet };
 const lede = `${cabinet.coins.length.toLocaleString('en-IN')} coins from ${cabinet.countries} ${cabinet.countries === 1 ? 'country' : 'countries'}. Tap a coin to see it up close.`;
 ---
-<Base title={`${cabinet.name} · Coin collection`} description={`${cabinet.name}: ${lede}`}>
+<Base image="coins" title={`${cabinet.name} · Coin collection`} description={`${cabinet.name}: ${lede}`}>
   <p class="crumb"><a href="/coins/">← The coin hall</a></p>
   <PageHeader eyebrow="Cabinet" title={cabinet.name} lede={lede} />
   <DisplayCase coins={cabinet.coins} />
