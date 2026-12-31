@@ -112,6 +112,16 @@ h3 { font-size: var(--text-md); }
   }
 }
 
+/* Banknotes: a rounded rectangle in the note's own proportions, never cropped. Their photo addresses
+   end in "#note" (see markNote in lib/coins.ts). !important because a note's shape always wins over the
+   round coin styling of whatever it sits in. Places can set --note-radius to suit their size. */
+img[src$="#note"] {
+  height: auto !important; max-height: 100%;
+  aspect-ratio: auto 2 / 1 !important; /* 2:1 only until the photo's own size is known */
+  object-fit: contain !important;
+  border-radius: var(--note-radius, 6px) !important;
+}
+
 /* Shown only when a coin photo from Numista failed to load (see the script in Base.astro). */
 .photo-note { display: none; color: var(--text-muted); font-size: var(--text-sm); margin: 0 0 var(--space-4); }
 .coin-photos-missing .photo-note { display: block; }

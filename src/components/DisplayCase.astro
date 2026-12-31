@@ -1,12 +1,13 @@
 ---
 // A museum display case: coins on velvet with brass label plaques, 24 per page.
+// Banknotes are shown whole, as rounded rectangles, in the same row height as coins.
 // Tapping a coin opens it large; tapping the large coin shows the reverse
 // (where the design usually is) and flips to the obverse.
 // Coins are ordered and grouped by face value (each currency kept apart).
 // ?coin=<Numista collection id> opens on that coin's page and shows it up close.
 // With `filters`, adds search plus country and collection dropdowns (and honours
 // ?country=, ?collection= and ?region= in the URL).
-import { gradeLabels, details, face, flipAxis, countries, collections, byFaceValue, groupOrigin, type Coin } from '../lib/coins';
+import { gradeLabels, isNote, details, face, flipAxis, countries, collections, byFaceValue, groupOrigin, type Coin } from '../lib/coins';
 import CoinFlip from './CoinFlip.astro';
 
 interface Props {
@@ -43,7 +44,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
     <button type="button" class="chip" data-chip hidden><span data-chip-name></span> <span aria-hidden="true">✕</span><span class="sr-only">Clear country</span></button>
   </div>
 
-  <p class="photo-note" role="status">Some coin photos could not be loaded from Numista just now, so a drawn coin stands in for them.</p>
+  <p class="photo-note" role="status">Some coin photos could not be loaded from Numista just now, so drawings stand in for them.</p>
 
   <div class="velvet">
     <ul class="coins" data-list>
@@ -77,9 +78,10 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
               data-obverse={d.obverseLarge ?? ''}
               data-reverse={d.reverseLarge ?? ''}
               data-axis={flipAxis(c)}
+              data-note={isNote(c) ? '' : undefined}
               data-url={c.url ?? ''}
             >
-              <span class="mount">
+              <span class:list={['mount', isNote(c) && 'mount--note']}>
                 {face(c) ? <CoinFlip coin={c} /> : <span class="blank">No photo</span>}
               </span>
               <span class="plaque">
@@ -192,6 +194,10 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       const b = (e.target as Element).closest<HTMLButtonElement>('.coin');
       if (!b) return;
       const d = b.dataset;
+      const note = d.note !== undefined;
+      flip.classList.toggle('is-note', note);
+      flip.style.aspectRatio = '';
+      flip.setAttribute('aria-label', note ? 'Flip banknote' : 'Flip coin');
       front.src = d.reverse || d.obverse || '';
       back.src = d.obverse || '';
       flip.classList.remove('flipped');
@@ -202,7 +208,7 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       facts.replaceChildren();
       const rows: [string, string | undefined][] = [
         ['Country', d.issuer], ['Year', d.year], ['Grade', d.grade], ['Value', d.value],
-        ['Composition', d.composition], ['Diameter', d.size], ['Weight', d.weight],
+        ['Composition', d.composition], [note ? 'Width' : 'Diameter', d.size], ['Weight', d.weight],
       ];
       for (const [k, v] of rows) {
         if (!v) continue;
@@ -214,6 +220,11 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       link.hidden = !d.url;
       viewer.showModal();
       schedule();
+    });
+
+    // A large note takes the shape of its own photo; coins keep the square their circle fills.
+    front.addEventListener('load', () => {
+      if (flip.classList.contains('is-note')) flip.style.aspectRatio = `${front.naturalWidth} / ${front.naturalHeight}`;
     });
 
     // The large coin also turns on its own: reverse 5s, obverse 3s. A tap turns it now.
@@ -290,9 +301,16 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
     transition: transform var(--duration) var(--ease);
   }
   .coin:hover .mount { transform: translateY(-3px) scale(1.03); }
-  .mount :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
-  .mount :global(.coin-flip) { transform: scale(1.06); }
-  .mount :global(.coin-flip img) { transform: none; }
+  .mount :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  /* Zoom the coin or the whole flip, never a flip's own sides: that would undo their turn under reduced motion */
+  .mount > :global(img), .mount > :global(.coin-flip) { transform: scale(1.06); }
+  /* Notes: no round mount. As wide as the column allows, in a box as tall as a coin so labels line up. */
+  .mount--note { width: min(100%, 10rem); height: 7.5rem; aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+  .mount--note > :global(.coin-flip), .mount--note > :global(img) { transform: none; }
+  .mount--note :global(img) { box-shadow: 0 6px 12px rgba(0,0,0,0.5), 0 0 0 2px rgba(0,0,0,0.25); }
+  .spotlight .mount--note, .coin:focus-visible .mount--note { outline: none; }
+  .spotlight .mount--note :global(img) { outline: 3px solid #e8c77a; outline-offset: 5px; }
+  .coin:focus-visible .mount--note :global(img) { outline: 2px solid #e8c77a; outline-offset: 4px; }
   .blank { color: rgba(255,255,255,0.5); font-size: var(--text-xs); }
   .plaque {
     display: flex; flex-direction: column; gap: 1px; max-width: 100%;
@@ -322,6 +340,9 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
   .flip:disabled { cursor: default; }
   .face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; backface-visibility: hidden; transition: transform 0.6s var(--ease); box-shadow: 0 10px 24px rgba(0,0,0,0.35); background: #fff; }
   .face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+  .flip.is-note { --note-radius: 10px; width: 100%; aspect-ratio: 2 / 1; margin-top: var(--space-7); }
+  .is-note .face { display: grid; place-items: center; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+  .is-note .face img { transform: none; box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
   .back { transform: rotateY(180deg); }
   .flipped .front { transform: rotateY(-180deg); }
   .flipped .back { transform: rotateY(0deg); }

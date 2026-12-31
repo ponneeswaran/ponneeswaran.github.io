@@ -56,6 +56,8 @@ const seed = Array.from({ length: count }, (_, i) => first(images[i % images.len
   /* Coin photos sit on white: fill the tile with white so they read as tiles, not holes */
   .fit-contain .face { background: #fff; }
   .fit-contain .face img { object-fit: contain; padding: 6%; }
+  /* Banknotes: centred, so their rounded corners follow the note and not the tile */
+  .fit-contain .face img[src$="#note"] { position: absolute; inset: 0; margin: auto; width: 88%; padding: 0; }
   @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
 </style>
 

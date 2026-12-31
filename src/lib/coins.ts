@@ -29,7 +29,21 @@ export interface CoinData {
   coins: Coin[];
 }
 
-export const coinData = data as unknown as CoinData;
+/** Banknotes, as catalogued by Numista. Coins, tokens and medals are everything else. */
+export const isNote = (c: Coin) => c.category === 'banknote';
+
+/**
+ * A note's photo address carries a "#note" marker (browsers don't send it to Numista). It is how
+ * global.css knows to draw a rounded rectangle instead of a coin's circle, and how Base.astro picks
+ * the drawn note when a photo can't load, wherever the photo ends up, including in page scripts.
+ */
+const markNote = (c: Coin, url?: string) => (url && isNote(c) ? `${url}#note` : url);
+
+const raw = data as unknown as CoinData;
+export const coinData: CoinData = {
+  ...raw,
+  coins: raw.coins.map((c) => ({ ...c, obverse: markNote(c, c.obverse), reverse: markNote(c, c.reverse) })),
+};
 
 export const gradeLabels: Record<string, string> = {
   g: 'Good',
@@ -81,8 +95,8 @@ const typeCache = types as Record<string, { obverseLarge?: string; reverseLarge?
 export function details(c: Coin) {
   const t = (c.typeId && typeCache[String(c.typeId)]) || {};
   return {
-    obverseLarge: t.obverseLarge ?? c.obverse,
-    reverseLarge: t.reverseLarge ?? c.reverse,
+    obverseLarge: t.obverseLarge ? markNote(c, t.obverseLarge) : c.obverse,
+    reverseLarge: t.reverseLarge ? markNote(c, t.reverseLarge) : c.reverse,
     weight: t.weight,
     size: t.size,
   };

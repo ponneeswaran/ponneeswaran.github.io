@@ -3,7 +3,7 @@
 // the glass and a brass plaque. The whole cabinet links to its display case.
 // Given `pool` (coin id -> place in the hall's photo pool), the 5 coins are re-picked at
 // random on every visit by the hall's script; without JS the fixed spread-out 5 stay.
-import { preview, type Cabinet } from '../lib/coins';
+import { preview, isNote, type Cabinet } from '../lib/coins';
 import CoinFlip from './CoinFlip.astro';
 interface Props { cabinet: Cabinet; href: string; label?: string; class?: string; pool?: Map<number, number> }
 const { cabinet, href, label, class: cls, pool } = Astro.props;
@@ -14,7 +14,7 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
 <a class:list={['cabinet', cls]} href={href} data-pool={poolIds}>
   <span class="glass">
     <span class="shelf">
-      {shown.map((c) => <span class="slot"><CoinFlip coin={c} /></span>)}
+      {shown.map((c) => <span class:list={['slot', isNote(c) && 'slot--note']}><CoinFlip coin={c} /></span>)}
     </span>
   </span>
   <span class="plaque">
@@ -45,6 +45,8 @@ const fmt = (n: number) => n.toLocaleString('en-IN');
   .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); align-items: center; }
   .slot { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.55); }
   .slot :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #2a0d1a; }
+  .slot--note { --note-radius: 3px; display: grid; place-items: center; box-shadow: none; }
+  .slot--note :global(img) { box-shadow: 0 3px 6px rgba(0,0,0,0.55); }
   .plaque {
     align-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
     padding: 6px 14px; border-radius: 4px;
