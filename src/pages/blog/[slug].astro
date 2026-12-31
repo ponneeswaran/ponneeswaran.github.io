@@ -23,12 +23,18 @@ const image = existsSync(`public/og/${post.id}.jpg`) ? post.id : post.data.cover
   <article class="article">
     <header class="head">
       <h1>{post.data.title}</h1>
-      <p class="meta">
-        <a href={`/blog/?category=${post.data.category}`}>{categories[post.data.category].label}</a>{" "}
-        <span aria-hidden="true">·</span>{" "}
-        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>{" "}
-        <span aria-hidden="true">·</span> {readingTime(post)} min read<span data-views hidden></span>
-      </p>
+      <div class="meta-row">
+        <p class="meta">
+          <a href={`/blog/?category=${post.data.category}`}>{categories[post.data.category].label}</a>{" "}
+          <span aria-hidden="true">·</span>{" "}
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>{" "}
+          <span aria-hidden="true">·</span> {readingTime(post)} min read
+        </p>
+        <div class="tally">
+          <span class="views" data-views hidden></span>
+          <PostReactions slug={post.id} compact />
+        </div>
+      </div>
     </header>
     {needsDisclaimer(post.data.category) && <PostDisclaimer />}
     <div class="long-text body">
@@ -49,6 +55,11 @@ const image = existsSync(`public/og/${post.id}.jpg`) ? post.id : post.data.cover
   .article { padding-block: var(--space-7) var(--space-8); }
   .head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
   .back { display: inline-block; margin-top: var(--space-5); font-size: var(--text-sm); }
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) 0.3em; }
+  /* View count and thumbs stay together: beside the date, or on their own line on phones. */
+  .tally { display: flex; align-items: center; gap: var(--space-4); }
+  .views { font-size: var(--text-sm); color: var(--text-muted); white-space: nowrap; }
+  @media (min-width: 48rem) { .views::before { content: '· '; } }
   .meta { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
   .meta a { color: var(--accent); text-underline-offset: 0.2em; }
   /* A coin from the collection, inline in a post, linking to it in the museum. */
