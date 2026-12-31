@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 92" width="800" height="368">
+  <!-- Drawn stand-in for a banknote photo that didn't load. Our own drawing, not a real note. -->
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0d5bd"/><stop offset="0.5" stop-color="#c9bb9c"/><stop offset="1" stop-color="#ab9a7a"/>
+    </linearGradient>
+    <pattern id="w" width="12" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3Q3 0 6 3T12 3" fill="none" stroke="#5f5039" stroke-opacity="0.22" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="200" height="92" fill="url(#p)"/>
+  <rect x="7" y="7" width="186" height="78" rx="3" fill="url(#w)" stroke="#5f5039" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="10.5" y="10.5" width="179" height="71" rx="2" fill="none" stroke="#5f5039" stroke-opacity="0.35" stroke-width="0.7"/>
+  <g fill="#c4b596" stroke="#5f5039" stroke-opacity="0.45" stroke-width="0.9">
+    <ellipse cx="100" cy="46" rx="33" ry="29"/><circle cx="35" cy="46" r="13"/><circle cx="165" cy="46" r="13"/>
+  </g>
+  <g fill="none" stroke="#5f5039" stroke-opacity="0.4" stroke-width="0.7" stroke-dasharray="1.5 2">
+    <ellipse cx="100" cy="46" rx="29" ry="25"/><circle cx="35" cy="46" r="10"/><circle cx="165" cy="46" r="10"/>
+  </g>
+  <path d="M100 27 104.7 41.5H120L107.6 50.5 112.3 65 100 56 87.7 65 92.4 50.5 80 41.5H95.3Z" fill="#8a795c" stroke="#e3d8c1" stroke-opacity="0.55" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

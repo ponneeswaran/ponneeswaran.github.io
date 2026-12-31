@@ -2,6 +2,7 @@
 // A coin that turns over on its own: reverse for 5s, then obverse for 3s, round and round.
 // CSS-only, so a page of coins costs nothing in JavaScript. Coins with one photo just sit still.
 // It turns the way the real coin does: coin alignment (↑↓) top-to-bottom, medal alignment (↑↑) side-to-side.
+// Banknotes turn side-to-side, each side a rounded rectangle of its own proportions, centred.
 // Reduced motion: the reverse stays up.
 import { flipAxis, type Coin } from '../lib/coins';
 interface Props { coin: Coin; class?: string }
@@ -28,6 +29,7 @@ const delay = -((coin.id * 7) % 16) * 0.5;
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     animation: 8s cubic-bezier(0.4, 0, 0.2, 1) var(--cf-delay, 0s) infinite;
   }
+  .coin-flip .cf-face[src$="#note"] { margin: auto; }
   .coin-flip .cf-rev { animation-name: cf-rev; }
   .coin-flip .cf-obv { animation-name: cf-obv; transform: rotateY(180deg); }
   .coin-flip--x .cf-rev { animation-name: cf-rev-x; }
