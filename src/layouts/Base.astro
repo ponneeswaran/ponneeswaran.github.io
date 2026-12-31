@@ -46,6 +46,16 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
     </script>
+    <!-- Coin photos come from Numista. If one can't load, show a drawn coin instead of a broken-image icon.
+         Error events don't bubble, so this listens in the capture phase, before any photo is requested. -->
+    <script is:inline>
+      document.addEventListener('error', (e) => {
+        const img = e.target;
+        if (!(img instanceof HTMLImageElement) || !/^https:\/\/([a-z-]+\.)?numista\.com\//.test(img.src)) return;
+        img.src = '/coin-placeholder.svg';
+        document.documentElement.classList.add('coin-photos-missing');
+      }, true);
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

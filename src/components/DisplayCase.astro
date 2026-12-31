@@ -43,6 +43,8 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
     <button type="button" class="chip" data-chip hidden><span data-chip-name></span> <span aria-hidden="true">✕</span><span class="sr-only">Clear country</span></button>
   </div>
 
+  <p class="photo-note" role="status">Some coin photos could not be loaded from Numista just now, so a drawn coin stands in for them.</p>
+
   <div class="velvet">
     <ul class="coins" data-list>
       {groups.map((g, gi) => [
@@ -214,6 +216,19 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       schedule();
     });
 
+    // The large coin also turns on its own: reverse 5s, obverse 3s. A tap turns it now.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let turn: number | undefined;
+    const schedule = () => {
+      window.clearTimeout(turn);
+      if (flip.disabled || still.matches || !viewer.open) return;
+      turn = window.setTimeout(() => { flip.classList.toggle('flipped'); schedule(); },
+        flip.classList.contains('flipped') ? 3000 : 5000);
+    };
+    flip.addEventListener('click', () => { flip.classList.toggle('flipped'); schedule(); });
+    viewer.addEventListener('close', () => window.clearTimeout(turn));
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+
     // Deep link: ?coin=<id> turns to the page holding that coin, spotlights it and opens it.
     const wanted = params.get('coin');
     const target = wanted ? items.find((li) => li.dataset.id === wanted) : undefined;
@@ -227,18 +242,6 @@ const manyCurrencies = new Set(groups.map((g) => g.currency)).size > 1;
       target.scrollIntoView({ block: 'center' });
       target.querySelector<HTMLButtonElement>('.coin')?.click();
     }
-    // The large coin also turns on its own: reverse 5s, obverse 3s. A tap turns it now.
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let turn: number | undefined;
-    const schedule = () => {
-      window.clearTimeout(turn);
-      if (flip.disabled || still.matches || !viewer.open) return;
-      turn = window.setTimeout(() => { flip.classList.toggle('flipped'); schedule(); },
-        flip.classList.contains('flipped') ? 3000 : 5000);
-    };
-    flip.addEventListener('click', () => { flip.classList.toggle('flipped'); schedule(); });
-    viewer.addEventListener('close', () => window.clearTimeout(turn));
-    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
   }
 </script>
 

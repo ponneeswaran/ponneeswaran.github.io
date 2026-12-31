@@ -41,6 +41,7 @@ const updatedText = updated
       </section>
 
       <h2 class="section-title">Cabinets</h2>
+      <p class="photo-note" role="status">Some coin photos could not be loaded from Numista just now, so a drawn coin stands in for them.</p>
       <div class="hall grid-12">
         {halls.map((c) => <Cabinet class="md:span-6" cabinet={c} href={`/coins/${c.slug}/`} pool={poolIndex} />)}
         <Cabinet class="md:span-6" cabinet={everything} href="/coins/all/" label="The whole collection" pool={poolIndex} />
