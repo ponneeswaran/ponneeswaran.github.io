@@ -35,12 +35,17 @@ const { Content } = await render(post);
   /* Cover banner fades into the page background at the bottom; the article rises over it. */
   :global(.hero) { --fade-to: var(--bg); height: clamp(10rem, 28vw, 18rem); margin-top: var(--space-3); border-radius: var(--radius); }
   :global(.hero) + .article { margin-top: calc(-1 * var(--space-5)); position: relative; padding-top: 0; }
-  .article { max-width: var(--measure); padding-block: var(--space-7) var(--space-8); }
+  /* The article fills the page column, so text and cover image share the same edges. */
+  .article { padding-block: var(--space-7) var(--space-8); }
   .head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
   .back { display: inline-block; margin-top: var(--space-5); font-size: var(--text-sm); }
   .meta { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
-  .body { font-size: 1.0625rem; line-height: 1.75; }
+  .body { max-width: none; font-size: 1.0625rem; line-height: 1.75; }
+  /* Larger type on desktop keeps the full-width lines easy to follow. */
+  @media (min-width: 64rem) { .body { font-size: var(--text-md); line-height: 1.8; } }
   .body :global(p), .body :global(ol), .body :global(ul) { margin: 0 0 var(--space-5); }
+  /* Justified at every screen size; hyphenation keeps the word gaps small on phones. */
+  .body :global(p), .body :global(li) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
   .body :global(h2) { margin: var(--space-7) 0 var(--space-4); }
   .body :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
   .body :global(strong) { color: var(--text); font-weight: var(--weight-bold); }
