@@ -52,9 +52,13 @@ You can ask me what personal data I hold about you, and ask me to correct or del
 
 [Contact me](/contact/) with any privacy question, request or complaint. If you are not satisfied, you may also have the right to complain to the data protection authority where you live. In India, that is the Data Protection Board of India, as the Digital Personal Data Protection Act, 2023 comes into force.
 
-## Children
+## Children and young readers
 
-The site isn't aimed at children, and I don't knowingly collect their personal data.
+This site is for a general audience. Anyone curious about coins, history or drawing is welcome to look around, and that includes young readers. It isn't designed specifically for children. Reading it needs no account and no personal details.
+
+I don't knowingly collect personal data from children. The counters above work the same way for every reader and don't know anyone's age. Twitch and YouTube have their own age rules.
+
+If you are under 18, please ask a parent or guardian to write to me instead of emailing me yourself. If you think a child has sent me personal details, [contact me](/contact/) and I will delete them.
 
 ## Changes
 
