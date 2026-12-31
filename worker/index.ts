@@ -3,6 +3,7 @@
 //
 //   POST /api/visit     count one visit at the visitor's rough location (city level)
 //   GET  /api/visitors  the counts per place, for drawing the globe, plus the bot total
+//   GET, POST /api/post views and thumbs up/down for a blog post (worker/posts.ts)
 //
 // Visits that look automated (worker/bots.ts) don't touch the places. They only add to one
 // overall bot total.
@@ -16,6 +17,7 @@
 // Branch previews call their own copy on the same origin and write to a separate preview DB.
 
 import { isBot } from './bots';
+import { post } from './posts';
 import { samePlace } from '../src/lib/same-place';
 
 // Just the bits of the Workers types this file uses, so it needs no extra packages.
@@ -25,7 +27,7 @@ interface D1Stmt {
   all<T>(): Promise<{ results: T[] }>;
   first<T>(column: string): Promise<T | null>;
 }
-interface Env {
+export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: { prepare(sql: string): D1Stmt };
 }
@@ -110,6 +112,19 @@ function mergePlaces(rows: Row[]) {
   return merged.sort((a, b) => b.visits - a.visits);
 }
 
+async function blogPost(req: Request, env: Env) {
+  const origin = allowedOrigin(req);
+  if (req.method === 'POST' && !origin) return json({ error: 'forbidden' }, { status: 403 });
+  const agent = req.headers.get('User-Agent');
+  const cf = (req as Request & { cf?: CfInfo }).cf;
+  const totals = await post(req, env, {
+    views: !isBot(agent, cf?.asn, cf?.asOrganization),
+    // Pressing a button is a person's act, so a vote from an office VPN in a data center counts.
+    votes: !isBot(agent),
+  });
+  return totals ? json(totals, { origin }) : json({ error: 'bad request' }, { status: 400, origin });
+}
+
 async function visitors(env: Env) {
   if (!cached || Date.now() - cached.at > CACHE_MS) {
     const { results } = await env.DB.prepare(
@@ -147,6 +162,7 @@ export default {
         }
         if (url.pathname === '/api/visit' && req.method === 'POST') return await visit(req, env);
         if (url.pathname === '/api/visitors' && req.method === 'GET') return await visitors(env);
+        if (url.pathname === '/api/post' && (req.method === 'GET' || req.method === 'POST')) return await blogPost(req, env);
         return json({ error: 'not found' }, { status: 404 });
       } catch (err) {
         console.error(err);

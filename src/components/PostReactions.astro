@@ -1,0 +1,124 @@
+---
+// Thumbs up / thumbs down at the end of a blog post, and the view count beside its date
+// (the page's [data-views] element). Totals come from worker/posts.ts.
+// A browser adds one view per post per day and holds one vote per post, which can be changed or
+// taken back. The number of thumbs down isn't shown; it is only kept in the database.
+// Everything stays hidden until the counter answers, so a post reads normally without it.
+import Icon from './Icon.astro';
+import { visitorApi } from '../data/site';
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+<section class="reactions" data-reactions data-slug={slug} data-api={visitorApi} aria-label="Rate this post" hidden>
+  <p class="ask" data-ask>Did you like this post?</p>
+  <div class="buttons">
+    <button type="button" data-vote="up" aria-pressed="false" aria-label="Thumbs up">
+      <Icon name="thumb" /><span class="count" data-likes>0</span>
+    </button>
+    <button type="button" class="down" data-vote="down" aria-pressed="false" aria-label="Thumbs down">
+      <Icon name="thumb" />
+    </button>
+  </div>
+  <p class="visually-hidden" data-status role="status"></p>
+</section>
+
+<script>
+  type Vote = '' | 'up' | 'down';
+  const root = document.querySelector<HTMLElement>('[data-reactions]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const slug = root.dataset.slug!;
+    const base = location.hostname.endsWith('.workers.dev') ? '/api' : root.dataset.api!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-vote]')];
+    const ask = root.querySelector<HTMLElement>('[data-ask]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    // Storage can be missing or refuse to save (private browsing, blocked cookies).
+    const load = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+    const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
+    const plural = (n: number, w: string) => `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
+
+    const call = async (params: Record<string, string>, method: 'GET' | 'POST') => {
+      const res = await fetch(`${base}/post?${new URLSearchParams({ slug, ...params })}`, { method, keepalive: method === 'POST' });
+      if (!res.ok) throw new Error(String(res.status));
+      return (await res.json()) as { views: number; likes: number };
+    };
+
+    const saved = load(`post-vote:${slug}`);
+    let vote: Vote = saved === 'up' || saved === 'down' ? saved : '';
+    let likes = 0;
+
+    const show = () => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.vote === vote));
+      root.querySelector('[data-likes]')!.textContent = likes.toLocaleString();
+      buttons[0].setAttribute('aria-label', `Thumbs up, ${plural(likes, 'like')}`);
+    };
+
+    let busy = false;
+    for (const b of buttons) {
+      b.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        const before = { vote, likes };
+        const picked = b.dataset.vote as Vote;
+        const next: Vote = picked === vote ? '' : picked;
+        // Show it straight away, and put it back if the counter can't be reached.
+        likes = Math.max(0, likes + Number(next === 'up') - Number(vote === 'up'));
+        vote = next;
+        show();
+        try {
+          likes = (await call({ from: before.vote, to: next }, 'POST')).likes;
+          save(`post-vote:${slug}`, next);
+          ask.textContent = next ? 'Thanks for the feedback!' : 'Did you like this post?';
+          status.textContent = next ? 'Thanks for the feedback!' : 'Vote removed.';
+        } catch {
+          ({ vote, likes } = before);
+          ask.textContent = status.textContent = "That didn't save. Please try again.";
+        }
+        show();
+        busy = false;
+      });
+    }
+
+    (async () => {
+      const today = new Date().toISOString().slice(0, 10);
+      const fresh = load(`post-view:${slug}`) !== today;
+      try {
+        const totals = await call(fresh ? { view: '1' } : {}, fresh ? 'POST' : 'GET');
+        if (fresh) save(`post-view:${slug}`, today);
+        likes = totals.likes;
+        const views = document.querySelector<HTMLElement>('[data-views]');
+        if (views) { views.textContent = ` · ${plural(totals.views, 'view')}`; views.hidden = false; }
+        show();
+        root.hidden = false;
+      } catch {}
+    })();
+  }
+</script>
+
+<style>
+  .reactions {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-7); padding: var(--space-4) var(--space-5);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .reactions[hidden] { display: none; }
+  .ask { font-weight: var(--weight-medium); }
+  .buttons { display: flex; gap: var(--space-2); }
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-width: var(--tap); min-height: var(--tap); padding: 0 var(--space-4);
+    font: inherit; font-weight: var(--weight-medium); color: var(--text); cursor: pointer;
+    background: transparent; border: 1px solid var(--border); border-radius: var(--radius-full);
+    transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  }
+  @media (hover: hover) { button:hover { border-color: var(--accent); } }
+  button:focus-visible { border-radius: var(--radius-full); }
+  button[aria-pressed='true'] {
+    color: var(--accent); border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  button[aria-pressed='true'] :global(svg) { fill: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .down :global(svg) { transform: rotate(180deg); }
+  .count { font-variant-numeric: tabular-nums; }
+</style>
