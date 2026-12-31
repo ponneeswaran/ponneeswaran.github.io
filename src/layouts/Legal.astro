@@ -1,0 +1,14 @@
+---
+// Layout for the plain text pages (src/pages/privacy.md, disclaimer.md).
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+interface Props { frontmatter: { title: string; description: string; lede: string; updated: string } }
+const { title, description, lede, updated } = Astro.props.frontmatter;
+---
+<Base title={title} description={description}>
+  <PageHeader eyebrow="The small print" title={title} lede={lede} />
+  <article class="long-text">
+    <p class="muted">Last updated: {updated}</p>
+    <slot />
+  </article>
+</Base>

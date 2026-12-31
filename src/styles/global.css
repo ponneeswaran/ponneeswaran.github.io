@@ -60,7 +60,18 @@ h3 { font-size: var(--text-md); }
 .lede { font-size: var(--text-md); color: var(--text-muted); max-width: var(--measure); }
 .muted { color: var(--text-muted); }
 .prose { max-width: var(--measure); }
-.prose a, .text-link { color: var(--accent); text-underline-offset: 0.2em; }
+.prose a, .long-text a, .text-link { color: var(--accent); text-underline-offset: 0.2em; }
+
+/* Blog posts and the legal pages: text fills the page column, justified at every screen size.
+   Hyphenation keeps the word gaps small on phones. */
+.long-text { font-size: 1.0625rem; line-height: 1.75; }
+/* Larger type on desktop keeps the full-width lines easy to follow. */
+@media (min-width: 64rem) { .long-text { font-size: var(--text-md); line-height: 1.8; } }
+.long-text :is(p, ol, ul) { margin: 0 0 var(--space-5); }
+.long-text :is(p, li) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.long-text h2 { margin: var(--space-7) 0 var(--space-4); }
+.long-text li { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+.long-text strong { color: var(--text); font-weight: var(--weight-bold); }
 
 /* Ambigrams: flip upside down every 2 seconds so both readings show. */
 .ambigram { animation: ambigram 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
