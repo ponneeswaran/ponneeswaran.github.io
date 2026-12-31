@@ -4,21 +4,32 @@ import PageHeader from '../../components/PageHeader.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import CoinCover from '../../components/CoinCover.astro';
 import { posts, formatDate, readingTime } from '../../lib/blog';
+import { categories, categoryIds } from '../../data/categories';
 
 const list = await posts();
 ---
-<Base title="Blog" description="Writing by Ponneeswaran: coins, travel and whatever else is on my mind.">
-  <PageHeader eyebrow="Writing" title="Blog" lede="Coins, travel notes and whatever else is on my mind." />
+<Base title="Blog" description="Writing by Ponneeswaran: coins, travel, tech and geopolitics.">
+  <PageHeader eyebrow="Writing" title="Blog" lede="Notes on coins, travel, tech and geopolitics." />
   {list.length === 0 ? (
     <EmptyState title="The first posts are on their way">Check back soon.</EmptyState>
   ) : (
-    <ol class="posts">
+    <Fragment>
+    {/* Shown by the script below, so there are no dead buttons without JavaScript. */}
+    <div class="pills" role="group" aria-label="Filter posts by category" data-pills hidden>
+      <button type="button" data-category="" aria-pressed="true">All</button>
+      {categoryIds.map((id) => (
+        <button type="button" data-category={id} aria-pressed="false">{categories[id].label}</button>
+      ))}
+    </div>
+    <p class="visually-hidden" role="status" data-status></p>
+    <ol class="posts" data-posts>
       {list.map((p) => (
-        <li>
+        <li data-category={p.data.category}>
           <a class:list={['post', p.data.cover && 'has-cover']} href={`/blog/${p.id}/`}>
             {p.data.cover === 'coins' && <CoinCover class="post-cover" fade="left" />}
             <div class="text">
             <p class="meta">
+              {categories[p.data.category].label} <span aria-hidden="true">·</span>{" "}
               <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>{" "}
               <span aria-hidden="true">·</span> {readingTime(p)} min read
             </p>
@@ -30,10 +41,60 @@ const list = await posts();
         </li>
       ))}
     </ol>
+    <div class="none" data-none hidden>
+      <EmptyState title="No posts here yet"><span data-none-text></span> <a href="/blog/">See all posts</a>.</EmptyState>
+    </div>
+    </Fragment>
   )}
 </Base>
 
+<script>
+  // Category pills. The choice is kept in the address (/blog/?category=travel), so it can be shared
+  // and the back button returns to it.
+  const pills = document.querySelector<HTMLElement>('[data-pills]');
+  if (pills) {
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const buttons = [...pills.querySelectorAll<HTMLButtonElement>('button')];
+    const items = [...$('[data-posts]').querySelectorAll<HTMLElement>(':scope > li')];
+
+    const show = (id: string) => {
+      const picked = buttons.find((b) => b.dataset.category === id) ?? buttons[0];
+      const category = picked.dataset.category!;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === picked));
+      for (const li of items) li.hidden = category !== '' && li.dataset.category !== category;
+      const count = items.filter((li) => !li.hidden).length;
+      $('[data-posts]').hidden = count === 0;
+      $('[data-none]').hidden = count > 0;
+      $('[data-none-text]').textContent = `My first ${picked.textContent} post is still to come.`;
+      return count;
+    };
+
+    pills.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      const id = b.dataset.category!;
+      const count = show(id);
+      $('[data-status]').textContent = `${b.textContent}: ${count} ${count === 1 ? 'post' : 'posts'}`;
+      history.replaceState(null, '', id ? `?category=${id}` : location.pathname);
+    });
+
+    show(new URLSearchParams(location.search).get('category') ?? '');
+    pills.hidden = false;
+  }
+</script>
+
 <style>
+  .pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+  .pills[hidden], .posts[hidden] { display: none; }
+  .pills button {
+    min-height: var(--tap); padding: 0 var(--space-4); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium);
+    color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: var(--radius-full); cursor: pointer;
+    transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  }
+  @media (hover: hover) { .pills button:hover { border-color: var(--accent); } }
+  .pills button:focus-visible { border-radius: var(--radius-full); }
+  .pills button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .none { margin-bottom: var(--space-8); }
   .posts { list-style: none; margin: 0 0 var(--space-8); padding: 0; display: grid; gap: var(--space-5); }
   .post {
     position: relative; display: grid; overflow: hidden;

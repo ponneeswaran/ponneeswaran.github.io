@@ -1,0 +1,24 @@
+---
+// Short note at the top of posts in categories marked `disclaimer` (src/data/categories.ts).
+// The full wording is on /disclaimer/.
+---
+<aside class="note" aria-label="Disclaimer">
+  <p class="title">Personal opinion</p>
+  <p>
+    This post is my own view, written in my personal capacity. It doesn't speak for my employer, any
+    government or any organisation. It draws on public sources, may contain mistakes, and may go out of date.
+    It isn't meant to target or insult any person, community, religion or country. Any map is only an
+    illustration, not a statement about borders. If something is wrong, <a href="/contact/">tell me</a>.{" "}
+    <a href="/disclaimer/">Read the full disclaimer</a>.
+  </p>
+</aside>
+
+<style>
+  .note {
+    display: grid; gap: var(--space-2); margin-bottom: var(--space-6); padding: var(--space-4) var(--space-5);
+    background: var(--surface-sunken); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--text-muted);
+  }
+  .title { font-weight: var(--weight-bold); color: var(--text); }
+  .note a { color: var(--accent); text-underline-offset: 0.2em; }
+</style>

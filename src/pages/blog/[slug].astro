@@ -3,8 +3,10 @@ import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import PostReactions from '../../components/PostReactions.astro';
 import CoinCover from '../../components/CoinCover.astro';
+import PostDisclaimer from '../../components/PostDisclaimer.astro';
 import { render } from 'astro:content';
 import { posts, formatDate, readingTime, type Post } from '../../lib/blog';
+import { categories, needsDisclaimer } from '../../data/categories';
 
 export async function getStaticPaths() {
   return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -22,11 +24,14 @@ const image = existsSync(`public/og/${post.id}.jpg`) ? post.id : post.data.cover
     <header class="head">
       <h1>{post.data.title}</h1>
       <p class="meta">
+        <a href={`/blog/?category=${post.data.category}`}>{categories[post.data.category].label}</a>{" "}
+        <span aria-hidden="true">·</span>{" "}
         <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>{" "}
         <span aria-hidden="true">·</span> {readingTime(post)} min read<span data-views hidden></span>
       </p>
     </header>
-    <div class="prose body">
+    {needsDisclaimer(post.data.category) && <PostDisclaimer />}
+    <div class="long-text body">
       <Content />
     </div>
     <PostReactions slug={post.id} />
@@ -45,15 +50,7 @@ const image = existsSync(`public/og/${post.id}.jpg`) ? post.id : post.data.cover
   .head { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
   .back { display: inline-block; margin-top: var(--space-5); font-size: var(--text-sm); }
   .meta { margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
-  .body { max-width: none; font-size: 1.0625rem; line-height: 1.75; }
-  /* Larger type on desktop keeps the full-width lines easy to follow. */
-  @media (min-width: 64rem) { .body { font-size: var(--text-md); line-height: 1.8; } }
-  .body :global(p), .body :global(ol), .body :global(ul) { margin: 0 0 var(--space-5); }
-  /* Justified at every screen size; hyphenation keeps the word gaps small on phones. */
-  .body :global(p), .body :global(li) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
-  .body :global(h2) { margin: var(--space-7) 0 var(--space-4); }
-  .body :global(li) { margin-bottom: var(--space-2); padding-left: var(--space-1); }
-  .body :global(strong) { color: var(--text); font-weight: var(--weight-bold); }
+  .meta a { color: var(--accent); text-underline-offset: 0.2em; }
   /* A coin from the collection, inline in a post, linking to it in the museum. */
   .body :global(.coin-figure) {
     display: grid; gap: var(--space-3); justify-items: center; margin: 0 0 var(--space-6);

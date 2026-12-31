@@ -2,6 +2,7 @@
 title: History in your pocket
 description: Why I collect coins, and a short history of numismatics, from Lydian electrum to my own cabinet of nearly 800 coins.
 date: 2026-12-19
+category: numismatics
 tags: [coins, numismatics]
 cover: coins
 ---

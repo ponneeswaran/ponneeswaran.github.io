@@ -7,6 +7,9 @@ Personal site of Ponneeswaran Natarajan, built with [Astro](https://astro.build)
 - Pages live in `src/pages/`, the shared layout in `src/layouts/Base.astro`, reusable pieces in `src/components/`.
 - Design tokens (colour, type, spacing) are in `src/styles/tokens.css`; nav and social links in `src/data/site.ts`.
   `/design/` shows every token and component in both themes. Build new UI from these rather than one-off values.
+- Blog posts are Markdown in `src/content/blog/`. Each needs a `category` from `src/data/categories.ts`;
+  `geopolitics` posts open with the disclaimer automatically.
+- `src/pages/privacy.md` describes what the site stores and which services it loads. Update it (and its date) when that changes.
 - Merges to `master` deploy to GitHub Pages via `.github/workflows/deploy.yml`, which builds and publishes `dist/`.
   The custom domain is set in the repo's Pages settings, with a DNS-only `CNAME ponnesh → ponneeswaran.github.io`
   record in Cloudflare (velagam.co.in).
