@@ -1,16 +1,17 @@
 ---
-// Thumbs up / thumbs down at the end of a blog post, and the view count beside its date
-// (the page's [data-views] element). Totals come from worker/posts.ts.
+// Thumbs up / thumbs down for a blog post, and the view count beside its date (the page's
+// [data-views] element). A post has two sets that act as one vote: `compact` beside the date and
+// the full one at the end. Totals come from worker/posts.ts.
 // A browser adds one view per post per day and holds one vote per post, which can be changed or
 // taken back. The number of thumbs down isn't shown; it is only kept in the database.
 // Everything stays hidden until the counter answers, so a post reads normally without it.
 import Icon from './Icon.astro';
 import { visitorApi } from '../data/site';
-interface Props { slug: string }
-const { slug } = Astro.props;
+interface Props { slug: string; compact?: boolean }
+const { slug, compact = false } = Astro.props;
 ---
-<section class="reactions" data-reactions data-slug={slug} data-api={visitorApi} aria-label="Rate this post" hidden>
-  <p class="ask" data-ask>Did you like this post?</p>
+<div class:list={['reactions', compact ? 'compact' : 'full']} data-reactions data-slug={slug} data-api={visitorApi} role="group" aria-label="Rate this post">
+  <p class="ask" data-ask>{!compact && 'Did you like this post?'}</p>
   <div class="buttons">
     <button type="button" data-vote="up" aria-pressed="false" aria-label="Thumbs up">
       <Icon name="thumb" /><span class="count" data-likes>0</span>
@@ -20,19 +21,18 @@ const { slug } = Astro.props;
     </button>
   </div>
   <p class="visually-hidden" data-status role="status"></p>
-</section>
+</div>
 
 <script>
   type Vote = '' | 'up' | 'down';
-  const root = document.querySelector<HTMLElement>('[data-reactions]');
-  if (root) init(root);
+  const sets = [...document.querySelectorAll<HTMLElement>('[data-reactions]')];
+  if (sets.length) init(sets);
 
-  function init(root: HTMLElement) {
-    const slug = root.dataset.slug!;
-    const base = location.hostname.endsWith('.workers.dev') ? '/api' : root.dataset.api!;
-    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-vote]')];
-    const ask = root.querySelector<HTMLElement>('[data-ask]')!;
-    const status = root.querySelector<HTMLElement>('[data-status]')!;
+  // Every set on the page is for the same post, so they share one vote and one count.
+  function init(sets: HTMLElement[]) {
+    const slug = sets[0].dataset.slug!;
+    const base = location.hostname.endsWith('.workers.dev') ? '/api' : sets[0].dataset.api!;
+    const buttons = sets.flatMap((s) => [...s.querySelectorAll<HTMLButtonElement>('[data-vote]')]);
     // Storage can be missing or refuse to save (private browsing, blocked cookies).
     const load = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
     const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
@@ -50,8 +50,19 @@ const { slug } = Astro.props;
 
     const show = () => {
       for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.vote === vote));
-      root.querySelector('[data-likes]')!.textContent = likes.toLocaleString();
-      buttons[0].setAttribute('aria-label', `Thumbs up, ${plural(likes, 'like')}`);
+      for (const s of sets) {
+        s.querySelector('[data-likes]')!.textContent = likes.toLocaleString();
+        s.querySelector('[data-vote="up"]')!.setAttribute('aria-label', `Thumbs up, ${plural(likes, 'like')}`);
+      }
+    };
+    // The full set shows every message. The compact one has little room, so it only shows a
+    // failure. Screen readers hear it once, from the set that was used.
+    const say = (used: HTMLElement, message: string, failed = false) => {
+      for (const s of sets) {
+        const full = s.classList.contains('full');
+        s.querySelector('[data-ask]')!.textContent = full || failed ? message || 'Did you like this post?' : '';
+      }
+      used.querySelector('[data-status]')!.textContent = message || 'Vote removed.';
     };
 
     let busy = false;
@@ -59,6 +70,7 @@ const { slug } = Astro.props;
       b.addEventListener('click', async () => {
         if (busy) return;
         busy = true;
+        const set = b.closest<HTMLElement>('[data-reactions]')!;
         const before = { vote, likes };
         const picked = b.dataset.vote as Vote;
         const next: Vote = picked === vote ? '' : picked;
@@ -69,11 +81,10 @@ const { slug } = Astro.props;
         try {
           likes = (await call({ from: before.vote, to: next }, 'POST')).likes;
           save(`post-vote:${slug}`, next);
-          ask.textContent = next ? 'Thanks for the feedback!' : 'Did you like this post?';
-          status.textContent = next ? 'Thanks for the feedback!' : 'Vote removed.';
+          say(set, next ? 'Thanks for the feedback!' : '');
         } catch {
           ({ vote, likes } = before);
-          ask.textContent = status.textContent = "That didn't save. Please try again.";
+          say(set, "That didn't save. Please try again.", true);
         }
         show();
         busy = false;
@@ -88,22 +99,31 @@ const { slug } = Astro.props;
         if (fresh) save(`post-view:${slug}`, today);
         likes = totals.likes;
         const views = document.querySelector<HTMLElement>('[data-views]');
-        if (views) { views.textContent = ` · ${plural(totals.views, 'view')}`; views.hidden = false; }
+        if (views) { views.textContent = plural(totals.views, 'view'); views.hidden = false; }
         show();
-        root.hidden = false;
-      } catch {}
+        for (const s of sets) s.classList.add('ready');
+      } catch {
+        for (const s of sets) s.hidden = true;
+      }
     })();
   }
 </script>
 
 <style>
-  .reactions {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5);
+  /* Holds its space while loading so the text below doesn't jump. */
+  .reactions { display: flex; flex-wrap: wrap; align-items: center; }
+  .reactions:not(.ready) { visibility: hidden; }
+  .full {
+    justify-content: space-between; gap: var(--space-3) var(--space-5);
     margin-top: var(--space-7); padding: var(--space-4) var(--space-5);
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   }
   .reactions[hidden] { display: none; }
   .ask { font-weight: var(--weight-medium); }
+  .compact { gap: var(--space-2) var(--space-3); font-size: var(--text-sm); }
+  .compact .ask { order: 1; }
+  .compact .ask:empty { display: none; }
+  .compact button { padding-inline: var(--space-3); }
   .buttons { display: flex; gap: var(--space-2); }
   button {
     display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
