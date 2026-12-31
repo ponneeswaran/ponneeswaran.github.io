@@ -9,6 +9,7 @@
     "postinstall": "node scripts/cf-build.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.4.14",
     "page-flip": "^2.0.7"
   },
