@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: numista-${{ github.head_ref || github.ref }}
@@ -34,6 +35,7 @@ jobs:
         env:
           NUMISTA_API_KEY: ${{ secrets.NUMISTA_API_KEY }}
       - name: Commit if changed
+        id: commit
         run: |
           git add data/
           # Ignore a change that is only the timestamp.
@@ -44,4 +46,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update Numista collection data"
-          git push
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git push
+          else
+            # master only accepts changes through a pull request, so push the
+            # data to its own branch first: fetched data is never lost.
+            git push --force origin HEAD:numista-data
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Merge the data through a pull request
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh pr list --head numista-data --base master --state open --json number --jq '.[0].number')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --head numista-data --base master \
+              --title "Update Numista collection data" \
+              --body "Daily Numista sync. Merged automatically by the workflow." | grep -o '[0-9]*$')
+          fi
+          gh pr merge "$pr" --squash --delete-branch

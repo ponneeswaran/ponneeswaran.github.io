@@ -4159,6 +4159,26 @@
   "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/1833-original.jpg",
   "orientation": "medal"
  },
+ "1676": {
+  "title": "500 Rupiah",
+  "url": "https://en.numista.com/1676",
+  "category": "coin",
+  "issuer": "Indonesia (1949-date)",
+  "issuerCode": "indonesie",
+  "minYear": 2003,
+  "maxYear": 2003,
+  "value": "500 Rupiah",
+  "valueNumeric": 500,
+  "currency": "Rupiah (1965-date)",
+  "composition": "Aluminium",
+  "weight": 3.1,
+  "size": 27.2,
+  "obverse": "https://en.numista.com/catalogue/photos/indonesie/267-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/indonesie/267-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/indonesie/268-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/indonesie/268-original.jpg",
+  "orientation": "medal"
+ },
  "1682": {
   "title": "25 Sentimo (Non-magnetic)",
   "url": "https://en.numista.com/1682",
@@ -4837,6 +4857,26 @@
   "obverseLarge": "https://en.numista.com/catalogue/photos/espagne/2249-original.jpg",
   "reverse": "https://en.numista.com/catalogue/photos/espagne/2250-180.jpg",
   "reverseLarge": "https://en.numista.com/catalogue/photos/espagne/2250-original.jpg",
+  "orientation": "coin"
+ },
+ "2319": {
+  "title": "1 Dirham - Mohammed VI",
+  "url": "https://en.numista.com/2319",
+  "category": "coin",
+  "issuer": "Morocco",
+  "issuerCode": "maroc",
+  "minYear": 2002,
+  "maxYear": 2002,
+  "value": "1 Dirham",
+  "valueNumeric": 1,
+  "currency": "Dirham (1960-date)",
+  "composition": "Copper-nickel",
+  "weight": 6,
+  "size": 24,
+  "obverse": "https://en.numista.com/catalogue/photos/maroc/1354-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/maroc/1354-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/maroc/1355-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/maroc/1355-original.jpg",
   "orientation": "coin"
  },
  "2358": {
@@ -5597,6 +5637,26 @@
   "obverseLarge": "https://en.numista.com/catalogue/photos/japon/1854-original.jpg",
   "reverse": "https://en.numista.com/catalogue/photos/japon/1855-180.jpg",
   "reverseLarge": "https://en.numista.com/catalogue/photos/japon/1855-original.jpg",
+  "orientation": "medal"
+ },
+ "3065": {
+  "title": "10 Qapiks",
+  "url": "https://en.numista.com/3065",
+  "category": "coin",
+  "issuer": "Azerbaijan",
+  "issuerCode": "azerbaidjan",
+  "minYear": 2006,
+  "maxYear": 2011,
+  "value": "10 Qapiks",
+  "valueNumeric": 0.1,
+  "currency": "Third manat (2006-date)",
+  "composition": "Brass plated steel",
+  "weight": 5.1,
+  "size": 22.25,
+  "obverse": "https://en.numista.com/catalogue/photos/azerbaidjan/98-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/azerbaidjan/98-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/azerbaidjan/99-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/azerbaidjan/99-original.jpg",
   "orientation": "medal"
  },
  "3072": {
@@ -7659,6 +7719,26 @@
   "reverseLarge": "https://en.numista.com/catalogue/photos/ghana/227-original.jpg",
   "orientation": "medal"
  },
+ "6163": {
+  "title": "1 Lira (heavy type)",
+  "url": "https://en.numista.com/6163",
+  "category": "coin",
+  "issuer": "Turkey",
+  "issuerCode": "turquie",
+  "minYear": 2009,
+  "maxYear": 2022,
+  "value": "1 Lira",
+  "valueNumeric": 1,
+  "currency": "New lira (2005-date)",
+  "composition": "Bimetallic: copper-nickel centre in brass ring (Core: 75% Copper, 15% Nickel, 10% Zinc - Ring: 81% Copper, 4% Nickel, 15% Zinc)",
+  "weight": 8.2,
+  "size": 26.15,
+  "obverse": "https://en.numista.com/catalogue/photos/turquie/2815-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/turquie/2815-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/turquie/2816-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/turquie/2816-original.jpg",
+  "orientation": "medal"
+ },
  "6185": {
   "title": "1 Escudo",
   "url": "https://en.numista.com/6185",
@@ -8017,6 +8097,26 @@
   "obverseLarge": "https://en.numista.com/catalogue/photos/lesotho/252-original.jpg",
   "reverse": "https://en.numista.com/catalogue/photos/lesotho/253-180.jpg",
   "reverseLarge": "https://en.numista.com/catalogue/photos/lesotho/253-original.jpg",
+  "orientation": "medal"
+ },
+ "7048": {
+  "title": "50 Kuruş",
+  "url": "https://en.numista.com/7048",
+  "category": "coin",
+  "issuer": "Turkey",
+  "issuerCode": "turquie",
+  "minYear": 2009,
+  "maxYear": 2022,
+  "value": "50 Kuruş",
+  "valueNumeric": 0.5,
+  "currency": "New lira (2005-date)",
+  "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 81% Copper, 4% Nickel, 15% Zinc - Ring: 75% Copper, 15% Nickel, 10% Zinc)",
+  "weight": 6.8,
+  "size": 23.85,
+  "obverse": "https://en.numista.com/catalogue/photos/turquie/1686-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/turquie/1686-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/turquie/1687-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/turquie/1687-original.jpg",
   "orientation": "medal"
  },
  "7084": {
@@ -9939,6 +10039,26 @@
   "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65be817cd86c99.19869873-original.jpg",
   "orientation": "coin"
  },
+ "16213": {
+  "title": "1000 Rupiah",
+  "url": "https://en.numista.com/16213",
+  "category": "coin",
+  "issuer": "Indonesia (1949-date)",
+  "issuerCode": "indonesie",
+  "minYear": 2010,
+  "maxYear": 2010,
+  "value": "1000 Rupiah",
+  "valueNumeric": 1000,
+  "currency": "Rupiah (1965-date)",
+  "composition": "Nickel plated steel",
+  "weight": 4.5,
+  "size": 24.15,
+  "obverse": "https://en.numista.com/catalogue/photos/indonesie/269-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/indonesie/269-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/indonesie/270-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/indonesie/270-original.jpg",
+  "orientation": "medal"
+ },
  "16546": {
   "title": "1 Dollar (Abraham Lincoln)",
   "url": "https://en.numista.com/16546",
@@ -11272,10 +11392,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2589-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2589-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2589-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3069-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3069-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3069-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3069-original.jpg",
+  "orientation": "medal"
  },
  "29265": {
   "title": "¼ Dollar \"Washington Quarter\" (El Yunque National Forest, Puerto Rico)",
@@ -11291,10 +11412,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a08311bb2.50066519-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a08311bb2.50066519-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a08311bb2.50066519-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-original.jpg",
+  "orientation": "coin"
  },
  "32172": {
   "title": "¼ Dollar \"Washington Quarter\" (Chaco Culture National Historical Park, New Mexico)",
@@ -11310,10 +11432,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7aae09b8d1.44488190-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7aae09b8d1.44488190-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7aae09b8d1.44488190-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-original.jpg",
+  "orientation": "coin"
  },
  "32705": {
   "title": "5 Rupees (Shaheed Bhagat Singh)",
@@ -11329,10 +11452,11 @@
   "composition": "Stainless steel",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3238-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3238-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3238-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3239-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3239-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3239-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3239-original.jpg",
+  "orientation": null
  },
  "33016": {
   "title": "5 Rupees (Comptroller and Auditor General of India)",
@@ -11348,10 +11472,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2571-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2571-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2571-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3066-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3066-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3066-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3066-original.jpg",
+  "orientation": "medal"
  },
  "33450": {
   "title": "2 Dinars (2nd Coat of Arms; Magnetic)",
@@ -11367,10 +11492,11 @@
   "composition": "Plated steel (brass plating over copper plating)",
   "weight": 5.05,
   "size": 22,
-  "obverse": "https://en.numista.com/catalogue/photos/serbie/399-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/serbie/399-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/serbie/399-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/serbie/400-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/serbie/400-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/serbie/400-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/serbie/400-original.jpg",
+  "orientation": "medal"
  },
  "33916": {
   "title": "¼ Dollar \"Washington Quarter\" (Acadia National Park, Maine)",
@@ -11386,10 +11512,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b38ef7cf2.81467764-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b38ef7cf2.81467764-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b38ef7cf2.81467764-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-original.jpg",
+  "orientation": null
  },
  "33985": {
   "title": "¼ Dollar \"Washington Quarter\" (Hawai'i Volcanoes National Park, Hawaii)",
@@ -11405,10 +11532,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab3273c05.90603458-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab3273c05.90603458-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab3273c05.90603458-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-original.jpg",
+  "orientation": "coin"
  },
  "33986": {
   "title": "¼ Dollar \"Washington Quarter\" (Denali National Park and Preserve, Alaska)",
@@ -11424,10 +11552,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4994-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4994-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/4994-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4995-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/4995-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4995-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/4995-original.jpg",
+  "orientation": "coin"
  },
  "35107": {
   "title": "5 Rupees (Indian Parliament)",
@@ -11443,10 +11572,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2583-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2583-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2583-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3073-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3073-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3073-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3073-original.jpg",
+  "orientation": "medal"
  },
  "35289": {
   "title": "10 Rupees (Indian Parliament)",
@@ -11462,10 +11592,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2627-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2627-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2627-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3256-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3256-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3256-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3256-original.jpg",
+  "orientation": "medal"
  },
  "36165": {
   "title": "10 Laari",
@@ -11481,10 +11612,11 @@
   "composition": "Aluminium",
   "weight": 0.85,
   "size": 18.1,
-  "obverse": "https://en.numista.com/catalogue/photos/maldives/427-180.jpg",
-  "obverseLarge": "https://en.numista.com/catalogue/photos/maldives/427-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/maldives/428-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/maldives/428-original.jpg"
+  "obverse": "https://en.numista.com/catalogue/photos/maldives/6b1d4c339bd000.21291434-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/maldives/6b1d4c339bd000.21291434-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/maldives/6b1d4c35f01589.81184457-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/maldives/6b1d4c35f01589.81184457-original.jpg",
+  "orientation": "medal"
  },
  "37461": {
   "title": "5 Diram",
@@ -11500,10 +11632,11 @@
   "composition": "Brass plated steel",
   "weight": 2,
   "size": 18,
-  "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/208-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/208-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/208-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/209-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/209-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/209-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/209-original.jpg",
+  "orientation": "medal"
  },
  "40522": {
   "title": "1 Dirham (small type; magnetic)",
@@ -11519,10 +11652,31 @@
   "composition": "Nickel plated steel",
   "weight": 6.1,
   "size": 24,
-  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-original.jpg",
+  "orientation": "medal"
+ },
+ "42553": {
+  "title": "50 Fils - Hamad (2nd type)",
+  "url": "https://en.numista.com/42553",
+  "category": "coin",
+  "issuer": "Bahrain",
+  "issuerCode": "bahrein",
+  "minYear": 2009,
+  "maxYear": 2018,
+  "value": "50 Fils",
+  "valueNumeric": 0.05,
+  "currency": "Dinar (1965-date)",
+  "composition": "Copper-nickel",
+  "weight": 4.5,
+  "size": 22,
+  "obverse": "https://en.numista.com/catalogue/photos/bahrein/64472a17d07d96.17299175-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/bahrein/64472a17d07d96.17299175-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/bahrein/64472a18396211.17561610-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/bahrein/64472a18396211.17561610-original.jpg",
+  "orientation": "medal"
  },
  "42555": {
   "title": "10 Centavos (Magnetic)",
@@ -11538,10 +11692,11 @@
   "composition": "Brass plated steel (93.3% Steel, 4.7% Copper, 2.0% Zinc)",
   "weight": 6,
   "size": 26,
-  "obverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c158b1e5.78674151-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c158b1e5.78674151-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/honduras/6abeb0c158b1e5.78674151-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-original.jpg",
+  "orientation": "coin"
  },
  "42896": {
   "title": "20 Cents",
@@ -11557,10 +11712,11 @@
   "composition": "Nickel plated steel",
   "weight": 3.85,
   "size": 21,
-  "obverse": "https://en.numista.com/catalogue/photos/singapour/317-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/singapour/317-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/singapour/317-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/singapour/316-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/316-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/singapour/316-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/316-original.jpg",
+  "orientation": "medal"
  },
  "42897": {
   "title": "50 Cents",
@@ -11576,10 +11732,11 @@
   "composition": "Nickel plated steel",
   "weight": 6.56,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/singapour/318-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/singapour/318-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/singapour/318-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/singapour/319-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/319-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/singapour/319-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/319-original.jpg",
+  "orientation": "medal"
  },
  "42898": {
   "title": "1 Dollar",
@@ -11595,10 +11752,11 @@
   "composition": "Bimetallic: nickel plated steel centre in brass plated steel ring",
   "weight": 7.62,
   "size": 24.65,
-  "obverse": "https://en.numista.com/catalogue/photos/singapour/1652-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/singapour/1652-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/singapour/1652-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/singapour/1653-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/1653-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/singapour/1653-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/1653-original.jpg",
+  "orientation": "medal"
  },
  "43010": {
   "title": "¼ Dollar \"Washington Quarter\" (White Mountain National Forest, New Hampshire)",
@@ -11614,10 +11772,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd33e2a07.11131204-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd33e2a07.11131204-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd33e2a07.11131204-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-original.jpg",
+  "orientation": "coin"
  },
  "43520": {
   "title": "¼ Dollar \"Washington Quarter\" (Perry's Victory, Ohio)",
@@ -11633,10 +11792,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5964f464.38532845-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5964f464.38532845-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5964f464.38532845-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-original.jpg",
+  "orientation": "coin"
  },
  "43521": {
   "title": "¼ Dollar \"Washington Quarter\" (Great Basin National Park, Nevada)",
@@ -11652,10 +11812,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5280-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5280-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5280-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5281-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5281-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5281-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5281-original.jpg",
+  "orientation": "coin"
  },
  "43522": {
   "title": "¼ Dollar \"Washington Quarter\" (Fort McHenry, Maryland)",
@@ -11671,10 +11832,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7cdf91b291.15833029-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7cdf91b291.15833029-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7cdf91b291.15833029-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-original.jpg",
+  "orientation": "coin"
  },
  "43523": {
   "title": "¼ Dollar \"Washington Quarter\" (Mount Rushmore, South Dakota)",
@@ -11690,10 +11852,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da3a2d038.31164689-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da3a2d038.31164689-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da3a2d038.31164689-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-original.jpg",
+  "orientation": "coin"
  },
  "43597": {
   "title": "5 Centavos (Magnetic)",
@@ -11709,10 +11872,11 @@
   "composition": "Brass plated steel (92% Steel, 5.6% Copper, 2.4% Zinc)",
   "weight": 3.2,
   "size": 21,
-  "obverse": "https://en.numista.com/catalogue/photos/honduras/6a57d3975f24a8.64378567-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/honduras/6a57d3975f24a8.64378567-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/honduras/6a57d3975f24a8.64378567-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-original.jpg",
+  "orientation": "coin"
  },
  "44007": {
   "title": "5 Rupees (150 Years of Kuka Movement 1857-2007)",
@@ -11728,10 +11892,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2587-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2587-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2587-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3077-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3077-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3077-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3077-original.jpg",
+  "orientation": "medal"
  },
  "44217": {
   "title": "10 Kwanzas",
@@ -11747,10 +11912,11 @@
   "composition": "Bimetallic: brass plated steel centre in nickel plated steel ring",
   "weight": 8,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/angola/265-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/angola/265-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/angola/265-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/angola/266-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/angola/266-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/angola/266-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/angola/266-original.jpg",
+  "orientation": "medal"
  },
  "44250": {
   "title": "5 Rupees (Madan Mohan Malaviya)",
@@ -11766,10 +11932,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23.1,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2593-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2593-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2593-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3071-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3071-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3071-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3071-original.jpg",
+  "orientation": "medal"
  },
  "44902": {
   "title": "5 Rupees (Shri Mata Vaishno Devi Shrine Board)",
@@ -11785,10 +11952,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2591-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2591-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2591-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3075-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3075-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3075-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3075-original.jpg",
+  "orientation": "medal"
  },
  "46235": {
   "title": "5 Rupees (Motilal Nehru)",
@@ -11804,10 +11972,31 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2599-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2599-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2599-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3074-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3074-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3074-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3074-original.jpg",
+  "orientation": "medal"
+ },
+ "46251": {
+  "title": "25 Dirhams (Magnetic)",
+  "url": "https://en.numista.com/46251",
+  "category": "coin",
+  "issuer": "Qatar",
+  "issuerCode": "qatar",
+  "minYear": 2008,
+  "maxYear": 2012,
+  "value": "25 Dirhams",
+  "valueNumeric": 0.25,
+  "currency": "Riyal (1973-date)",
+  "composition": "Nickel plated steel",
+  "weight": 3.1,
+  "size": 20,
+  "obverse": "https://en.numista.com/catalogue/photos/qatar/113-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/qatar/113-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/qatar/114-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/qatar/114-original.jpg",
+  "orientation": "medal"
  },
  "46289": {
   "title": "1 Diram",
@@ -11823,10 +12012,11 @@
   "composition": "Plated steel (brass and copper plated)",
   "weight": 1.3,
   "size": 14.5,
-  "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/119-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/119-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/119-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/120-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/120-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/120-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/120-original.jpg",
+  "orientation": "medal"
  },
  "46290": {
   "title": "2 Diram",
@@ -11842,10 +12032,11 @@
   "composition": "Plated steel (brass and copper plated)",
   "weight": 1.6,
   "size": 16,
-  "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/121-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/121-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/121-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/122-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/122-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/122-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/tadjikistan/122-original.jpg",
+  "orientation": "medal"
  },
  "47743": {
   "title": "5 Rupees (Swami Vivekananda)",
@@ -11861,10 +12052,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2607-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2607-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2607-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3054-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3054-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3054-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3054-original.jpg",
+  "orientation": "medal"
  },
  "47745": {
   "title": "5 Rupees (Kolkata Mint)",
@@ -11880,10 +12072,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2585-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2585-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2585-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3076-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3076-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3076-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3076-original.jpg",
+  "orientation": "medal"
  },
  "48683": {
   "title": "10 Rupees (Shri Mata Vaishno Devi Shrine Board)",
@@ -11899,10 +12092,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2613-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2613-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2613-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3258-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3258-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3258-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3258-original.jpg",
+  "orientation": "medal"
  },
  "54953": {
   "title": "5 Euro Cents - Willem-Alexander",
@@ -11918,10 +12112,11 @@
   "composition": "Copper plated steel",
   "weight": 3.92,
   "size": 21.25,
-  "obverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fe9557e50.56073141-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fe9557e50.56073141-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/pays-bas/63c24fe9557e50.56073141-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-original.jpg",
+  "orientation": "medal"
  },
  "56544": {
   "title": "¼ Dollar \"Washington Quarter\" (Great Smoky Mountains, Tennessee)",
@@ -11937,10 +12132,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a25de923.67531746-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a25de923.67531746-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a25de923.67531746-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-original.jpg",
+  "orientation": "coin"
  },
  "58741": {
   "title": "¼ Dollar \"Washington Quarter\" (Shenandoah National Park, Virginia)",
@@ -11956,10 +12152,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-original.jpg",
+  "orientation": "coin"
  },
  "58944": {
   "title": "¼ Dollar \"Washington Quarter\" (Arches National Park, Utah)",
@@ -11975,10 +12172,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626b55dfd817a1.44840584-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626b55dfd817a1.44840584-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/626b55dfd817a1.44840584-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626b54f93faea2.03671752-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/626b54f93faea2.03671752-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626b54f93faea2.03671752-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/626b54f93faea2.03671752-original.jpg",
+  "orientation": "coin"
  },
  "58945": {
   "title": "¼ Dollar \"Washington Quarter\" (Everglades National Park, Florida)",
@@ -11994,10 +12192,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9714a3fc84.42457621-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9714a3fc84.42457621-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9714a3fc84.42457621-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97181263c1.43976270-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf97181263c1.43976270-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97181263c1.43976270-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf97181263c1.43976270-original.jpg",
+  "orientation": "coin"
  },
  "58946": {
   "title": "¼ Dollar \"Washington Quarter\" (Great Sand Dunes, Colorado)",
@@ -12013,10 +12212,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-original.jpg",
+  "orientation": "coin"
  },
  "59014": {
   "title": "5 Rupees (Acharya Tulsi birth centenary)",
@@ -12032,10 +12232,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2611-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2611-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2611-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3053-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3053-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3053-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3053-original.jpg",
+  "orientation": "medal"
  },
  "62825": {
   "title": "10 Rupees (Coir Board)",
@@ -12051,10 +12252,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 8,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2887-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2887-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2887-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3257-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3257-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3257-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3257-original.jpg",
+  "orientation": "medal"
  },
  "63352": {
   "title": "10 Santeem (Magnetic)",
@@ -12070,10 +12272,11 @@
   "composition": "Brass plated steel",
   "weight": 4.563,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/ethiopie/212-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/ethiopie/212-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/ethiopie/212-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/ethiopie/213-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/ethiopie/213-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/ethiopie/213-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/ethiopie/213-original.jpg",
+  "orientation": "medal"
  },
  "63897": {
   "title": "5 Rupees",
@@ -12089,10 +12292,11 @@
   "composition": "Nickel plated steel",
   "weight": 12.55,
   "size": 31,
-  "obverse": "https://en.numista.com/catalogue/photos/maurice/398-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/maurice/398-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/maurice/398-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/maurice/399-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/maurice/399-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/maurice/399-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/maurice/399-original.jpg",
+  "orientation": "medal"
  },
  "66552": {
   "title": "5 Rupees (Maulana Abul Kalam Azad)",
@@ -12108,10 +12312,31 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2609-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2609-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2609-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3052-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3052-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3052-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3052-original.jpg",
+  "orientation": "medal"
+ },
+ "68022": {
+  "title": "25 Fils (magnetic)",
+  "url": "https://en.numista.com/68022",
+  "category": "coin",
+  "issuer": "United Arab Emirates",
+  "issuerCode": "emirats_arabes_unis",
+  "minYear": 2014,
+  "maxYear": 2025,
+  "value": "25 Fils",
+  "valueNumeric": 0.25,
+  "currency": "Dirham (1973-date)",
+  "composition": "Nickel plated steel",
+  "weight": 3.48,
+  "size": 20,
+  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/62810e347fec82.51464804-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/62810e347fec82.51464804-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/62810e34d5c267.54263448-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/62810e34d5c267.54263448-original.jpg",
+  "orientation": "medal"
  },
  "69631": {
   "title": "¼ Dollar \"Washington Quarter\" (Homestead National Monument of America, Nebraska)",
@@ -12127,10 +12352,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ab81d594.71643529-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ab81d594.71643529-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ab81d594.71643529-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ad783704.14660115-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ad783704.14660115-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ad783704.14660115-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ad783704.14660115-original.jpg",
+  "orientation": "coin"
  },
  "69632": {
   "title": "¼ Dollar \"Washington Quarter\" (Kisatchie National Forest, Louisiana)",
@@ -12146,10 +12372,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98299ae1d3.78932407-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98299ae1d3.78932407-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf98299ae1d3.78932407-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf982c21f2d2.28882378-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf982c21f2d2.28882378-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf982c21f2d2.28882378-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf982c21f2d2.28882378-original.jpg",
+  "orientation": "coin"
  },
  "69633": {
   "title": "¼ Dollar \"Washington Quarter\" (Blue Ridge Parkway, North Carolina)",
@@ -12165,10 +12392,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf989c9c6c63.87926143-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf989c9c6c63.87926143-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf989c9c6c63.87926143-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98a0199443.88760974-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf98a0199443.88760974-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98a0199443.88760974-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf98a0199443.88760974-original.jpg",
+  "orientation": "coin"
  },
  "69634": {
   "title": "¼ Dollar \"Washington Quarter\" (Bombay Hook National Wildlife Refuge, Delaware)",
@@ -12184,10 +12412,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf99785ba011.81415660-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf99785ba011.81415660-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf99785ba011.81415660-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf997d3b5c89.52799353-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf997d3b5c89.52799353-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf997d3b5c89.52799353-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf997d3b5c89.52799353-original.jpg",
+  "orientation": "coin"
  },
  "69635": {
   "title": "¼ Dollar \"Washington Quarter\" (Saratoga National Historical Park, New York)",
@@ -12203,10 +12432,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b40bdb492.12223657-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b40bdb492.12223657-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b40bdb492.12223657-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b43614262.19018238-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b43614262.19018238-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b43614262.19018238-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b43614262.19018238-original.jpg",
+  "orientation": "coin"
  },
  "70552": {
   "title": "50 Pence - Elizabeth II (5th portrait; Royal Shield)",
@@ -12222,10 +12452,11 @@
   "composition": "Copper-nickel (75% Cu, 25% Ni)",
   "weight": 8,
   "size": 27.3,
-  "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2773774e7.28256888-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2773774e7.28256888-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2773774e7.28256888-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2786d1c64.38181633-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2786d1c64.38181633-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2786d1c64.38181633-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2786d1c64.38181633-original.jpg",
+  "orientation": "medal"
  },
  "70839": {
   "title": "5 Rupees (Komagata Maru incident centenary)",
@@ -12241,10 +12472,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3046-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3046-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3046-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3047-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3047-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3047-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3047-original.jpg",
+  "orientation": "medal"
  },
  "71338": {
   "title": "5 Rupees (Jawaharlal Nehru)",
@@ -12260,10 +12492,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3050-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3050-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3050-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3051-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3051-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3051-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3051-original.jpg",
+  "orientation": "medal"
  },
  "72605": {
   "title": "10 Rupees (Gandhi: Return from South Africa)",
@@ -12279,10 +12512,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.7145,
   "size": 27.1,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2155-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2155-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2155-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2156-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2156-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2156-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2156-original.jpg",
+  "orientation": "medal"
  },
  "73705": {
   "title": "10 Rupees (International Day of Yoga)",
@@ -12298,10 +12532,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/1973-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/1973-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/1973-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/1974-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/1974-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/1974-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/1974-original.jpg",
+  "orientation": "medal"
  },
  "74048": {
   "title": "5 Rupees (175th Birth Anniversary of Jamshetji Nusserwanji Tata)",
@@ -12317,10 +12552,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3078-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3078-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3078-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3079-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3079-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3079-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3079-original.jpg",
+  "orientation": "medal"
  },
  "74059": {
   "title": "10 Rupees (Birth Centenary of Swami Chinmayananda)",
@@ -12336,10 +12572,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2741-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2741-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2741-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2742-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2742-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2742-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2742-original.jpg",
+  "orientation": "medal"
  },
  "76178": {
   "title": "10 Cents (Afrika-Dzonga)",
@@ -12355,10 +12592,11 @@
   "composition": "Copper plated steel",
   "weight": 2,
   "size": 16,
-  "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1600-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1600-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/afrique_du_sud/1600-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1602-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/afrique_du_sud/1602-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1602-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/afrique_du_sud/1602-original.jpg",
+  "orientation": "medal"
  },
  "77169": {
   "title": "5 Rupees (Birth Centenary of Begum Akhtar)",
@@ -12374,10 +12612,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3044-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3044-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3044-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3045-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3045-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3045-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3045-original.jpg",
+  "orientation": "medal"
  },
  "77355": {
   "title": "5 Rupees (Golden Jubilee of 1965 Operations)",
@@ -12393,10 +12632,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3041-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3041-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3041-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3043-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3043-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3043-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3043-original.jpg",
+  "orientation": "medal"
  },
  "78290": {
   "title": "5 Rand (Ningizimu Afrika - Afurika Tshipembe)",
@@ -12412,10 +12652,11 @@
   "composition": "Bimetallic: brass centre in copper-nickel ring",
   "weight": 9.5,
   "size": 26,
-  "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1899-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1899-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/afrique_du_sud/1899-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1900-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/afrique_du_sud/1900-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1900-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/afrique_du_sud/1900-original.jpg",
+  "orientation": "medal"
  },
  "80718": {
   "title": "10 Rupees (125th Birth Anniversary of Dr BR Ambedkar)",
@@ -12431,10 +12672,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2158-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2158-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2158-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2159-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2159-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2159-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2159-original.jpg",
+  "orientation": "medal"
  },
  "82972": {
   "title": "10 Rupees (125th Birth Anniversary of Dr. Sarvapalli Radhakrishnan)",
@@ -12450,10 +12692,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2871-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2871-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2871-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2872-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2872-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2872-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2872-original.jpg",
+  "orientation": "medal"
  },
  "83830": {
   "title": "¼ Dollar \"Washington Quarter\" (Cumberland Gap National Historical Park, Kentucky)",
@@ -12469,10 +12712,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5276-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5276-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5276-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5277-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5277-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5277-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5277-original.jpg",
+  "orientation": "coin"
  },
  "83832": {
   "title": "¼ Dollar \"Washington Quarter\" (Harpers Ferry National Historical Park, West Virginia)",
@@ -12488,10 +12732,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5267-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5267-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5267-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5268-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5268-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5268-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5268-original.jpg",
+  "orientation": "coin"
  },
  "83834": {
   "title": "¼ Dollar \"Washington Quarter\" (Theodore Roosevelt National Park, North Dakota)",
@@ -12507,10 +12752,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd4945a38.65578400-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd4945a38.65578400-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd4945a38.65578400-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd8a246f1.82508508-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd8a246f1.82508508-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd8a246f1.82508508-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd8a246f1.82508508-original.jpg",
+  "orientation": "coin"
  },
  "83837": {
   "title": "¼ Dollar \"Washington Quarter\" (Fort Moultrie at Fort Sumter National Monument, South Carolina)",
@@ -12526,10 +12772,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da3528c07.86692962-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da3528c07.86692962-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da3528c07.86692962-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da47c0d61.80779779-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da47c0d61.80779779-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da47c0d61.80779779-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da47c0d61.80779779-original.jpg",
+  "orientation": "coin"
  },
  "84227": {
   "title": "1 Kopeck",
@@ -12545,10 +12792,11 @@
   "composition": "Copper plated steel",
   "weight": 1.55,
   "size": 15,
-  "obverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20cc18a30.73246449-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20cc18a30.73246449-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/bielorussie/6293c20cc18a30.73246449-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20d1eae87.61797700-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/bielorussie/6293c20d1eae87.61797700-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20d1eae87.61797700-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/bielorussie/6293c20d1eae87.61797700-original.jpg",
+  "orientation": "medal"
  },
  "84533": {
   "title": "¼ Dollar \"Washington Quarter\" (Shawnee National Forest, Illinois)",
@@ -12564,10 +12812,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5278-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5278-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5278-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5279-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5279-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5279-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5279-original.jpg",
+  "orientation": "coin"
  },
  "85091": {
   "title": "50 Fils (magnetic)",
@@ -12583,10 +12832,11 @@
   "composition": "Nickel plated steel",
   "weight": 4.15,
   "size": 21,
-  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/286-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/286-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/286-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-original.jpg",
+  "orientation": "medal"
  },
  "85155": {
   "title": "5 Rupees (Birth Centenary of Rani Gaidinliu)",
@@ -12602,10 +12852,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2974-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2974-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2974-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2975-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2975-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2975-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2975-original.jpg",
+  "orientation": "medal"
  },
  "85174": {
   "title": "5 Rupees (Allahabad High Court – 150th Anniversary)",
@@ -12621,10 +12872,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3038-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3038-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3038-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3039-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3039-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3039-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3039-original.jpg",
+  "orientation": "medal"
  },
  "86292": {
   "title": "10 Rupees (3rd India - Africa Forum Summit)",
@@ -12640,10 +12892,31 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/60e267ee6e41d1.62121310-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/60e267ee6e41d1.62121310-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/60e267ee6e41d1.62121310-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/60e267ef9cc913.46087872-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/60e267ef9cc913.46087872-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/60e267ef9cc913.46087872-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/60e267ef9cc913.46087872-original.jpg",
+  "orientation": "medal"
+ },
+ "86313": {
+  "title": "50 Dirhams",
+  "url": "https://en.numista.com/86313",
+  "category": "coin",
+  "issuer": "Qatar",
+  "issuerCode": "qatar",
+  "minYear": 2016,
+  "maxYear": 2020,
+  "value": "50 Dirhams",
+  "valueNumeric": 0.5,
+  "currency": "Riyal (1973-date)",
+  "composition": "Nickel clad steel",
+  "weight": 5.8,
+  "size": 25,
+  "obverse": "https://en.numista.com/catalogue/photos/qatar/133-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/qatar/133-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/qatar/132-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/qatar/132-original.jpg",
+  "orientation": "medal"
  },
  "86361": {
   "title": "10 Rupees (National Archives of India)",
@@ -12659,10 +12932,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3259-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3259-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3259-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3260-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3260-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3260-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3260-original.jpg",
+  "orientation": "medal"
  },
  "86363": {
   "title": "5 Rupees (Biju Patnaik Birth Centenary)",
@@ -12678,10 +12952,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3299-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3299-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3299-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3298-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3298-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3298-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3298-original.jpg",
+  "orientation": "medal"
  },
  "86366": {
   "title": "5 Rupees (Golden Jubilee of BHEL)",
@@ -12697,10 +12972,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2791-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2791-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2791-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3040-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3040-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3040-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3040-original.jpg",
+  "orientation": "medal"
  },
  "89581": {
   "title": "10 Rupees (475th Birth Anniversary of Maharana Pratap)",
@@ -12716,10 +12992,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2943-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2943-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2943-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2944-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2944-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2944-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2944-original.jpg",
+  "orientation": "medal"
  },
  "89583": {
   "title": "10 Rupees (Banaras Hindu University Centenary)",
@@ -12735,10 +13012,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2951-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2951-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2951-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2952-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2952-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2952-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2952-original.jpg",
+  "orientation": "medal"
  },
  "99696": {
   "title": "¼ Dollar \"Washington Quarter\" (Effigy Mounds National Monument, Iowa)",
@@ -12754,10 +13032,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4900386b1.86296334-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4900386b1.86296334-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4900386b1.86296334-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d490e0f2b8.53673472-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f2d490e0f2b8.53673472-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d490e0f2b8.53673472-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f2d490e0f2b8.53673472-original.jpg",
+  "orientation": "coin"
  },
  "99697": {
   "title": "¼ Dollar \"Washington Quarter\" (Frederick Douglass National Historic Site, District of Columbia)",
@@ -12773,10 +13052,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-original.jpg",
+  "orientation": "coin"
  },
  "99698": {
   "title": "¼ Dollar \"Washington Quarter\" (Ozark National Scenic Riverways, Missouri)",
@@ -12792,10 +13072,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5040-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5040-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5040-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5041-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5041-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5041-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5041-original.jpg",
+  "orientation": "coin"
  },
  "99699": {
   "title": "¼ Dollar \"Washington Quarter\" (Ellis Island (Statue of Liberty National Monument), New Jersey)",
@@ -12811,10 +13092,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5265-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5265-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5265-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5266-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5266-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5266-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5266-original.jpg",
+  "orientation": "coin"
  },
  "100658": {
   "title": "1 Pound - Elizabeth II (5th portrait; Nations of the Crown)",
@@ -12830,10 +13112,11 @@
   "composition": "Bimetallic: nickel plated brass centre in nickel brass ring",
   "weight": 8.75,
   "size": 23.4,
-  "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-original.jpg",
+  "orientation": "medal"
  },
  "105618": {
   "title": "5 Rupees (University of Mysore Centenary Celebrations)",
@@ -12849,10 +13132,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3036-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3036-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3036-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3037-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3037-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3037-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3037-original.jpg",
+  "orientation": "medal"
  },
  "110217": {
   "title": "10 Rupees (150th Birth Anniversary of Lala Lajpat Rai)",
@@ -12868,10 +13152,11 @@
   "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
   "weight": 7.71,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/2861-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/2861-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/2861-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/2862-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2862-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/2862-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/2862-original.jpg",
+  "orientation": "medal"
  },
  "130422": {
   "title": "¼ Dollar \"Washington Quarter\" (Pictured Rocks National Lakeshore, Michigan)",
@@ -12887,10 +13172,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5263-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5263-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5263-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5264-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5264-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5264-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5264-original.jpg",
+  "orientation": "coin"
  },
  "130424": {
   "title": "¼ Dollar \"Washington Quarter\" (Voyageurs National Park, Minnesota)",
@@ -12906,10 +13192,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.3,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5050-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5050-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5050-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5051-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5051-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5051-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5051-original.jpg",
+  "orientation": "coin"
  },
  "133815": {
   "title": "10 Bani (Eagle with crown)",
@@ -12925,10 +13212,11 @@
   "composition": "Nickel plated steel",
   "weight": 4,
   "size": 20.4,
-  "obverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba061e744a7.80024463-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba061e744a7.80024463-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/roumanie/5f6ba061e744a7.80024463-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba0625b9a02.18853218-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/roumanie/5f6ba0625b9a02.18853218-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba0625b9a02.18853218-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/roumanie/5f6ba0625b9a02.18853218-original.jpg",
+  "orientation": "medal"
  },
  "133816": {
   "title": "50 Bani (Eagle with crown)",
@@ -12944,10 +13232,11 @@
   "composition": "Nickel brass",
   "weight": 6.1,
   "size": 23.75,
-  "obverse": "https://en.numista.com/catalogue/photos/roumanie/692c315ec78156.69350580-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/roumanie/692c315ec78156.69350580-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/roumanie/692c315ec78156.69350580-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/roumanie/692c3160431771.84195109-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/roumanie/692c3160431771.84195109-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/roumanie/692c3160431771.84195109-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/roumanie/692c3160431771.84195109-original.jpg",
+  "orientation": "medal"
  },
  "138312": {
   "title": "10 Baht - Rama X (1st portrait)",
@@ -12963,10 +13252,11 @@
   "composition": "Bimetallic: aluminium-nickel bronze centre in copper-nickel ring (Core: 92% Copper, 6% Aluminium, 2% Nickel. Ring: 75% Copper, 25% Nickel)",
   "weight": 8.5,
   "size": 26,
-  "obverse": "https://en.numista.com/catalogue/photos/thailande/2676-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/thailande/2676-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/thailande/2676-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/thailande/2677-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2677-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/thailande/2677-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2677-original.jpg",
+  "orientation": "coin"
  },
  "138313": {
   "title": "5 Baht - Rama X (1st portrait)",
@@ -12975,17 +13265,18 @@
   "issuer": "Thailand",
   "issuerCode": "thailande",
   "minYear": 2018,
-  "maxYear": 2027,
+  "maxYear": 2026,
   "value": "5 Bahts",
   "valueNumeric": 5,
   "currency": "Baht (1897-date)",
   "composition": "Copper-nickel clad copper (Core: 99.5% copper; cladding: 75% copper, 25% nickel)",
   "weight": 6,
   "size": 24,
-  "obverse": "https://en.numista.com/catalogue/photos/thailande/2678-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/thailande/2678-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/thailande/2678-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/thailande/2679-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2679-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/thailande/2679-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2679-original.jpg",
+  "orientation": "coin"
  },
  "138315": {
   "title": "2 Baht - Rama X (1st portrait)",
@@ -13001,10 +13292,11 @@
   "composition": "Aluminium-nickel bronze (92% Copper, 6% Aluminium, 2% Nickel)",
   "weight": 4,
   "size": 21.75,
-  "obverse": "https://en.numista.com/catalogue/photos/thailande/2680-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/thailande/2680-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/thailande/2680-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/thailande/2681-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2681-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/thailande/2681-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2681-original.jpg",
+  "orientation": "coin"
  },
  "138316": {
   "title": "1 Baht - Rama X (1st portrait)",
@@ -13020,10 +13312,11 @@
   "composition": "Nickel plated steel",
   "weight": 3,
   "size": 20,
-  "obverse": "https://en.numista.com/catalogue/photos/thailande/2747-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/thailande/2747-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/thailande/2747-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/thailande/2748-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2748-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/thailande/2748-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/thailande/2748-original.jpg",
+  "orientation": "coin"
  },
  "141043": {
   "title": "Token - Elaut USA",
@@ -13036,10 +13329,11 @@
   "composition": "Copper-nickel",
   "weight": 5.14,
   "size": 22.63,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b75dd4199.71862224-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b75dd4199.71862224-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/66612b75dd4199.71862224-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b9c7c6503.00522141-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/66612b9c7c6503.00522141-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b9c7c6503.00522141-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/66612b9c7c6503.00522141-original.jpg",
+  "orientation": "coin"
  },
  "144054": {
   "title": "500 Soʻm",
@@ -13055,10 +13349,11 @@
   "composition": "Nickel plated steel",
   "weight": 3.9,
   "size": 24,
-  "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/194-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/194-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/ouzbekistan/194-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/195-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/ouzbekistan/195-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/195-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/ouzbekistan/195-original.jpg",
+  "orientation": "medal"
  },
  "144055": {
   "title": "50 Soʻm",
@@ -13074,10 +13369,11 @@
   "composition": "Nickel plated steel",
   "weight": 2,
   "size": 18,
-  "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/197-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/197-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/ouzbekistan/197-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/198-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/ouzbekistan/198-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/198-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/ouzbekistan/198-original.jpg",
+  "orientation": "medal"
  },
  "148616": {
   "title": "5 Rupees (125th Birth Anniversary of PC Mahalanobis)",
@@ -13093,10 +13389,11 @@
   "composition": "Nickel brass",
   "weight": 6,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/3304-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/3304-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/3304-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/3305-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3305-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/3305-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/3305-original.jpg",
+  "orientation": "medal"
  },
  "155583": {
   "title": "¼ Dollar \"Washington Quarter\" (Lowell National Historical Park, Massachusetts)",
@@ -13112,10 +13409,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec2c7c598.16480150-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec2c7c598.16480150-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec2c7c598.16480150-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec8097980.98876854-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec8097980.98876854-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec8097980.98876854-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec8097980.98876854-original.jpg",
+  "orientation": "coin"
  },
  "155615": {
   "title": "¼ Dollar \"Washington Quarter\" (American Memorial Park, Northern Mariana Islands)",
@@ -13131,10 +13429,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f25b92721.75779512-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f25b92721.75779512-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f25b92721.75779512-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f278ca606.06765891-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f278ca606.06765891-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f278ca606.06765891-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f278ca606.06765891-original.jpg",
+  "orientation": "coin"
  },
  "155661": {
   "title": "¼ Dollar \"Washington Quarter\" (War in the Pacific National Historical Park, Guam)",
@@ -13150,10 +13449,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9c57d6d6.05035164-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9c57d6d6.05035164-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9c57d6d6.05035164-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9fa2d358.57672735-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9fa2d358.57672735-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9fa2d358.57672735-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9fa2d358.57672735-original.jpg",
+  "orientation": "coin"
  },
  "155666": {
   "title": "¼ Dollar \"Washington Quarter\" (San Antonio Missions National Historical Park, Texas)",
@@ -13169,10 +13469,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0bdab22f2.14859977-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0bdab22f2.14859977-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0bdab22f2.14859977-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0c0cf31a2.24752240-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0c0cf31a2.24752240-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0c0cf31a2.24752240-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0c0cf31a2.24752240-original.jpg",
+  "orientation": "coin"
  },
  "155671": {
   "title": "¼ Dollar \"Washington Quarter\" (Frank Church River of No Return Wilderness, Idaho)",
@@ -13188,10 +13489,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa02e4d6111.95025747-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa02e4d6111.95025747-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa02e4d6111.95025747-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa030190845.25357784-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa030190845.25357784-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa030190845.25357784-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa030190845.25357784-original.jpg",
+  "orientation": "coin"
  },
  "156084": {
   "title": "2 Cents (Type 2 coat of arms)",
@@ -13207,10 +13509,11 @@
   "composition": "Nickel brass",
   "weight": 2.5,
   "size": 19,
-  "obverse": "https://en.numista.com/catalogue/photos/chypre/771-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/chypre/771-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/chypre/771-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/chypre/772-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/chypre/772-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/chypre/772-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/chypre/772-original.jpg",
+  "orientation": "medal"
  },
  "158552": {
   "title": "Charm Token (招財進寶)",
@@ -13223,10 +13526,11 @@
   "composition": "Brass",
   "weight": 0.9,
   "size": 19,
-  "obverse": "https://en.numista.com/catalogue/photos/chine/6a43e2ef6060d8.93689103-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/chine/6a43e2ef6060d8.93689103-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/chine/6a43e2ef6060d8.93689103-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/chine/6a43e2f07b7854.77001544-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/chine/6a43e2f07b7854.77001544-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/chine/6a43e2f07b7854.77001544-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/chine/6a43e2f07b7854.77001544-original.jpg",
+  "orientation": null
  },
  "161817": {
   "title": "2 Rupees",
@@ -13242,10 +13546,11 @@
   "composition": "Stainless steel",
   "weight": 4.07,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/60e73cb5925618.74192280-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/60e73cb5925618.74192280-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/60e73cb5925618.74192280-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/60e73cb63730d8.74567338-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/60e73cb63730d8.74567338-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/60e73cb63730d8.74567338-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/60e73cb63730d8.74567338-original.jpg",
+  "orientation": "medal"
  },
  "161818": {
   "title": "5 Rupees",
@@ -13261,10 +13566,11 @@
   "composition": "Nickel brass",
   "weight": 6.74,
   "size": 25,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfc54d643.81855341-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfc54d643.81855341-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/5fc35cfc54d643.81855341-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfd073195.05785354-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5fc35cfd073195.05785354-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfd073195.05785354-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5fc35cfd073195.05785354-original.jpg",
+  "orientation": "medal"
  },
  "161823": {
   "title": "20 Rupees",
@@ -13280,10 +13586,11 @@
   "composition": "Bimetallic: nickel brass centre in copper-nickel ring",
   "weight": 8.65,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/5f76d1c99ab692.17783927-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/5f76d1c99ab692.17783927-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/5f76d1c99ab692.17783927-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/5f76d1ca578bd3.05962244-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5f76d1ca578bd3.05962244-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/5f76d1ca578bd3.05962244-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5f76d1ca578bd3.05962244-original.jpg",
+  "orientation": "medal"
  },
  "168094": {
   "title": "5 Tenge",
@@ -13299,10 +13606,11 @@
   "composition": "Brass plated steel",
   "weight": 2.18,
   "size": 17.27,
-  "obverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb659c915.64374908-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb659c915.64374908-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb659c915.64374908-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb6d51362.98794774-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb6d51362.98794774-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb6d51362.98794774-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb6d51362.98794774-original.jpg",
+  "orientation": "medal"
  },
  "189627": {
   "title": "¼ Dollar \"Washington Quarter\" (National Park of American Samoa)",
@@ -13318,10 +13626,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e260ea4479.59365358-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e260ea4479.59365358-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f4e260ea4479.59365358-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e261cf6c44.08781319-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f4e261cf6c44.08781319-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e261cf6c44.08781319-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f4e261cf6c44.08781319-original.jpg",
+  "orientation": "coin"
  },
  "189633": {
   "title": "¼ Dollar \"Washington Quarter\" (Salt River Bay National Historical Park and Ecological Preserve, U.S. Virgin Islands)",
@@ -13337,10 +13646,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4271b66b2.84883368-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4271b66b2.84883368-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4271b66b2.84883368-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d428167ec9.02820428-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f2d428167ec9.02820428-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d428167ec9.02820428-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68f2d428167ec9.02820428-original.jpg",
+  "orientation": "coin"
  },
  "189638": {
   "title": "¼ Dollar \"Washington Quarter\" (Marsh-Billings-Rockefeller National Historical Park, Vermont)",
@@ -13356,10 +13666,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2d52498f6.47656982-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2d52498f6.47656982-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2d52498f6.47656982-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2dace8bb6.92873665-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2dace8bb6.92873665-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2dace8bb6.92873665-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2dace8bb6.92873665-original.jpg",
+  "orientation": "coin"
  },
  "201558": {
   "title": "5 Dollars (Federal Reserve Note; colored)",
@@ -13374,10 +13685,11 @@
   "currency": "Dollar (1785-date)",
   "composition": "Paper",
   "size": 156,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f7880cde8.70320846-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f7880cde8.70320846-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/67957f7880cde8.70320846-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f79159680.76341011-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/67957f79159680.76341011-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f79159680.76341011-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/67957f79159680.76341011-original.jpg",
+  "orientation": null
  },
  "201805": {
   "title": "1 Dollar (Federal Reserve Note)",
@@ -13392,10 +13704,11 @@
   "currency": "Dollar (1785-date)",
   "composition": "Paper (75% cotton, 25% linen)",
   "size": 156,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-original.jpg",
+  "orientation": null
  },
  "201812": {
   "title": "2 Dollars (Federal Reserve Note)",
@@ -13410,10 +13723,11 @@
   "currency": "Dollar (1785-date)",
   "composition": "Paper (25% linen, 75% cotton)",
   "size": 156,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db770aa29.25070493-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db770aa29.25070493-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/63b83db770aa29.25070493-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db85c1e63.26469491-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/63b83db85c1e63.26469491-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db85c1e63.26469491-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/63b83db85c1e63.26469491-original.jpg",
+  "orientation": null
  },
  "201824": {
   "title": "10 Dollars (Federal Reserve Note; colored)",
@@ -13428,10 +13742,11 @@
   "currency": "Dollar (1785-date)",
   "composition": "Paper",
   "size": 156,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68a221feb5fa03.99152507-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68a221feb5fa03.99152507-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68a221feb5fa03.99152507-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68a222005f9a66.03980024-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68a222005f9a66.03980024-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68a222005f9a66.03980024-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/68a222005f9a66.03980024-original.jpg",
+  "orientation": null
  },
  "201837": {
   "title": "20 Dollars (Federal Reserve Note; colored)",
@@ -13446,10 +13761,11 @@
   "currency": "Dollar (1785-date)",
   "composition": "Paper",
   "size": 156,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9e41b016.59831637-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9e41b016.59831637-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65545a9e41b016.59831637-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9f5219d8.34767050-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65545a9f5219d8.34767050-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9f5219d8.34767050-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/65545a9f5219d8.34767050-original.jpg",
+  "orientation": null
  },
  "202244": {
   "title": "2 Dollars (MAS; polymer)",
@@ -13464,10 +13780,11 @@
   "currency": "Dollar (1967-date)",
   "composition": "Polymer",
   "size": 126,
-  "obverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69574431.97909339-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69574431.97909339-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/singapour/626c1e69574431.97909339-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69ec1b75.90044717-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/626c1e69ec1b75.90044717-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69ec1b75.90044717-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/626c1e69ec1b75.90044717-original.jpg",
+  "orientation": null
  },
  "202307": {
   "title": "100 Rupees (with correct urdu)",
@@ -13482,10 +13799,11 @@
   "currency": "Rupee (decimalized, 1957-date)",
   "composition": "Paper",
   "size": 157,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/66224836d0a6b9.54174048-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/66224836d0a6b9.54174048-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/66224836d0a6b9.54174048-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/6622483923b8e5.51711136-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/6622483923b8e5.51711136-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/6622483923b8e5.51711136-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/6622483923b8e5.51711136-original.jpg",
+  "orientation": null
  },
  "202337": {
   "title": "10 Rupees",
@@ -13500,10 +13818,11 @@
   "currency": "Rupee (decimalized, 1957-date)",
   "composition": "Paper",
   "size": 146,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/65db5703217150.56723775-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/65db5703217150.56723775-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/65db5703217150.56723775-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/65db570532fcb2.29949242-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/65db570532fcb2.29949242-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/65db570532fcb2.29949242-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/65db570532fcb2.29949242-original.jpg",
+  "orientation": null
  },
  "202541": {
   "title": "1 Rupee",
@@ -13518,10 +13837,11 @@
   "currency": "Rupee (decimalized, 1957-date)",
   "composition": "Paper",
   "size": 96,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/5f4989e6a2e2e5.88306952-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/5f4989e6a2e2e5.88306952-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/5f4989e6a2e2e5.88306952-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/5f4989e741eed6.71492277-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5f4989e741eed6.71492277-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/5f4989e741eed6.71492277-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5f4989e741eed6.71492277-original.jpg",
+  "orientation": null
  },
  "202544": {
   "title": "1 Rupee",
@@ -13536,10 +13856,11 @@
   "currency": "Rupee (decimalized, 1957-date)",
   "composition": "Paper",
   "size": 101,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/5e968890b73ba4.96284340-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/5e968890b73ba4.96284340-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/5e968890b73ba4.96284340-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/5e9ac4814047d2.84832442-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5e9ac4814047d2.84832442-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/5e9ac4814047d2.84832442-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5e9ac4814047d2.84832442-original.jpg",
+  "orientation": null
  },
  "203518": {
   "title": "10 Rupees",
@@ -13554,10 +13875,11 @@
   "currency": "Rupee (decimalized, 1957-date)",
   "composition": "Paper",
   "size": 137,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-original.jpg",
+  "orientation": null
  },
  "203627": {
   "title": "10 000 Đồng",
@@ -13572,10 +13894,11 @@
   "currency": "Second new đồng (1985-date)",
   "composition": "Polymer (2006-2023: Printed on Guardian™; 2024- Q&amp;T Hi-tech Polymer)",
   "size": 132,
-  "obverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e8e84ca4.62721942-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e8e84ca4.62721942-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/629a30e8e84ca4.62721942-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e97f22e2.67265051-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/629a30e97f22e2.67265051-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e97f22e2.67265051-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/629a30e97f22e2.67265051-original.jpg",
+  "orientation": null
  },
  "203635": {
   "title": "10 Rupees",
@@ -13590,10 +13913,11 @@
   "currency": "Rupee (1950-1957)",
   "composition": "Paper",
   "size": 146,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf4b7a6e9.68119774-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf4b7a6e9.68119774-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/5e9aebf4b7a6e9.68119774-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf557e9f8.03078556-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5e9aebf557e9f8.03078556-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf557e9f8.03078556-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/5e9aebf557e9f8.03078556-original.jpg",
+  "orientation": null
  },
  "203812": {
   "title": "200 Đồng",
@@ -13608,10 +13932,11 @@
   "currency": "Second new đồng (1985-date)",
   "composition": "Paper (Cotton paper)",
   "size": 130,
-  "obverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77094b0f6f4.02705748-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77094b0f6f4.02705748-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/65c77094b0f6f4.02705748-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77099b11466.92796418-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/65c77099b11466.92796418-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77099b11466.92796418-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/65c77099b11466.92796418-original.jpg",
+  "orientation": null
  },
  "204511": {
   "title": "5000 Đồng",
@@ -13626,10 +13951,11 @@
   "currency": "Second new đồng (1985-date)",
   "composition": "Paper",
   "size": 134,
-  "obverse": "https://en.numista.com/catalogue/photos/viet_nam/626b8803cc0d90.08806464-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/viet_nam/626b8803cc0d90.08806464-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/626b8803cc0d90.08806464-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/viet_nam/626b88044b84d9.83219279-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/626b88044b84d9.83219279-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/viet_nam/626b88044b84d9.83219279-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/viet_nam/626b88044b84d9.83219279-original.jpg",
+  "orientation": null
  },
  "205864": {
   "title": "2 Rupees (with motto under pillar)",
@@ -13644,10 +13970,11 @@
   "currency": "Rupee (decimalized, 1957-date)",
   "composition": "Paper",
   "size": 107,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/62fd247a84e7a0.41687744-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/62fd247a84e7a0.41687744-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/62fd247a84e7a0.41687744-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/62fd247b3a4e18.69149651-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62fd247b3a4e18.69149651-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/62fd247b3a4e18.69149651-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62fd247b3a4e18.69149651-original.jpg",
+  "orientation": null
  },
  "206030": {
   "title": "5 Dirhams",
@@ -13662,10 +13989,11 @@
   "currency": "Dirham (1973-date)",
   "composition": "Paper",
   "size": 143,
-  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e3425d96.44743926-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e3425d96.44743926-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e3425d96.44743926-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e53af004.54774586-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e53af004.54774586-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e53af004.54774586-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e53af004.54774586-original.jpg",
+  "orientation": null
  },
  "208365": {
   "title": "10 Ringgit (With big holographic strip)",
@@ -13680,10 +14008,11 @@
   "currency": "Ringgit (1967-date)",
   "composition": "Paper",
   "size": 140,
-  "obverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75acd18fba6.30444240-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75acd18fba6.30444240-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/malaisie/5ea75acd18fba6.30444240-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75ace43fd04.53567826-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/malaisie/5ea75ace43fd04.53567826-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75ace43fd04.53567826-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/malaisie/5ea75ace43fd04.53567826-original.jpg",
+  "orientation": null
  },
  "262199": {
   "title": "¼ Dollar \"Washington Quarter\" (Tuskegee Airmen National Historic Site, Alabama)",
@@ -13699,10 +14028,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfd2cbef8.08601689-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfd2cbef8.08601689-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfd2cbef8.08601689-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfe1c4267.76634653-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfe1c4267.76634653-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfe1c4267.76634653-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfe1c4267.76634653-original.jpg",
+  "orientation": "coin"
  },
  "283986": {
   "title": "500 Yen - Reiwa",
@@ -13718,10 +14048,11 @@
   "composition": "Bimetallic: copper-nickel clad copper centre in nickel brass ring (75% Copper, 12.5% Zinc, 12.5% Nickel)",
   "weight": 7.1,
   "size": 26.5,
-  "obverse": "https://en.numista.com/catalogue/photos/japon/632542805c3998.32053104-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/japon/632542805c3998.32053104-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/japon/632542805c3998.32053104-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/japon/63254281812e34.76214777-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/japon/63254281812e34.76214777-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/japon/63254281812e34.76214777-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/japon/63254281812e34.76214777-original.jpg",
+  "orientation": "medal"
  },
  "284478": {
   "title": "Massa - Raja Raja Chola I",
@@ -13737,10 +14068,11 @@
   "composition": "Copper",
   "weight": 4.17,
   "size": 18,
-  "obverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b596628695a2.33043394-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b596628695a2.33043394-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/chola_dynasty/67b596628695a2.33043394-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-original.jpg",
+  "orientation": null
  },
  "311194": {
   "title": "1 Rupee (75 Years of Independence)",
@@ -13756,10 +14088,11 @@
   "composition": "Stainless steel",
   "weight": 3.09,
   "size": 20,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/63f3a8febe4799.94702957-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/63f3a8febe4799.94702957-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/63f3a8febe4799.94702957-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/63f3a8da4a2265.32610046-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/63f3a8da4a2265.32610046-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/63f3a8da4a2265.32610046-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/63f3a8da4a2265.32610046-original.jpg",
+  "orientation": "medal"
  },
  "311195": {
   "title": "2 Rupees (75th Year of Independence)",
@@ -13775,10 +14108,11 @@
   "composition": "Stainless steel",
   "weight": 4.07,
   "size": 23,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-original.jpg",
+  "orientation": null
  },
  "311196": {
   "title": "5 Rupees (75th Year of Independence)",
@@ -13794,10 +14128,11 @@
   "composition": "Nickel brass",
   "weight": 6.74,
   "size": 25,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-original.jpg",
+  "orientation": "medal"
  },
  "311198": {
   "title": "10 Rupees (75th Year of Independence)",
@@ -13813,10 +14148,11 @@
   "composition": "Bimetallic: nickel silver centre in nickel brass ring",
   "weight": 7.74,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e843d64265.75262954-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e843d64265.75262954-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e843d64265.75262954-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e844d81a09.73557665-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e844d81a09.73557665-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e844d81a09.73557665-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/62a7e844d81a09.73557665-original.jpg",
+  "orientation": "medal"
  },
  "311199": {
   "title": "20 Rupees (75th Year of Independence)",
@@ -13832,10 +14168,11 @@
   "composition": "Bimetallic: nickel brass centre in nickel silver ring",
   "weight": 8.65,
   "size": 27,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c1b1d2c1.37064628-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c1b1d2c1.37064628-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/6ab7b2c1b1d2c1.37064628-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c2604a09.99563041-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/6ab7b2c2604a09.99563041-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c2604a09.99563041-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/6ab7b2c2604a09.99563041-original.jpg",
+  "orientation": "medal"
  },
  "313464": {
   "title": "10 Roubles (Omsk)",
@@ -13851,10 +14188,11 @@
   "composition": "Brass plated steel",
   "weight": 5.63,
   "size": 22,
-  "obverse": "https://en.numista.com/catalogue/photos/russie/650c7855153491.25104745-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/russie/650c7855153491.25104745-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/russie/650c7855153491.25104745-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/russie/650c7855d02051.27082739-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/russie/650c7855d02051.27082739-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/russie/650c7855d02051.27082739-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/russie/650c7855d02051.27082739-original.jpg",
+  "orientation": "medal"
  },
  "314278": {
   "title": "¼ Dollar \"Washington Quarter\" (Maya Angelou)",
@@ -13870,10 +14208,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e0c2b090.87283459-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e0c2b090.87283459-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c101e0c2b090.87283459-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e1c4ea13.53910878-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c101e1c4ea13.53910878-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e1c4ea13.53910878-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c101e1c4ea13.53910878-original.jpg",
+  "orientation": "coin"
  },
  "314283": {
   "title": "¼ Dollar \"Washington Quarter\" (Wilma Mankiller)",
@@ -13889,10 +14228,11 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e02b26e97.09943217-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e02b26e97.09943217-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c10e02b26e97.09943217-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e03989674.00269202-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c10e03989674.00269202-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e03989674.00269202-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c10e03989674.00269202-original.jpg",
+  "orientation": "coin"
  },
  "314288": {
   "title": "¼ Dollar \"Washington Quarter\" (Anna May Wong)",
@@ -13908,10 +14248,51 @@
   "composition": "Copper-nickel clad copper",
   "weight": 5.67,
   "size": 24.26,
-  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c215b49d0e68.84610988-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c215b49d0e68.84610988-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c215b49d0e68.84610988-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c118c365a5f2.47888185-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c118c365a5f2.47888185-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c118c365a5f2.47888185-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/etats-unis/61c118c365a5f2.47888185-original.jpg",
+  "orientation": "coin"
+ },
+ "325218": {
+  "title": "1 Rupee",
+  "url": "https://en.numista.com/325218",
+  "category": "coin",
+  "issuer": "Nepal",
+  "issuerCode": "nepal",
+  "minYear": 2020,
+  "maxYear": 2020,
+  "value": "1 Rupee",
+  "valueNumeric": 1,
+  "currency": "Rupee (1932-date)",
+  "composition": "Brass plated steel",
+  "weight": 4,
+  "size": 20,
+  "obverse": "https://en.numista.com/catalogue/photos/nepal/6318e016368361.06710219-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/nepal/6318e016368361.06710219-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/nepal/6318e01691e817.54722826-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/nepal/6318e01691e817.54722826-original.jpg",
+  "orientation": "medal"
+ },
+ "362474": {
+  "title": "1 Lira",
+  "url": "https://en.numista.com/362474",
+  "category": "coin",
+  "issuer": "Turkey",
+  "issuerCode": "turquie",
+  "minYear": 2023,
+  "maxYear": 2026,
+  "value": "1 Lira",
+  "valueNumeric": 1,
+  "currency": "New lira (2005-date)",
+  "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 75% Copper, 15% Nickel, 10% Zinc - Ring: 81% Copper, 4% Nickel, 15% Zinc)",
+  "weight": 6.65,
+  "size": 26.15,
+  "obverse": "https://en.numista.com/catalogue/photos/turquie/64c0e092894231.21562490-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/turquie/64c0e092894231.21562490-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/turquie/64c0e09326a7a5.51586179-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/turquie/64c0e09326a7a5.51586179-original.jpg",
+  "orientation": "medal"
  },
  "362476": {
   "title": "Medal - Mahatma Gandhi",
@@ -13926,10 +14307,31 @@
   "composition": "Brass",
   "weight": 8.49,
   "size": 25,
-  "obverse": "https://en.numista.com/catalogue/photos/inde/67b58f11f23830.59116752-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/inde/67b58f11f23830.59116752-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/inde/67b58f11f23830.59116752-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/inde/67b58f12ef8583.24198756-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/67b58f12ef8583.24198756-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/inde/67b58f12ef8583.24198756-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/inde/67b58f12ef8583.24198756-original.jpg",
+  "orientation": "medal"
+ },
+ "363213": {
+  "title": "50 Kuruş",
+  "url": "https://en.numista.com/363213",
+  "category": "coin",
+  "issuer": "Turkey",
+  "issuerCode": "turquie",
+  "minYear": 2023,
+  "maxYear": 2026,
+  "value": "50 Kuruş",
+  "valueNumeric": 0.5,
+  "currency": "New lira (2005-date)",
+  "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 81% Copper, 4% Nickel, 15% Zinc - Ring: 75% Copper, 15% Nickel, 10% Zinc)",
+  "weight": 5.56,
+  "size": 23.85,
+  "obverse": "https://en.numista.com/catalogue/photos/turquie/65bc0f27303636.83524105-180.webp",
+  "obverseLarge": "https://en.numista.com/catalogue/photos/turquie/65bc0f27303636.83524105-original.jpg",
+  "reverse": "https://en.numista.com/catalogue/photos/turquie/65bc0f289fc635.26337976-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/turquie/65bc0f289fc635.26337976-original.jpg",
+  "orientation": "medal"
  },
  "377365": {
   "title": "10 Cents - Elizabeth II (4th portrait)",
@@ -13945,10 +14347,11 @@
   "composition": "Nickel plated steel (92% steel, 5.5% copper, 2.5% nickel)",
   "weight": 1.75,
   "size": 18.03,
-  "obverse": "https://en.numista.com/catalogue/photos/canada/64f888c79497b5.25373180-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/canada/64f888c79497b5.25373180-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/canada/64f888c79497b5.25373180-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/canada/64f8889512d575.50621051-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/canada/64f8889512d575.50621051-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/canada/64f8889512d575.50621051-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/canada/64f8889512d575.50621051-original.jpg",
+  "orientation": "medal"
  },
  "444616": {
   "title": "5 Cents - Elizabeth II (2nd portrait modified)",
@@ -13964,10 +14367,11 @@
   "composition": "Nickel",
   "weight": 4.54,
   "size": 21.21,
-  "obverse": "https://en.numista.com/catalogue/photos/canada/6751b6df383820.52381626-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/canada/6751b6df383820.52381626-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/canada/6751b6df383820.52381626-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/canada/6751b6df8f56b5.30307097-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/canada/6751b6df8f56b5.30307097-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/canada/6751b6df8f56b5.30307097-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/canada/6751b6df8f56b5.30307097-original.jpg",
+  "orientation": "medal"
  },
  "607985": {
   "title": "50 Cents (ribbon upwards; lettered edge)",
@@ -13983,9 +14387,10 @@
   "composition": "Copper-nickel",
   "weight": 7.29,
   "size": 24.66,
-  "obverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f82b12bc3.19050228-180.jpg",
+  "obverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f82b12bc3.19050228-180.webp",
   "obverseLarge": "https://en.numista.com/catalogue/photos/singapour/6ad85f82b12bc3.19050228-original.jpg",
-  "reverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f830185c5.78798960-180.jpg",
-  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/6ad85f830185c5.78798960-original.jpg"
+  "reverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f830185c5.78798960-180.webp",
+  "reverseLarge": "https://en.numista.com/catalogue/photos/singapour/6ad85f830185c5.78798960-original.jpg",
+  "orientation": "medal"
  }
 }
