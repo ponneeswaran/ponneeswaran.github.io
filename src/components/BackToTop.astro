@@ -1,0 +1,48 @@
+---
+// Round up-arrow button, bottom right. Appears once the reader has scrolled
+// past the first screen, and takes them back to the top.
+---
+<a href="#main" class="back-to-top" aria-label="Back to top" data-back-to-top hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+</a>
+
+<script>
+  const btn = document.querySelector<HTMLAnchorElement>('[data-back-to-top]');
+  if (btn) {
+    btn.hidden = false;
+    let shown = false;
+    const update = () => {
+      const show = window.scrollY > window.innerHeight * 0.9;
+      if (show !== shown) { shown = show; btn.classList.toggle('is-shown', show); }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Move focus to the top for keyboard and screen reader users, without a second jump.
+      document.getElementById('main')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed; z-index: 20;
+    right: max(var(--space-4), env(safe-area-inset-right));
+    bottom: max(var(--space-4), calc(env(safe-area-inset-bottom) + var(--space-2)));
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem; border-radius: var(--radius-full);
+    background: var(--ink); color: var(--ink-inverse);
+    box-shadow: var(--shadow);
+    opacity: 0; transform: translateY(0.75rem) scale(0.9); pointer-events: none;
+    transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .back-to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+  .back-to-top:hover { background: var(--accent); color: var(--surface); }
+  @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+</style>
