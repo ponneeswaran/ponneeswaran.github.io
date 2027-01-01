@@ -16,3 +16,5 @@ Personal site of Ponneeswaran Natarajan, built with [Astro](https://astro.build)
   The `site` value in `astro.config.mjs` drives canonical links, the contact QR and the vCard.
 - Branch and PR previews are built by Cloudflare Workers Builds from `wrangler.jsonc`, serving the same `dist/`.
   The Worker's build command in the Cloudflare dashboard must be `npm run build`.
+- Coin photos load from Numista, unless `public/coin-photos/` has the owner's own photo of that coin.
+  `scripts/coin-photos.py` crops and names those; its first lines explain how. Don't store Numista's photos there.

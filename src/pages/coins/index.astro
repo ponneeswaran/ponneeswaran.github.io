@@ -5,7 +5,7 @@ import EmptyState from '../../components/EmptyState.astro';
 import Cabinet from '../../components/Cabinet.astro';
 import WorldMap from '../../components/WorldMap.astro';
 import VaultIntro from '../../components/VaultIntro.astro'; // experiment: vault door intro
-import { coinData, cabinets, photoPool, PHOTO_PREFIX } from '../../lib/coins';
+import { coinData, cabinets, photoPool, hasOwnPhotos, PHOTO_PREFIX } from '../../lib/coins';
 import { buildMap } from '../../lib/worldmap';
 
 const { stats, coins, updated } = coinData;
@@ -50,6 +50,7 @@ const updatedText = updated
 
       <p class="note">
         Coin photos and details from <a href="https://en.numista.com/">Numista</a>.
+        {hasOwnPhotos && <> Some photos are my own.</>}
         {updatedText && <> Updated {updatedText}.</>}
       </p>
     </>
@@ -69,7 +70,7 @@ const updatedText = updated
   const poolEl = document.getElementById('coin-pool');
   if (poolEl) {
     const { prefix, pool } = JSON.parse(poolEl.textContent || '{}') as { prefix: string; pool: Entry[] };
-    const url = (u: string) => (/^https?:/.test(u) ? u : prefix + u);
+    const url = (u: string) => (/^(https?:|\/)/.test(u) ? u : prefix + u);
     const img = (src: string, cls = '') => {
       const el = document.createElement('img');
       if (cls) el.className = cls;

@@ -1,3 +1,4 @@
+import { existsSync, readdirSync } from 'node:fs';
 import data from '../../data/coins.json';
 import types from '../../data/numista-types.json';
 
@@ -39,10 +40,27 @@ export const isNote = (c: Coin) => c.category === 'banknote';
  */
 const markNote = (c: Coin, url?: string) => (url && isNote(c) ? `${url}#note` : url);
 
+/**
+ * The owner's own photos, made by scripts/coin-photos.py and stored with the site. Where a coin has one,
+ * it replaces Numista's photo of that side. File names: <coin id>-front.webp (obverse) or -back.webp
+ * (reverse), each with a "-small" version for the cabinets.
+ */
+const OWN_DIR = 'public/coin-photos';
+const ownFiles = new Set(existsSync(OWN_DIR) ? readdirSync(OWN_DIR) : []);
+export const hasOwnPhotos = [...ownFiles].some((f) => f.endsWith('.webp'));
+function ownPhoto(c: Coin, side: 'front' | 'back', size: '' | '-small' = '') {
+  const file = `${c.id}-${side}${size}.webp`;
+  return ownFiles.has(file) ? `/coin-photos/${file}` : undefined;
+}
+
 const raw = data as unknown as CoinData;
 export const coinData: CoinData = {
   ...raw,
-  coins: raw.coins.map((c) => ({ ...c, obverse: markNote(c, c.obverse), reverse: markNote(c, c.reverse) })),
+  coins: raw.coins.map((c) => ({
+    ...c,
+    obverse: markNote(c, ownPhoto(c, 'front', '-small') ?? c.obverse),
+    reverse: markNote(c, ownPhoto(c, 'back', '-small') ?? c.reverse),
+  })),
 };
 
 export const gradeLabels: Record<string, string> = {
@@ -95,8 +113,8 @@ const typeCache = types as Record<string, { obverseLarge?: string; reverseLarge?
 export function details(c: Coin) {
   const t = (c.typeId && typeCache[String(c.typeId)]) || {};
   return {
-    obverseLarge: t.obverseLarge ? markNote(c, t.obverseLarge) : c.obverse,
-    reverseLarge: t.reverseLarge ? markNote(c, t.reverseLarge) : c.reverse,
+    obverseLarge: markNote(c, ownPhoto(c, 'front') ?? t.obverseLarge) ?? c.obverse,
+    reverseLarge: markNote(c, ownPhoto(c, 'back') ?? t.reverseLarge) ?? c.reverse,
     weight: t.weight,
     size: t.size,
   };
