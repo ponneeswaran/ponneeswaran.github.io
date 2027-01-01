@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06T15:01:32.323Z",
+ "updated": "2027-01-01T03:34:40.420Z",
  "userId": 279200,
  "stats": {
-  "entries": 770,
-  "pieces": 796,
-  "types": 708,
-  "countries": 155
+  "entries": 794,
+  "pieces": 828,
+  "types": 721,
+  "countries": 157
  },
  "coins": [
   {
@@ -4270,7 +4270,7 @@
   {
    "id": 55372042,
    "typeId": 1657,
-   "title": "5 Sen - First Series Coins - Parliament",
+   "title": "5 Sen",
    "category": "coin",
    "issuer": "Malaysia",
    "issuerCode": "malaisie",
@@ -4446,6 +4446,26 @@
    "reverse": "https://en.numista.com/catalogue/photos/singapour/1833-180.jpg",
    "orientation": "medal",
    "url": "https://en.numista.com/1675"
+  },
+  {
+   "id": 83134669,
+   "typeId": 1676,
+   "title": "500 Rupiah",
+   "category": "coin",
+   "issuer": "Indonesia (1949-date)",
+   "issuerCode": "indonesie",
+   "year": 2003,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "500 Rupiah",
+   "valueNumeric": 500,
+   "currency": "Rupiah (1965-date)",
+   "composition": "Aluminium",
+   "obverse": "https://en.numista.com/catalogue/photos/indonesie/267-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/indonesie/268-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/1676"
   },
   {
    "id": 56153736,
@@ -5246,6 +5266,26 @@
    "url": "https://en.numista.com/2304"
   },
   {
+   "id": 83134832,
+   "typeId": 2319,
+   "title": "1 Dirham - Mohammed VI",
+   "category": "coin",
+   "issuer": "Morocco",
+   "issuerCode": "maroc",
+   "year": 2002,
+   "quantity": 1,
+   "grade": "vf",
+   "collection": "World Coins",
+   "value": "1 Dirham",
+   "valueNumeric": 1,
+   "currency": "Dirham (1960-date)",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/maroc/1354-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/maroc/1355-180.webp",
+   "orientation": "coin",
+   "url": "https://en.numista.com/2319"
+  },
+  {
    "id": 52668869,
    "typeId": 2358,
    "title": "25 Dirhams",
@@ -5353,8 +5393,28 @@
    "issuer": "United Arab Emirates",
    "issuerCode": "emirats_arabes_unis",
    "year": 2011,
-   "quantity": 1,
+   "quantity": 2,
    "grade": "xf",
+   "collection": "World Coins",
+   "value": "25 Fils",
+   "valueNumeric": 0.25,
+   "currency": "Dirham (1973-date)",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/254-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/253-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/2451"
+  },
+  {
+   "id": 83134935,
+   "typeId": 2451,
+   "title": "25 Fils (non-magnetic)",
+   "category": "coin",
+   "issuer": "United Arab Emirates",
+   "issuerCode": "emirats_arabes_unis",
+   "year": 2011,
+   "quantity": 1,
+   "grade": "vf",
    "collection": "World Coins",
    "value": "25 Fils",
    "valueNumeric": 0.25,
@@ -5986,6 +6046,26 @@
    "url": "https://en.numista.com/3036"
   },
   {
+   "id": 83135261,
+   "typeId": 3036,
+   "title": "5 Fils (non-magnetic)",
+   "category": "coin",
+   "issuer": "Kuwait",
+   "issuerCode": "koweit",
+   "year": 1990,
+   "quantity": 1,
+   "grade": "vf",
+   "collection": "World Coins",
+   "value": "5 Fils",
+   "valueNumeric": 0.005,
+   "currency": "Dinar (1960-1990 and 1991-date)",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/koweit/121-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/koweit/120-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/3036"
+  },
+  {
    "id": 51608247,
    "typeId": 3047,
    "title": "10 Yen - Heisei",
@@ -6024,6 +6104,26 @@
    "reverse": "https://en.numista.com/catalogue/photos/japon/1855-180.jpg",
    "orientation": "medal",
    "url": "https://en.numista.com/3047"
+  },
+  {
+   "id": 83134744,
+   "typeId": 3065,
+   "title": "10 Qapiks",
+   "category": "coin",
+   "issuer": "Azerbaijan",
+   "issuerCode": "azerbaidjan",
+   "year": "2006–2011",
+   "quantity": 1,
+   "grade": "vf",
+   "collection": "World Coins",
+   "value": "10 Qapiks",
+   "valueNumeric": 0.1,
+   "currency": "Third manat (2006-date)",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/azerbaidjan/98-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/azerbaidjan/99-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/3065"
   },
   {
    "id": 51627029,
@@ -8184,6 +8284,26 @@
    "url": "https://en.numista.com/6126"
   },
   {
+   "id": 83135173,
+   "typeId": 6163,
+   "title": "1 Lira (heavy type)",
+   "category": "coin",
+   "issuer": "Turkey",
+   "issuerCode": "turquie",
+   "year": 2020,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1 Lira",
+   "valueNumeric": 1,
+   "currency": "New lira (2005-date)",
+   "composition": "Bimetallic: copper-nickel centre in brass ring (Core: 75% Copper, 15% Nickel, 10% Zinc - Ring: 81% Copper, 4% Nickel, 15% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/turquie/2815-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/turquie/2816-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/6163"
+  },
+  {
    "id": 54342371,
    "typeId": 6185,
    "title": "1 Escudo",
@@ -8542,6 +8662,26 @@
    "reverse": "https://en.numista.com/catalogue/photos/lesotho/253-180.jpg",
    "orientation": "medal",
    "url": "https://en.numista.com/7039"
+  },
+  {
+   "id": 83134634,
+   "typeId": 7048,
+   "title": "50 Kuruş",
+   "category": "coin",
+   "issuer": "Turkey",
+   "issuerCode": "turquie",
+   "year": 2020,
+   "quantity": 1,
+   "grade": "vf",
+   "collection": "World Coins",
+   "value": "50 Kuruş",
+   "valueNumeric": 0.5,
+   "currency": "New lira (2005-date)",
+   "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 81% Copper, 4% Nickel, 15% Zinc - Ring: 75% Copper, 15% Nickel, 10% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/turquie/1686-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/turquie/1687-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/7048"
   },
   {
    "id": 54293240,
@@ -9768,7 +9908,7 @@
    "issuer": "Nepal",
    "issuerCode": "nepal",
    "year": 2009,
-   "quantity": 1,
+   "quantity": 2,
    "grade": "xf",
    "collection": "World Coins",
    "value": "1 Rupee",
@@ -10700,6 +10840,26 @@
    "url": "https://en.numista.com/16196"
   },
   {
+   "id": 83134987,
+   "typeId": 16213,
+   "title": "1000 Rupiah",
+   "category": "coin",
+   "issuer": "Indonesia (1949-date)",
+   "issuerCode": "indonesie",
+   "year": 2010,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1000 Rupiah",
+   "valueNumeric": 1000,
+   "currency": "Rupiah (1965-date)",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/indonesie/269-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/indonesie/270-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/16213"
+  },
+  {
    "id": 52902115,
    "typeId": 16546,
    "title": "1 Dollar (Abraham Lincoln)",
@@ -11477,6 +11637,26 @@
    "url": "https://en.numista.com/23731"
   },
   {
+   "id": 83134963,
+   "typeId": 23731,
+   "title": "10 Sen",
+   "category": "coin",
+   "issuer": "Malaysia",
+   "issuerCode": "malaisie",
+   "year": 2012,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "10 Sen",
+   "valueNumeric": 0.1,
+   "currency": "Ringgit (1967-date)",
+   "composition": "Stainless steel",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/754-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/753-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/23731"
+  },
+  {
    "id": 55271557,
    "typeId": 23734,
    "title": "20 Sen",
@@ -11484,6 +11664,86 @@
    "issuer": "Malaysia",
    "issuerCode": "malaisie",
    "year": 2021,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "20 Sen",
+   "valueNumeric": 0.2,
+   "currency": "Ringgit (1967-date)",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/628109267c6877.28641836-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/62810926cf3367.66178964-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/23734"
+  },
+  {
+   "id": 83134605,
+   "typeId": 23734,
+   "title": "20 Sen",
+   "category": "coin",
+   "issuer": "Malaysia",
+   "issuerCode": "malaisie",
+   "year": 2017,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "20 Sen",
+   "valueNumeric": 0.2,
+   "currency": "Ringgit (1967-date)",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/628109267c6877.28641836-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/62810926cf3367.66178964-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/23734"
+  },
+  {
+   "id": 83134712,
+   "typeId": 23734,
+   "title": "20 Sen",
+   "category": "coin",
+   "issuer": "Malaysia",
+   "issuerCode": "malaisie",
+   "year": 2025,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "20 Sen",
+   "valueNumeric": 0.2,
+   "currency": "Ringgit (1967-date)",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/628109267c6877.28641836-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/62810926cf3367.66178964-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/23734"
+  },
+  {
+   "id": 83135191,
+   "typeId": 23734,
+   "title": "20 Sen",
+   "category": "coin",
+   "issuer": "Malaysia",
+   "issuerCode": "malaisie",
+   "year": 2013,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "20 Sen",
+   "valueNumeric": 0.2,
+   "currency": "Ringgit (1967-date)",
+   "composition": "Nickel brass",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/628109267c6877.28641836-180.jpg",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/62810926cf3367.66178964-180.jpg",
+   "orientation": "medal",
+   "url": "https://en.numista.com/23734"
+  },
+  {
+   "id": 83135386,
+   "typeId": 23734,
+   "title": "20 Sen",
+   "category": "coin",
+   "issuer": "Malaysia",
+   "issuerCode": "malaisie",
+   "year": 2018,
    "quantity": 1,
    "grade": "xf",
    "collection": "World Coins",
@@ -12051,8 +12311,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2589-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3069-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2589-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3069-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/29033"
   },
   {
@@ -12070,8 +12331,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a08311bb2.50066519-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a08311bb2.50066519-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7a0cab7829.77407033-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/29265"
   },
   {
@@ -12089,8 +12351,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7aae09b8d1.44488190-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7aae09b8d1.44488190-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ab04d5b78.30014061-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/32172"
   },
   {
@@ -12108,8 +12371,8 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Stainless steel",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3238-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3239-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3238-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3239-180.webp",
    "url": "https://en.numista.com/32705"
   },
   {
@@ -12127,8 +12390,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2571-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3066-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2571-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3066-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/33016"
   },
   {
@@ -12146,8 +12410,9 @@
    "valueNumeric": 2,
    "currency": "Dinar (2003-date)",
    "composition": "Plated steel (brass plating over copper plating)",
-   "obverse": "https://en.numista.com/catalogue/photos/serbie/399-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/serbie/400-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/serbie/399-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/serbie/400-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/33450"
   },
   {
@@ -12165,8 +12430,8 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b38ef7cf2.81467764-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b38ef7cf2.81467764-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7b3e235d27.81726262-180.webp",
    "url": "https://en.numista.com/33916"
   },
   {
@@ -12184,8 +12449,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab3273c05.90603458-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab3273c05.90603458-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/625b1ab36dea19.15788494-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/33985"
   },
   {
@@ -12203,8 +12469,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4994-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4995-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/4994-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/4995-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/33986"
   },
   {
@@ -12222,8 +12489,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2583-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3073-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2583-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3073-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/35107"
   },
   {
@@ -12241,8 +12509,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2627-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3256-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2627-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3256-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/35289"
   },
   {
@@ -12260,8 +12529,9 @@
    "valueNumeric": 0.1,
    "currency": "Rufiyaa (1947-date)",
    "composition": "Aluminium",
-   "obverse": "https://en.numista.com/catalogue/photos/maldives/427-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/maldives/428-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/maldives/6b1d4c339bd000.21291434-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/maldives/6b1d4c35f01589.81184457-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/36165"
   },
   {
@@ -12279,8 +12549,9 @@
    "valueNumeric": 0.05,
    "currency": "Somoni (2000-date)",
    "composition": "Brass plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/208-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/209-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/208-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/209-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/37461"
   },
   {
@@ -12291,6 +12562,46 @@
    "issuer": "United Arab Emirates",
    "issuerCode": "emirats_arabes_unis",
    "year": 2014,
+   "quantity": 5,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1 Dirham",
+   "valueNumeric": 1,
+   "currency": "Dirham (1973-date)",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/40522"
+  },
+  {
+   "id": 83134702,
+   "typeId": 40522,
+   "title": "1 Dirham (small type; magnetic)",
+   "category": "coin",
+   "issuer": "United Arab Emirates",
+   "issuerCode": "emirats_arabes_unis",
+   "year": 2022,
+   "quantity": 2,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1 Dirham",
+   "valueNumeric": 1,
+   "currency": "Dirham (1973-date)",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/40522"
+  },
+  {
+   "id": 83135289,
+   "typeId": 40522,
+   "title": "1 Dirham (small type; magnetic)",
+   "category": "coin",
+   "issuer": "United Arab Emirates",
+   "issuerCode": "emirats_arabes_unis",
+   "year": 2025,
    "quantity": 1,
    "grade": "xf",
    "collection": "World Coins",
@@ -12298,9 +12609,30 @@
    "valueNumeric": 1,
    "currency": "Dirham (1973-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/284-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/283-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/40522"
+  },
+  {
+   "id": 83134587,
+   "typeId": 42553,
+   "title": "50 Fils - Hamad (2nd type)",
+   "category": "coin",
+   "issuer": "Bahrain",
+   "issuerCode": "bahrein",
+   "year": 2014,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "50 Fils",
+   "valueNumeric": 0.05,
+   "currency": "Dinar (1965-date)",
+   "composition": "Copper-nickel",
+   "obverse": "https://en.numista.com/catalogue/photos/bahrein/64472a17d07d96.17299175-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/bahrein/64472a18396211.17561610-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/42553"
   },
   {
    "id": 56324955,
@@ -12317,8 +12649,9 @@
    "valueNumeric": 0.1,
    "currency": "Lempira (1931-date)",
    "composition": "Brass plated steel (93.3% Steel, 4.7% Copper, 2.0% Zinc)",
-   "obverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c158b1e5.78674151-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c158b1e5.78674151-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/honduras/6abeb0c4801db0.95850048-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/42555"
   },
   {
@@ -12336,8 +12669,9 @@
    "valueNumeric": 0.2,
    "currency": "Dollar (1967-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/singapour/317-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/singapour/316-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/317-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/316-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/42896"
   },
   {
@@ -12355,8 +12689,9 @@
    "valueNumeric": 0.5,
    "currency": "Dollar (1967-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/singapour/318-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/singapour/319-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/318-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/319-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/42897"
   },
   {
@@ -12374,8 +12709,9 @@
    "valueNumeric": 1,
    "currency": "Dollar (1967-date)",
    "composition": "Bimetallic: nickel plated steel centre in brass plated steel ring",
-   "obverse": "https://en.numista.com/catalogue/photos/singapour/1652-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/singapour/1653-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/1652-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/1653-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/42898"
   },
   {
@@ -12393,8 +12729,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd33e2a07.11131204-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd33e2a07.11131204-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7bd68a9061.78655522-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/43010"
   },
   {
@@ -12412,8 +12749,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5964f464.38532845-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5964f464.38532845-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7c5a93ed44.97609708-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/43520"
   },
   {
@@ -12431,8 +12769,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5280-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5281-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5280-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5281-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/43521"
   },
   {
@@ -12450,8 +12789,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7cdf91b291.15833029-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7cdf91b291.15833029-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7ce24100c2.99064494-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/43522"
   },
   {
@@ -12469,8 +12809,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da3a2d038.31164689-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da3a2d038.31164689-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7da516fa84.02230177-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/43523"
   },
   {
@@ -12488,8 +12829,9 @@
    "valueNumeric": 0.05,
    "currency": "Lempira (1931-date)",
    "composition": "Brass plated steel (92% Steel, 5.6% Copper, 2.4% Zinc)",
-   "obverse": "https://en.numista.com/catalogue/photos/honduras/6a57d3975f24a8.64378567-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/honduras/6a57d3975f24a8.64378567-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/honduras/6a57d398dc84e3.01492697-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/43597"
   },
   {
@@ -12507,8 +12849,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2587-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3077-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2587-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3077-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/44007"
   },
   {
@@ -12526,8 +12869,9 @@
    "valueNumeric": 10,
    "currency": "Second Kwanza (1999-date)",
    "composition": "Bimetallic: brass plated steel centre in nickel plated steel ring",
-   "obverse": "https://en.numista.com/catalogue/photos/angola/265-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/angola/266-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/angola/265-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/angola/266-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/44217"
   },
   {
@@ -12545,8 +12889,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2593-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3071-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2593-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3071-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/44250"
   },
   {
@@ -12564,8 +12909,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2591-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3075-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2591-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3075-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/44902"
   },
   {
@@ -12583,9 +12929,30 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2599-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3074-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2599-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3074-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/46235"
+  },
+  {
+   "id": 83135332,
+   "typeId": 46251,
+   "title": "25 Dirhams (Magnetic)",
+   "category": "coin",
+   "issuer": "Qatar",
+   "issuerCode": "qatar",
+   "year": 2012,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "25 Dirhams",
+   "valueNumeric": 0.25,
+   "currency": "Riyal (1973-date)",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/qatar/113-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/qatar/114-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/46251"
   },
   {
    "id": 63243848,
@@ -12602,8 +12969,9 @@
    "valueNumeric": 0.01,
    "currency": "Somoni (2000-date)",
    "composition": "Plated steel (brass and copper plated)",
-   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/119-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/120-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/119-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/120-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/46289"
   },
   {
@@ -12621,8 +12989,9 @@
    "valueNumeric": 0.02,
    "currency": "Somoni (2000-date)",
    "composition": "Plated steel (brass and copper plated)",
-   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/121-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/122-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/tadjikistan/121-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/tadjikistan/122-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/46290"
   },
   {
@@ -12640,8 +13009,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2607-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3054-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2607-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3054-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/47743"
   },
   {
@@ -12659,8 +13029,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2585-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3076-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2585-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3076-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/47745"
   },
   {
@@ -12678,8 +13049,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2613-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3258-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2613-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3258-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/48683"
   },
   {
@@ -12697,8 +13069,9 @@
    "valueNumeric": 0.05,
    "currency": "Euro (2002-date)",
    "composition": "Copper plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fe9557e50.56073141-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fe9557e50.56073141-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/pays-bas/63c24fea831711.83845028-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/54953"
   },
   {
@@ -12716,8 +13089,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a25de923.67531746-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a25de923.67531746-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626ed1a2a74312.70069378-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/56544"
   },
   {
@@ -12735,8 +13109,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/58741"
   },
   {
@@ -12754,8 +13129,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e400b1cd3.81870434-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7e4291f046.45830616-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/58741"
   },
   {
@@ -12773,8 +13149,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626b55dfd817a1.44840584-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626b54f93faea2.03671752-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/626b55dfd817a1.44840584-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/626b54f93faea2.03671752-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/58944"
   },
   {
@@ -12792,8 +13169,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9714a3fc84.42457621-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97181263c1.43976270-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9714a3fc84.42457621-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97181263c1.43976270-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/58945"
   },
   {
@@ -12811,8 +13189,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/58946"
   },
   {
@@ -12830,8 +13209,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f26ec3920.90854411-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf7f29132db9.49563260-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/58946"
   },
   {
@@ -12849,8 +13229,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2611-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3053-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2611-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3053-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/59014"
   },
   {
@@ -12868,8 +13249,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2887-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3257-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2887-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3257-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/62825"
   },
   {
@@ -12887,8 +13269,9 @@
    "valueNumeric": 0.1,
    "currency": "Birr (1976-date)",
    "composition": "Brass plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/ethiopie/212-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/ethiopie/213-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/ethiopie/212-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/ethiopie/213-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/63352"
   },
   {
@@ -12906,8 +13289,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (1835-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/maurice/398-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/maurice/399-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/maurice/398-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/maurice/399-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/63897"
   },
   {
@@ -12925,9 +13309,30 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2609-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3052-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2609-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3052-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/66552"
+  },
+  {
+   "id": 83135236,
+   "typeId": 68022,
+   "title": "25 Fils (magnetic)",
+   "category": "coin",
+   "issuer": "United Arab Emirates",
+   "issuerCode": "emirats_arabes_unis",
+   "year": 2022,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "25 Fils",
+   "valueNumeric": 0.25,
+   "currency": "Dirham (1973-date)",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/62810e347fec82.51464804-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/62810e34d5c267.54263448-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/68022"
   },
   {
    "id": 51625450,
@@ -12944,8 +13349,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ab81d594.71643529-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ad783704.14660115-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ab81d594.71643529-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf97ad783704.14660115-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/69631"
   },
   {
@@ -12963,8 +13369,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98299ae1d3.78932407-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf982c21f2d2.28882378-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98299ae1d3.78932407-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf982c21f2d2.28882378-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/69632"
   },
   {
@@ -12982,8 +13389,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf989c9c6c63.87926143-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98a0199443.88760974-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf989c9c6c63.87926143-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf98a0199443.88760974-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/69633"
   },
   {
@@ -13001,8 +13409,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf99785ba011.81415660-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf997d3b5c89.52799353-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf99785ba011.81415660-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf997d3b5c89.52799353-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/69634"
   },
   {
@@ -13020,8 +13429,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b40bdb492.12223657-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b43614262.19018238-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b40bdb492.12223657-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9b43614262.19018238-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/69635"
   },
   {
@@ -13039,8 +13449,9 @@
    "valueNumeric": 0.5,
    "currency": "Pound sterling (decimalized, 1971-date)",
    "composition": "Copper-nickel (75% Cu, 25% Ni)",
-   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2773774e7.28256888-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2786d1c64.38181633-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2773774e7.28256888-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/698ec2786d1c64.38181633-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/70552"
   },
   {
@@ -13058,8 +13469,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3046-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3047-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3046-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3047-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/70839"
   },
   {
@@ -13077,8 +13489,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3050-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3051-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3050-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3051-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/71338"
   },
   {
@@ -13096,8 +13509,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2155-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2156-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2155-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2156-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/72605"
   },
   {
@@ -13115,8 +13529,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/1973-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/1974-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/1973-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/1974-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/73705"
   },
   {
@@ -13134,8 +13549,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3078-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3079-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3078-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3079-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/74048"
   },
   {
@@ -13153,8 +13569,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2741-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2742-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2741-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2742-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/74059"
   },
   {
@@ -13172,8 +13589,9 @@
    "valueNumeric": 0.1,
    "currency": "Rand (1961-date)",
    "composition": "Copper plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1600-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1602-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1600-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1602-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/76178"
   },
   {
@@ -13191,8 +13609,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3044-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3045-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3044-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3045-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/77169"
   },
   {
@@ -13210,8 +13629,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3041-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3043-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3041-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3043-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/77355"
   },
   {
@@ -13229,8 +13649,9 @@
    "valueNumeric": 5,
    "currency": "Rand (1961-date)",
    "composition": "Bimetallic: brass centre in copper-nickel ring",
-   "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1899-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1900-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1899-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/afrique_du_sud/1900-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/78290"
   },
   {
@@ -13248,8 +13669,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2158-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2159-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2158-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2159-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/80718"
   },
   {
@@ -13267,8 +13689,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2871-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2872-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2871-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2872-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/82972"
   },
   {
@@ -13286,8 +13709,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5276-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5277-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5276-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5277-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/83830"
   },
   {
@@ -13305,8 +13729,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5276-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5277-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5276-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5277-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/83830"
   },
   {
@@ -13324,8 +13749,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5267-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5268-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5267-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5268-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/83832"
   },
   {
@@ -13343,8 +13769,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd4945a38.65578400-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd8a246f1.82508508-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd4945a38.65578400-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9bd8a246f1.82508508-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/83834"
   },
   {
@@ -13362,8 +13789,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da3528c07.86692962-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da47c0d61.80779779-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da3528c07.86692962-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/6acc0da47c0d61.80779779-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/83837"
   },
   {
@@ -13381,8 +13809,9 @@
    "valueNumeric": 0.01,
    "currency": "Third Rouble (2016-date)",
    "composition": "Copper plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20cc18a30.73246449-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20d1eae87.61797700-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20cc18a30.73246449-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/bielorussie/6293c20d1eae87.61797700-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/84227"
   },
   {
@@ -13400,8 +13829,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5278-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5279-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5278-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5279-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/84533"
   },
   {
@@ -13419,8 +13849,29 @@
    "valueNumeric": 0.5,
    "currency": "Dirham (1973-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/286-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/286-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/85091"
+  },
+  {
+   "id": 83134132,
+   "typeId": 85091,
+   "title": "50 Fils (magnetic)",
+   "category": "coin",
+   "issuer": "United Arab Emirates",
+   "issuerCode": "emirats_arabes_unis",
+   "year": 2017,
+   "quantity": 2,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "50 Fils",
+   "valueNumeric": 0.5,
+   "currency": "Dirham (1973-date)",
+   "composition": "Nickel plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/286-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/285-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/85091"
   },
   {
@@ -13438,8 +13889,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2974-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2975-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2974-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2975-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/85155"
   },
   {
@@ -13457,8 +13909,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3038-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3039-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3038-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3039-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/85174"
   },
   {
@@ -13476,9 +13929,30 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/60e267ee6e41d1.62121310-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/60e267ef9cc913.46087872-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/60e267ee6e41d1.62121310-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/60e267ef9cc913.46087872-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/86292"
+  },
+  {
+   "id": 83135372,
+   "typeId": 86313,
+   "title": "50 Dirhams",
+   "category": "coin",
+   "issuer": "Qatar",
+   "issuerCode": "qatar",
+   "year": 2020,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "50 Dirhams",
+   "valueNumeric": 0.5,
+   "currency": "Riyal (1973-date)",
+   "composition": "Nickel clad steel",
+   "obverse": "https://en.numista.com/catalogue/photos/qatar/133-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/qatar/132-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/86313"
   },
   {
    "id": 51595399,
@@ -13495,8 +13969,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3259-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3260-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3259-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3260-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/86361"
   },
   {
@@ -13514,8 +13989,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3299-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3298-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3299-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3298-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/86363"
   },
   {
@@ -13533,8 +14009,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2791-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3040-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2791-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3040-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/86366"
   },
   {
@@ -13552,8 +14029,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2943-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2944-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2943-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2944-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/89581"
   },
   {
@@ -13571,8 +14049,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2951-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2952-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2951-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2952-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/89583"
   },
   {
@@ -13590,8 +14069,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4900386b1.86296334-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d490e0f2b8.53673472-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4900386b1.86296334-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d490e0f2b8.53673472-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/99696"
   },
   {
@@ -13609,8 +14089,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/99697"
   },
   {
@@ -13628,8 +14109,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca13bf143.37968486-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ca2eafc48.49294549-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/99697"
   },
   {
@@ -13647,8 +14129,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5040-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5041-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5040-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5041-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/99698"
   },
   {
@@ -13666,8 +14149,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5265-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5266-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5265-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5266-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/99699"
   },
   {
@@ -13685,8 +14169,9 @@
    "valueNumeric": 1,
    "currency": "Pound sterling (decimalized, 1971-date)",
    "composition": "Bimetallic: nickel plated brass centre in nickel brass ring",
-   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/100658"
   },
   {
@@ -13704,8 +14189,9 @@
    "valueNumeric": 1,
    "currency": "Pound sterling (decimalized, 1971-date)",
    "composition": "Bimetallic: nickel plated brass centre in nickel brass ring",
-   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa233d9e73.32275043-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/royaume-uni/639dfa2407d068.39111385-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/100658"
   },
   {
@@ -13723,8 +14209,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3036-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3037-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3036-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3037-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/105618"
   },
   {
@@ -13742,8 +14229,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3036-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3037-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3036-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3037-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/105618"
   },
   {
@@ -13761,8 +14249,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: copper-nickel centre in aluminium bronze ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/2861-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/2862-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/2861-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/2862-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/110217"
   },
   {
@@ -13780,8 +14269,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5263-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5264-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5263-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5264-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/130422"
   },
   {
@@ -13799,8 +14289,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5263-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5264-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5263-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5264-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/130422"
   },
   {
@@ -13818,8 +14309,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5050-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5051-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5050-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5051-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/130424"
   },
   {
@@ -13837,8 +14329,9 @@
    "valueNumeric": 0.1,
    "currency": "Fourth leu (2005-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba061e744a7.80024463-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba0625b9a02.18853218-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba061e744a7.80024463-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/roumanie/5f6ba0625b9a02.18853218-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/133815"
   },
   {
@@ -13856,8 +14349,9 @@
    "valueNumeric": 0.5,
    "currency": "Fourth leu (2005-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/roumanie/692c315ec78156.69350580-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/roumanie/692c3160431771.84195109-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/roumanie/692c315ec78156.69350580-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/roumanie/692c3160431771.84195109-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/133816"
   },
   {
@@ -13875,8 +14369,9 @@
    "valueNumeric": 10,
    "currency": "Baht (1897-date)",
    "composition": "Bimetallic: aluminium-nickel bronze centre in copper-nickel ring (Core: 92% Copper, 6% Aluminium, 2% Nickel. Ring: 75% Copper, 25% Nickel)",
-   "obverse": "https://en.numista.com/catalogue/photos/thailande/2676-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/thailande/2677-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/2676-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/2677-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/138312"
   },
   {
@@ -13894,8 +14389,9 @@
    "valueNumeric": 5,
    "currency": "Baht (1897-date)",
    "composition": "Copper-nickel clad copper (Core: 99.5% copper; cladding: 75% copper, 25% nickel)",
-   "obverse": "https://en.numista.com/catalogue/photos/thailande/2678-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/thailande/2679-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/2678-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/2679-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/138313"
   },
   {
@@ -13913,8 +14409,9 @@
    "valueNumeric": 5,
    "currency": "Baht (1897-date)",
    "composition": "Copper-nickel clad copper (Core: 99.5% copper; cladding: 75% copper, 25% nickel)",
-   "obverse": "https://en.numista.com/catalogue/photos/thailande/2678-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/thailande/2679-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/2678-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/2679-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/138313"
   },
   {
@@ -13932,8 +14429,9 @@
    "valueNumeric": 2,
    "currency": "Baht (1897-date)",
    "composition": "Aluminium-nickel bronze (92% Copper, 6% Aluminium, 2% Nickel)",
-   "obverse": "https://en.numista.com/catalogue/photos/thailande/2680-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/thailande/2681-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/2680-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/2681-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/138315"
   },
   {
@@ -13951,8 +14449,9 @@
    "valueNumeric": 1,
    "currency": "Baht (1897-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/thailande/2747-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/thailande/2748-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/thailande/2747-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/thailande/2748-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/138316"
   },
   {
@@ -13966,8 +14465,9 @@
    "grade": "xf",
    "collection": "Exonumia",
    "composition": "Copper-nickel",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b75dd4199.71862224-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b9c7c6503.00522141-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b75dd4199.71862224-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/66612b9c7c6503.00522141-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/141043"
   },
   {
@@ -13985,8 +14485,9 @@
    "valueNumeric": 500,
    "currency": "Second soʻm (1994-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/194-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/195-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/194-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/195-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/144054"
   },
   {
@@ -14004,8 +14505,9 @@
    "valueNumeric": 50,
    "currency": "Second soʻm (1994-date)",
    "composition": "Nickel plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/197-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/198-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/ouzbekistan/197-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/ouzbekistan/198-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/144055"
   },
   {
@@ -14023,8 +14525,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/3304-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/3305-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/3304-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/3305-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/148616"
   },
   {
@@ -14042,8 +14545,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec2c7c598.16480150-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec8097980.98876854-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec2c7c598.16480150-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9ec8097980.98876854-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/155583"
   },
   {
@@ -14061,8 +14565,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f25b92721.75779512-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f278ca606.06765891-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f25b92721.75779512-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f278ca606.06765891-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/155615"
   },
   {
@@ -14080,8 +14585,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9c57d6d6.05035164-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9fa2d358.57672735-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9c57d6d6.05035164-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bf9f9fa2d358.57672735-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/155661"
   },
   {
@@ -14098,8 +14604,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0bdab22f2.14859977-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0c0cf31a2.24752240-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0bdab22f2.14859977-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa0c0cf31a2.24752240-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/155666"
   },
   {
@@ -14116,8 +14623,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa02e4d6111.95025747-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa030190845.25357784-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa02e4d6111.95025747-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa030190845.25357784-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/155671"
   },
   {
@@ -14135,8 +14643,9 @@
    "valueNumeric": 0.02,
    "currency": "Pound (decimalized, 1983-2007)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/chypre/771-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/chypre/772-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/chypre/771-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/chypre/772-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/156084"
   },
   {
@@ -14150,8 +14659,8 @@
    "grade": "xf",
    "collection": "Exonumia",
    "composition": "Brass",
-   "obverse": "https://en.numista.com/catalogue/photos/chine/6a43e2ef6060d8.93689103-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/chine/6a43e2f07b7854.77001544-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/chine/6a43e2ef6060d8.93689103-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/chine/6a43e2f07b7854.77001544-180.webp",
    "url": "https://en.numista.com/158552"
   },
   {
@@ -14169,8 +14678,9 @@
    "valueNumeric": 2,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Stainless steel",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/60e73cb5925618.74192280-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/60e73cb63730d8.74567338-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/60e73cb5925618.74192280-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/60e73cb63730d8.74567338-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/161817"
   },
   {
@@ -14188,8 +14698,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfc54d643.81855341-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfd073195.05785354-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfc54d643.81855341-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/5fc35cfd073195.05785354-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/161818"
   },
   {
@@ -14207,8 +14718,9 @@
    "valueNumeric": 20,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: nickel brass centre in copper-nickel ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/5f76d1c99ab692.17783927-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/5f76d1ca578bd3.05962244-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/5f76d1c99ab692.17783927-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/5f76d1ca578bd3.05962244-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/161823"
   },
   {
@@ -14226,8 +14738,9 @@
    "valueNumeric": 5,
    "currency": "Tenge (1993-date)",
    "composition": "Brass plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb659c915.64374908-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb6d51362.98794774-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb659c915.64374908-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/kazakhstan/62027eb6d51362.98794774-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/168094"
   },
   {
@@ -14245,8 +14758,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e260ea4479.59365358-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e261cf6c44.08781319-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e260ea4479.59365358-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f4e261cf6c44.08781319-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/189627"
   },
   {
@@ -14264,8 +14778,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4271b66b2.84883368-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d428167ec9.02820428-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d4271b66b2.84883368-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68f2d428167ec9.02820428-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/189633"
   },
   {
@@ -14283,8 +14798,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2d52498f6.47656982-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2dace8bb6.92873665-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2d52498f6.47656982-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65bfa2dace8bb6.92873665-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/189638"
   },
   {
@@ -14302,8 +14818,8 @@
    "valueNumeric": 5,
    "currency": "Dollar (1785-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f7880cde8.70320846-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f79159680.76341011-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f7880cde8.70320846-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/67957f79159680.76341011-180.webp",
    "url": "https://en.numista.com/201558"
   },
   {
@@ -14321,8 +14837,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14340,8 +14856,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14359,8 +14875,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14378,8 +14894,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14397,8 +14913,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14416,8 +14932,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14435,8 +14951,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14454,8 +14970,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14473,8 +14989,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14492,8 +15008,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14511,8 +15027,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14530,8 +15046,8 @@
    "valueNumeric": 1,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (75% cotton, 25% linen)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d43684fa6.47761200-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63e49d44023ff2.51688991-180.webp",
    "url": "https://en.numista.com/201805"
   },
   {
@@ -14549,8 +15065,8 @@
    "valueNumeric": 2,
    "currency": "Dollar (1785-date)",
    "composition": "Paper (25% linen, 75% cotton)",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db770aa29.25070493-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db85c1e63.26469491-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db770aa29.25070493-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/63b83db85c1e63.26469491-180.webp",
    "url": "https://en.numista.com/201812"
   },
   {
@@ -14568,8 +15084,8 @@
    "valueNumeric": 10,
    "currency": "Dollar (1785-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68a221feb5fa03.99152507-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68a222005f9a66.03980024-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/68a221feb5fa03.99152507-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/68a222005f9a66.03980024-180.webp",
    "url": "https://en.numista.com/201824"
   },
   {
@@ -14587,8 +15103,8 @@
    "valueNumeric": 20,
    "currency": "Dollar (1785-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9e41b016.59831637-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9f5219d8.34767050-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9e41b016.59831637-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/65545a9f5219d8.34767050-180.webp",
    "url": "https://en.numista.com/201837"
   },
   {
@@ -14606,8 +15122,8 @@
    "valueNumeric": 2,
    "currency": "Dollar (1967-date)",
    "composition": "Polymer",
-   "obverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69574431.97909339-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69ec1b75.90044717-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69574431.97909339-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/626c1e69ec1b75.90044717-180.webp",
    "url": "https://en.numista.com/202244"
   },
   {
@@ -14625,8 +15141,8 @@
    "valueNumeric": 100,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/66224836d0a6b9.54174048-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/6622483923b8e5.51711136-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/66224836d0a6b9.54174048-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/6622483923b8e5.51711136-180.webp",
    "url": "https://en.numista.com/202307"
   },
   {
@@ -14644,8 +15160,8 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/65db5703217150.56723775-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/65db570532fcb2.29949242-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/65db5703217150.56723775-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/65db570532fcb2.29949242-180.webp",
    "url": "https://en.numista.com/202337"
   },
   {
@@ -14663,8 +15179,8 @@
    "valueNumeric": 1,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/5f4989e6a2e2e5.88306952-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/5f4989e741eed6.71492277-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/5f4989e6a2e2e5.88306952-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/5f4989e741eed6.71492277-180.webp",
    "url": "https://en.numista.com/202541"
   },
   {
@@ -14682,8 +15198,8 @@
    "valueNumeric": 1,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/5e968890b73ba4.96284340-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/5e9ac4814047d2.84832442-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/5e968890b73ba4.96284340-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/5e9ac4814047d2.84832442-180.webp",
    "url": "https://en.numista.com/202544"
   },
   {
@@ -14701,8 +15217,8 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-180.webp",
    "url": "https://en.numista.com/203518"
   },
   {
@@ -14720,8 +15236,8 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba8bd0ec7.01313658-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62fd2ba97592a4.70783553-180.webp",
    "url": "https://en.numista.com/203518"
   },
   {
@@ -14739,8 +15255,8 @@
    "valueNumeric": 10000,
    "currency": "Second new đồng (1985-date)",
    "composition": "Polymer (2006-2023: Printed on Guardian™; 2024- Q&amp;T Hi-tech Polymer)",
-   "obverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e8e84ca4.62721942-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e97f22e2.67265051-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e8e84ca4.62721942-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/viet_nam/629a30e97f22e2.67265051-180.webp",
    "url": "https://en.numista.com/203627"
   },
   {
@@ -14758,8 +15274,8 @@
    "valueNumeric": 10,
    "currency": "Rupee (1950-1957)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf4b7a6e9.68119774-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf557e9f8.03078556-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf4b7a6e9.68119774-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/5e9aebf557e9f8.03078556-180.webp",
    "url": "https://en.numista.com/203635"
   },
   {
@@ -14777,8 +15293,8 @@
    "valueNumeric": 200,
    "currency": "Second new đồng (1985-date)",
    "composition": "Paper (Cotton paper)",
-   "obverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77094b0f6f4.02705748-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77099b11466.92796418-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77094b0f6f4.02705748-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/viet_nam/65c77099b11466.92796418-180.webp",
    "url": "https://en.numista.com/203812"
   },
   {
@@ -14796,8 +15312,8 @@
    "valueNumeric": 5000,
    "currency": "Second new đồng (1985-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/viet_nam/626b8803cc0d90.08806464-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/viet_nam/626b88044b84d9.83219279-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/viet_nam/626b8803cc0d90.08806464-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/viet_nam/626b88044b84d9.83219279-180.webp",
    "url": "https://en.numista.com/204511"
   },
   {
@@ -14815,8 +15331,8 @@
    "valueNumeric": 2,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62fd247a84e7a0.41687744-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62fd247b3a4e18.69149651-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62fd247a84e7a0.41687744-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62fd247b3a4e18.69149651-180.webp",
    "url": "https://en.numista.com/205864"
   },
   {
@@ -14834,8 +15350,8 @@
    "valueNumeric": 5,
    "currency": "Dirham (1973-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e3425d96.44743926-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e53af004.54774586-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e3425d96.44743926-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/emirats_arabes_unis/686d52e53af004.54774586-180.webp",
    "url": "https://en.numista.com/206030"
   },
   {
@@ -14853,8 +15369,8 @@
    "valueNumeric": 10,
    "currency": "Ringgit (1967-date)",
    "composition": "Paper",
-   "obverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75acd18fba6.30444240-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75ace43fd04.53567826-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75acd18fba6.30444240-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/malaisie/5ea75ace43fd04.53567826-180.webp",
    "url": "https://en.numista.com/208365"
   },
   {
@@ -14872,8 +15388,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfd2cbef8.08601689-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfe1c4267.76634653-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfd2cbef8.08601689-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/5fee4dfe1c4267.76634653-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/262199"
   },
   {
@@ -14891,8 +15408,9 @@
    "valueNumeric": 500,
    "currency": "Yen (1871-date)",
    "composition": "Bimetallic: copper-nickel clad copper centre in nickel brass ring (75% Copper, 12.5% Zinc, 12.5% Nickel)",
-   "obverse": "https://en.numista.com/catalogue/photos/japon/632542805c3998.32053104-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/japon/63254281812e34.76214777-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/japon/632542805c3998.32053104-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/japon/63254281812e34.76214777-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/283986"
   },
   {
@@ -14910,8 +15428,8 @@
    "valueNumeric": 0.01,
    "currency": "Stater",
    "composition": "Copper",
-   "obverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b596628695a2.33043394-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b596628695a2.33043394-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/chola_dynasty/67b59662ed53c6.85650845-180.webp",
    "url": "https://en.numista.com/284478"
   },
   {
@@ -14929,8 +15447,9 @@
    "valueNumeric": 1,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Stainless steel",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/63f3a8febe4799.94702957-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/63f3a8da4a2265.32610046-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/63f3a8febe4799.94702957-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/63f3a8da4a2265.32610046-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/311194"
   },
   {
@@ -14948,8 +15467,8 @@
    "valueNumeric": 2,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Stainless steel",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.webp",
    "url": "https://en.numista.com/311195"
   },
   {
@@ -14967,8 +15486,8 @@
    "valueNumeric": 2,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Stainless steel",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.webp",
    "url": "https://en.numista.com/311195"
   },
   {
@@ -14986,8 +15505,8 @@
    "valueNumeric": 2,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Stainless steel",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e61775a1f9.97827753-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e6187575a9.39887189-180.webp",
    "url": "https://en.numista.com/311195"
   },
   {
@@ -15005,8 +15524,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/311196"
   },
   {
@@ -15024,8 +15544,9 @@
    "valueNumeric": 5,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Nickel brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a2f230c9.39089252-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e7a4094bc6.19275658-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/311196"
   },
   {
@@ -15043,8 +15564,9 @@
    "valueNumeric": 10,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: nickel silver centre in nickel brass ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e843d64265.75262954-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e844d81a09.73557665-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/62a7e843d64265.75262954-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/62a7e844d81a09.73557665-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/311198"
   },
   {
@@ -15062,8 +15584,9 @@
    "valueNumeric": 20,
    "currency": "Rupee (decimalized, 1957-date)",
    "composition": "Bimetallic: nickel brass centre in nickel silver ring",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c1b1d2c1.37064628-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c2604a09.99563041-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c1b1d2c1.37064628-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/6ab7b2c2604a09.99563041-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/311199"
   },
   {
@@ -15081,8 +15604,9 @@
    "valueNumeric": 10,
    "currency": "Rouble (1998-date)",
    "composition": "Brass plated steel",
-   "obverse": "https://en.numista.com/catalogue/photos/russie/650c7855153491.25104745-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/russie/650c7855d02051.27082739-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/russie/650c7855153491.25104745-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/russie/650c7855d02051.27082739-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/313464"
   },
   {
@@ -15100,8 +15624,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e0c2b090.87283459-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e1c4ea13.53910878-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e0c2b090.87283459-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c101e1c4ea13.53910878-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/314278"
   },
   {
@@ -15119,8 +15644,9 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e02b26e97.09943217-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e03989674.00269202-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e02b26e97.09943217-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c10e03989674.00269202-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/314283"
   },
   {
@@ -15138,9 +15664,70 @@
    "valueNumeric": 0.25,
    "currency": "Dollar (1785-date)",
    "composition": "Copper-nickel clad copper",
-   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c215b49d0e68.84610988-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c118c365a5f2.47888185-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/etats-unis/61c215b49d0e68.84610988-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/etats-unis/61c118c365a5f2.47888185-180.webp",
+   "orientation": "coin",
    "url": "https://en.numista.com/314288"
+  },
+  {
+   "id": 83134463,
+   "typeId": 325218,
+   "title": "1 Rupee",
+   "category": "coin",
+   "issuer": "Nepal",
+   "issuerCode": "nepal",
+   "year": 2020,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1 Rupee",
+   "valueNumeric": 1,
+   "currency": "Rupee (1932-date)",
+   "composition": "Brass plated steel",
+   "obverse": "https://en.numista.com/catalogue/photos/nepal/6318e016368361.06710219-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/nepal/6318e01691e817.54722826-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/325218"
+  },
+  {
+   "id": 83134653,
+   "typeId": 362474,
+   "title": "1 Lira",
+   "category": "coin",
+   "issuer": "Turkey",
+   "issuerCode": "turquie",
+   "year": 2024,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1 Lira",
+   "valueNumeric": 1,
+   "currency": "New lira (2005-date)",
+   "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 75% Copper, 15% Nickel, 10% Zinc - Ring: 81% Copper, 4% Nickel, 15% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/turquie/64c0e092894231.21562490-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/turquie/64c0e09326a7a5.51586179-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/362474"
+  },
+  {
+   "id": 83134677,
+   "typeId": 362474,
+   "title": "1 Lira",
+   "category": "coin",
+   "issuer": "Turkey",
+   "issuerCode": "turquie",
+   "year": 2023,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "1 Lira",
+   "valueNumeric": 1,
+   "currency": "New lira (2005-date)",
+   "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 75% Copper, 15% Nickel, 10% Zinc - Ring: 81% Copper, 4% Nickel, 15% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/turquie/64c0e092894231.21562490-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/turquie/64c0e09326a7a5.51586179-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/362474"
   },
   {
    "id": 55372012,
@@ -15154,9 +15741,30 @@
    "grade": "vf",
    "collection": "Exonumia",
    "composition": "Brass",
-   "obverse": "https://en.numista.com/catalogue/photos/inde/67b58f11f23830.59116752-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/inde/67b58f12ef8583.24198756-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/inde/67b58f11f23830.59116752-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/inde/67b58f12ef8583.24198756-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/362476"
+  },
+  {
+   "id": 83134793,
+   "typeId": 363213,
+   "title": "50 Kuruş",
+   "category": "coin",
+   "issuer": "Turkey",
+   "issuerCode": "turquie",
+   "year": 2024,
+   "quantity": 1,
+   "grade": "xf",
+   "collection": "World Coins",
+   "value": "50 Kuruş",
+   "valueNumeric": 0.5,
+   "currency": "New lira (2005-date)",
+   "composition": "Bimetallic: nickel brass centre in nickel brass ring (Core: 81% Copper, 4% Nickel, 15% Zinc - Ring: 75% Copper, 15% Nickel, 10% Zinc)",
+   "obverse": "https://en.numista.com/catalogue/photos/turquie/65bc0f27303636.83524105-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/turquie/65bc0f289fc635.26337976-180.webp",
+   "orientation": "medal",
+   "url": "https://en.numista.com/363213"
   },
   {
    "id": 55371166,
@@ -15173,8 +15781,9 @@
    "valueNumeric": 0.1,
    "currency": "Dollar (1858-date)",
    "composition": "Nickel plated steel (92% steel, 5.5% copper, 2.5% nickel)",
-   "obverse": "https://en.numista.com/catalogue/photos/canada/64f888c79497b5.25373180-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/canada/64f8889512d575.50621051-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/canada/64f888c79497b5.25373180-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/canada/64f8889512d575.50621051-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/377365"
   },
   {
@@ -15192,8 +15801,9 @@
    "valueNumeric": 0.05,
    "currency": "Dollar (1858-date)",
    "composition": "Nickel",
-   "obverse": "https://en.numista.com/catalogue/photos/canada/6751b6df383820.52381626-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/canada/6751b6df8f56b5.30307097-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/canada/6751b6df383820.52381626-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/canada/6751b6df8f56b5.30307097-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/444616"
   },
   {
@@ -15211,8 +15821,9 @@
    "valueNumeric": 0.5,
    "currency": "Dollar (1967-date)",
    "composition": "Copper-nickel",
-   "obverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f82b12bc3.19050228-180.jpg",
-   "reverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f830185c5.78798960-180.jpg",
+   "obverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f82b12bc3.19050228-180.webp",
+   "reverse": "https://en.numista.com/catalogue/photos/singapour/6ad85f830185c5.78798960-180.webp",
+   "orientation": "medal",
    "url": "https://en.numista.com/607985"
   }
  ]
